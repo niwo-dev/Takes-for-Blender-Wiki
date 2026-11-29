@@ -54,7 +54,7 @@ Use **+** and **−** to add or remove a tag, and **↑ / ↓** to reorder one. 
 2. Click **+**, then **Tag**.
 3. Give it a name and a colour. A new tag starts grey; pick its colour on the swatch beside the tag.
 
-The colour paints a strip on the tree row. In the Tree section of *Preferences > Interface*, **Tag Color** switches it off and **Strip Width** sets its width.
+The colour paints a strip on the tree row. In [List Design](../interface/navigation_panel.md#list-design), **Tag Color** switches it off and **Tag Strip Width** sets its width.
 
 To file it away, tick the tags you want, then press **+** → **Group**. The group is built from what you picked. To move a tag later, select it and use **Retarget**.
 

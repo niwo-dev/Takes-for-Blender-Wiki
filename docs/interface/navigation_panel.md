@@ -98,7 +98,9 @@ Every View Layer row carries a strip of cascade override icons. They show at a g
 
 ### :material-vector-line: Tree Lines
 
-Indent lines draw the hierarchy for you. They are configurable, and they can inherit tag colors so you spot a group fast.
+Thin indent lines draw the hierarchy for you. Tag colours can paint a line, so you spot a group fast. You set both in [List Design](#list-design).
+
+In a narrow list the tree levels stay straight and the lines keep their width. While the preview image shows on a View Layer row, the preview takes the place of the View Layer icon.
 
 ### :material-filter: Filtering the Tree {: #tag-filter }
 
@@ -139,20 +141,50 @@ Ticked rows are what these actions work on, instead of the highlighted row alone
 
 Click a stat icon to filter by type. Only rows of that type then show a tick and count. See [Multi-Select](hotkeys.md#multi-select).
 
-## :material-tune: Tree Display Settings
+## :material-tune: Tree Display Settings { #tree-display-settings }
 
-Open the tree's **row menu** — ++shift+right-button++ on a row, or the dropdown button under the **+** and **−**. Two entries at the foot open a settings popover each: **{{ op('tks.icon_visibility_settings').bl_label }}** and **{{ op('tks.preview_settings').bl_label }}**.
+Open the tree's **row menu** — ++shift+right-button++ on a row, or the dropdown button under the **+** and **−**. Three entries at the foot open a settings popover each: **{{ op('tks.list_design_settings').bl_label }}**, **{{ op('tks.icon_visibility_settings').bl_label }}** and **{{ op('tks.preview_settings').bl_label }}**.
 
-**{{ op('tks.icon_visibility_settings').bl_label }}** is where you control what each tree row shows.
+**{{ op('tks.list_design_settings').bl_label }}** is the look every list shares. **{{ op('tks.icon_visibility_settings').bl_label }}** is what each tree row shows and when its icons fold.
 
-??? info "What Tree Design holds"
-    | Section | Description |
-    |---------|-------------|
-    | **Icons** | Per-icon show/hide toggles: Tag, Variant, Action, Compositor, World, Camera, Output Rule, Render. |
+Each of the two has a **{{ op('tks.sync_tree_to_prefs').bl_label }}** button. It saves only its own part into your preferences, and it turns red while that part differs from the saved default.
+
+### :material-palette-outline: List Design { #list-design }
+
+The **{{ op('tks.list_design_settings').bl_label }}** popover is in the row menu of every tree and split list. Its settings apply to all of them at once. The same settings sit in *Preferences > Interface > Lists*; see [List Design](../preferences/ui.md#list-design).
+
+??? info "What List Design holds"
+    | Box | Setting | Description |
+    |-----|---------|-------------|
+    | **All Lists** | **Tree Line** | Draws the thin tree lines. |
+    | **All Lists** | **Line Strength** | How strong the plain lines and the divider read, from 0 to 100 %. At 35 % they match the line a very narrow list shows. Greyed while both lines and divider are off. |
+    | **Takes and Variant Tree** | **Tag Color** | Paints a tag's colour as a line on the row. |
+    | **Takes and Variant Tree** | **Tag Strip Width** | Thin, Medium or Wide for the tag line and the shared-action mark. Greyed while **Tag Color** is off. |
+    | **Takes and Variant Tree** | **View Layer Icon** | **Box** or **Socket** for the active View Layer. **Color** tints the Socket only. |
+
+### :material-eye-outline: Tree Icons { #tree-icons }
+
+The **{{ op('tks.icon_visibility_settings').bl_label }}** popover is where you control what each Takes tree row shows. The same settings sit in *Preferences > Interface > Tree Icons*; see [Tree Icons](../preferences/ui.md#tree).
+
+??? info "What Tree Icons holds"
+    | Box | Description |
+    |-----|-------------|
+    | **Icons** | Per-icon show/hide toggles: Tag, Variant, Action, Compositor, World, Camera, Output Rule, Render. **Divider** draws a thin line between the names and the icons of every row. |
     | **Pin Outside Collapse** | Force certain icons to always show, skipping the overflow **⋯**. |
-    | **Collapse** | When the icons fold into **⋯**: Auto (folds when the panel is narrow, with a minimum width), Pinned (only pinned icons show), Show All (nothing folds), or Compact. Compact shows on each row only the icons that hold a value there, side by side; pinned icons keep a fixed place, and **⋯** lists the rest. |
-    | **Colors** | Tag Color, Tree Line and its width, the View Layer icon style, and the active View Layer colour. |
-    | **{{ op('tks.sync_tree_to_prefs').bl_label }}** | Save these display choices into your preferences. |
+    | **Collapse** | **Mode**: Auto (folds when the panel is narrow, with a minimum width), Pinned (only pinned icons show), Show All (nothing folds), or Compact. Compact shows on each row only the icons that hold a value there, side by side; pinned icons keep a fixed place, and **⋯** lists the rest. **Fold When Narrow** and **Show All Button** are here too. |
+    | **Marks** | **Mark Shared Actions**: how View Layers that share an action are marked. |
+
+**Fold When Narrow** is on by default. When a list is too narrow for its rows, every icon folds into **⋯**, so names and tree lines keep their size. It overrules the Collapse mode.
+
+### :material-eye-plus-outline: Show All { #show-all }
+
+The **Show All** button sits beside the tree. It shows every icon column at once, so you can set values right in the rows. The Collapse mode you chose stays as it was.
+
+1. Switch **Show All Button** on in **Collapse**. It is off at first.
+2. Click **Show All**. Every icon column you have not switched off shows.
+3. Click it again to go back to your Collapse mode.
+
+While **Show All** is on, rows never fold in narrow lists, whatever **Fold When Narrow** says. Switching the button off ends Show All. The button does not show while the Collapse mode is Show All, since nothing folds then.
 
 ??? info "What Previews holds"
     Master toggle, viewport-snapshot button, render button, refresh, size,
@@ -258,15 +290,20 @@ Every switch that changes what this panel shows.
     | --- | --- |
     | **Line Limit** (Debug Console) | Maximum number of log entries to display |
     | **Line Limit** (Undo Monitor) | Maximum number of undo steps to display |
+    | **Divider** | Draw a thin line between the names and the icons of every row |
+    | **Fold When Narrow** | Fold every tree icon into the ⋯ button when a list is too narrow for its rows |
+    | **Line Strength** | How strong the plain tree lines and the divider read, in percent |
     | **Refresh Interval** | Seconds between auto-refresh reads |
     | **Show Cache Version Warning** | Show details about the cache version mismatch between this file and the running add-on |
     | **Show Category** (Process Monitor) | Show category column |
     | **Show Category** (Debug Console) | Show category column (e.g. CORE) |
+    | **Show All Button** | Show the Show All button beside the tree |
     | **Show Detail** | Show the reason or the state behind each step |
     | **Show Exec Time** | Show execution time column |
     | **Show Heartbeat** | Show heartbeat age column |
     | **Show Kind** | Show handler/timer column |
     | **Show Other Sources** | List undo tape files written by other add-on folders too |
+    | **Tag Strip Width** | Thin, Medium or Wide for the tag line and the shared-action mark |
     | **Show Time** | Show when each step happened |
     | **Show Timestamp** | Show timestamp column |
     | **Show Topic** | Show topic/subtopic column |

@@ -62,6 +62,20 @@ Each list can follow the global row height or carry its own: **{{ op('tks.toggle
     Objects, Actions, Slots, Swap List, Swap Materials, Tags, Variants, Prompts,
     Batch Queue, Process Monitor, Debug Log, Profiler, Preferences Setup.
 
+### :material-palette-outline: List Design { #list-design }
+
+The look the tree lists share. The same settings sit in the **List Design** popover; see [List Design](../interface/navigation_panel.md#list-design).
+
+**All Lists** holds the tree lines. **Takes and Variant Tree** holds the tag colour and the view layer marker.
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Tree Line** | On | Draws the thin lines that show the tree levels in every list. |
+| **Line Strength** | 35 % | How strong the plain lines and the divider read, from 0 to 100 %. |
+| **Tag Color** | On | Paints a tag's colour as a line on the row. |
+| **Tag Strip Width** | Medium | Thin, Medium or Wide for the tag line and the shared-action mark. Greyed while **Tag Color** is off. |
+| **View Layer Icon** | Box | **Box** or **Socket** for the active View Layer. **Color** tints the Socket only. |
+
 ## :material-table-column: Columns
 
 Extra columns on the Inspector lists. All default to **on**.
@@ -72,24 +86,23 @@ Extra columns on the Inspector lists. All default to **on**.
 | Actions | Slot Count, Key Count, Fake User |
 | Slots | User Count, Key Count, Action |
 
-## :material-file-tree: Tree
+## :material-file-tree: Tree Icons { #tree }
 
-How the Takes tree looks, and which icons its rows show.
+Which icons the Takes tree rows show, and when they fold. The same settings sit in the **Tree Icons** popover; see [Tree Icons](../interface/navigation_panel.md#tree-display-settings).
 
 | Setting | Default | Description |
 |---------|---------|-------------|
 | **Icons** | On | Per-icon visibility for the ten tree icons. Each toggle carries the icon's own name — Tag, Variant, Action, Compositor and so on. |
 | **Collapse Mode** | Auto | When the overflow `⋯` replaces the icons: Auto (by panel width), Pinned, Show All, or Compact (each row shows only its pinned icons and the icons that hold a value on that row, at any width). |
-| **Tag Color** | On | Tints the tree connection lines by tag colour. |
+| **Fold When Narrow** | On | When a list is too narrow for its rows, every icon folds into `⋯`, so names and tree lines keep their size. It overrules the Collapse mode. |
+| **Show All Button** | Off | Shows the **Show All** button beside the tree. See [Show All](../interface/navigation_panel.md#show-all). |
 
 ??? info "The rest of the tree settings"
     | Setting | Default | Description |
     |---------|---------|-------------|
     | **Pin Outside Collapse** | Still and Render | Which icons stay visible when the overflow `⋯` takes over, one toggle per icon. |
     | **Min Width** | 600 | Panel width in pixels at which Auto collapses. Range 200–800. Shown only in Auto. |
-    | **Tree Line** | On | Draws the connection lines. **Color** sets their colour (dark grey). |
-    | **Strip Width** | Medium | Thin, Medium or Wide lines for the tag colour and the shared-action mark. |
-    | **View Layer Icon** | Box | **Box** or **Socket** for the active View Layer. **Color** (gold) tints the Socket only. |
+    | **Divider** | On | Draws a thin line between the names and the icons of every row, so a cut name shows where it is cut. Its strength follows **Line Strength** in [List Design](#list-design). |
     | **Mark Shared Actions** | Button | **Off**, **Button** or **Tree Line**: how View Layers that share an action are marked. **Color** (blue) applies to Tree Line only. |
 
     The ten icons are Tag, Still, Variant, Action, Compositor, World, Camera,
@@ -188,8 +201,11 @@ Everything on the Interface tab, in one place.
     | **Default Folder** | Default folder pattern for Smart Output reset button |
     | **Delete Group** | Confirm before deleting a Group from the Split View lists. Found in: Context tab (Tree) |
     | **Diff State Click** | Which kind a plain click on the Diff State button switches on |
+    | **Divider** | Draw a thin line between the names and the icons of every row. On in new files |
     | **F12 / Ctrl+F12 (Native)** | Play sound after Blender's built-in F12 / Ctrl+F12 render finishes (any render not started by Takes operators) |
+    | **Fold When Narrow** | Fold every tree icon into the ⋯ button when a list is too narrow for its rows. On in new files |
     | **Frame Budget** | How much time Auto may spend rebuilding outlines in a single frame. One frame at 60 frames per second is about 17 milliseconds, so half of that leaves the other half for Blender's own drawing |
+    | **Line Strength** | How strong the plain tree lines and the divider read, in percent. 35 % in new files |
     | **Mark Shared Actions** | Mark the View Layers that share the active View Layer's action |
     | **Marker Moved to a Free Frame** | Confirm when a new camera marker has to land on a later frame because the one asked for is taken. Found in: Camera popover, Multi-Cam |
     | **Pin Automation Rule** | Start new files with the Automation Rule column pinned open |
@@ -201,9 +217,11 @@ Everything on the Interface tab, in one place.
     | **Pin World** | Start new files with the World column pinned open |
     | **Shape Refresh** | How eagerly a marked outline follows a shape that is being deformed, by a shape key or anything else. Auto measures what each object costs and lets the cheap ones keep up while the heavy ones wait for playback to stop |
     | **Shared Action Color** | Color of the bar marking View Layers that share the active action |
+    | **Show All Button** | Show the Show All button beside the tree. Off in new files |
     | **Show In Mode Row** | Show the Diff State switch in the Takes mode row |
     | **Show In Overlays Menu** | Show the Diff State switch in Blender's own Overlays menu |
     | **Show Tree Lines** | Draw the tree indent lines by default (tag colors have their own switch) |
+    | **Tag Strip Width** | Thin, Medium or Wide for the tag line and the shared-action mark |
     | **Still Mode Click** | Which kind a plain click on the Still Mode button switches on |
     | **Swap Materials List** | How many rows the Swap List shows for materials |
     | **Tag** | Show the Tag column in the tree. On in new files |
