@@ -84,9 +84,7 @@ The Rest State block sits in *Globals ▸ Settings*.
 
 ## :material-dock-window: The Rest State Panel
 
-The Globals tab also carries a foldable **{{ panel('TKS_PT_rest_state').bl_label }}** panel. Its ghost icon fills in once a Rest Action is assigned.
-
-It shows the same Rest Action picker and tip as the Settings block, so use whichever is closer to hand. Only the Settings block adds the **+** button and the **Auto-mirror keyframes** toggle.
+The Rest Action picker, its tip, the **+** button and the **Auto-mirror keyframes** toggle all sit in the Settings block of the Globals tab. The separate Rest State panel is gone.
 
 ## :material-magnet: Manual Rest Tools
 
