@@ -157,7 +157,7 @@ The **{{ op('tks.list_design_settings').bl_label }}** popover is in the row menu
     | Box | Setting | Description |
     |-----|---------|-------------|
     | **All Lists** | **Tree Line** | Draws the thin tree lines. |
-    | **All Lists** | **Line Strength** | How strong the plain lines and the divider read, from 0 to 100 %. At 35 % they match the line a very narrow list shows. Greyed while both lines and divider are off. |
+    | **All Lists** | **Line Strength** | How strong the plain lines and the divider read, from 0 to 100 %, 35 % at first. Greyed while both lines and divider are off. |
     | **Takes and Variant Tree** | **Tag Color** | Paints a tag's colour as a line on the row. |
     | **Takes and Variant Tree** | **Tag Strip Width** | Thin, Medium or Wide for the tag line and the shared-action mark. Greyed while **Tag Color** is off. |
     | **Takes and Variant Tree** | **View Layer Icon** | **Box** or **Socket** for the active View Layer. **Color** tints the Socket only. |
