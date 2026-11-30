@@ -54,6 +54,7 @@ You can also give it standing instructions. See [Prompts](prompts.md).
     | `api.create_group(...)` / `api.assign_to_group(...)` | Make a Scene or View Layer Group and move scenes or view layers into it. |
     | `api.create_world(...)` / `api.create_camera(...)` | Make a new World or camera for a level. |
     | `api.list_presets(...)` / `api.assign_preset(...)` / `api.apply_preset(...)` | List saved presets, put one on a take, view layer, group, scene or Global (or clear it), or apply one once. Saving and deleting have their own verbs. |
+    | `api.get_tree_display(...)` / `api.set_tree_display(...)` | Read or set how the tree's icons look: the icon spacing (Tight, Normal or Wide), Auto mode's Min Width, and the order of the icons. |
     | `api.get_prompt(...)` / `api.set_prompt(...)` / `api.prompts_in_force(...)` | Ask which saved prompt is in force for a take, and assign one to any level of the tree. |
     | `api.set_output(...)` / `api.resolve_path(...)` | Set a scene's render output folder and file name, and check what a path turns into, including every token that will not be filled in. |
     | `api.render_view_layer(..., confirm=True)` / `api.render_status()` / `api.cancel_render()` | Render one take, follow the job, and stop a background render. Status also says how the last job ended. |

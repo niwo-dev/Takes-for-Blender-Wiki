@@ -367,3 +367,4 @@ Every switch on this panel.
     | --- | --- |
     | **Show Groups** | Show Scene Groups and View Layer Groups lists in split view |
     | **Show Takes** | Show Takes list in split view |
+    | **Tree Icons** | The split view follows the tree's icon Spacing and Order |

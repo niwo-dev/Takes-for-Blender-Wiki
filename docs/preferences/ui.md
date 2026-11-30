@@ -101,7 +101,9 @@ Which icons the Takes tree rows show, and when they fold. The same settings sit 
     | Setting | Default | Description |
     |---------|---------|-------------|
     | **Pin Outside Collapse** | Still and Render | Which icons stay visible when the overflow `⋯` takes over, one toggle per icon. |
-    | **Min Width** | 600 | Panel width in pixels at which Auto collapses. Range 200–800. Shown only in Auto. |
+    | **Min Width** | 600 | Panel width in pixels at which Auto collapses. Range 200–1600. At Normal or Wide spacing, raise it. Shown only in Auto. |
+    | **Spacing** | Tight | Tight, Normal or Wide space between the icons of every row. More space makes the icon strip wider and the names shorter. At Normal or Wide a narrow list folds sooner. |
+    | **Order** | Built-in | Pick an icon, then move it left or right. The reset button puts the built-in order back. Every tree row, the Pinned and Compact modes and the `⋯` popup follow it. **Render** always stays last. The icon pie keeps its own layout. |
     | **Divider** | On | Draws a thin line between the names and the icons of every row, so a cut name shows where it is cut. Its strength follows **Line Strength** in [List Design](#list-design). |
     | **Mark Shared Actions** | Button | **Off**, **Button** or **Tree Line**: how View Layers that share an action are marked. **Color** (blue) applies to Tree Line only. |
 
@@ -208,6 +210,7 @@ Everything on the Interface tab, in one place.
     | **Line Strength** | How strong the plain tree lines and the divider read, in percent. 35 % in new files |
     | **Mark Shared Actions** | Mark the View Layers that share the active View Layer's action |
     | **Marker Moved to a Free Frame** | Confirm when a new camera marker has to land on a later frame because the one asked for is taken. Found in: Camera popover, Multi-Cam |
+    | **Order** | The order of the icons in every tree row. Built-in order in new files |
     | **Pin Automation Rule** | Start new files with the Automation Rule column pinned open |
     | **Pin Camera** | Start new files with the Camera column pinned open |
     | **Pin Compositor** | Start new files with the Compositor column pinned open |
@@ -222,6 +225,7 @@ Everything on the Interface tab, in one place.
     | **Show In Overlays Menu** | Show the Diff State switch in Blender's own Overlays menu |
     | **Show Tree Lines** | Draw the tree indent lines by default (tag colors have their own switch) |
     | **Tag Strip Width** | Thin, Medium or Wide for the tag line and the shared-action mark |
+    | **Spacing** | Tight, Normal or Wide space between the icons. Tight in new files |
     | **Still Mode Click** | Which kind a plain click on the Still Mode button switches on |
     | **Swap Materials List** | How many rows the Swap List shows for materials |
     | **Tag** | Show the Tag column in the tree. On in new files |

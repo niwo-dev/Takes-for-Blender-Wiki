@@ -169,10 +169,14 @@ The **{{ op('tks.icon_visibility_settings').bl_label }}** popover is where you c
 ??? info "What Tree Icons holds"
     | Box | Description |
     |-----|-------------|
-    | **Icons** | Per-icon show/hide toggles: Tag, Variant, Action, Compositor, World, Camera, Output Rule, Render. **Divider** draws a thin line between the names and the icons of every row. |
+    | **Icons** | Per-icon show/hide toggles: Tag, Variant, Action, Compositor, World, Camera, Output Rule, Render. **Divider** draws a thin line between the names and the icons of every row. **Spacing** sets the space between the icons. **Order** sets which icon comes first. |
     | **Pin Outside Collapse** | Force certain icons to always show, skipping the overflow **⋯**. |
     | **Collapse** | **Mode**: Auto (folds when the panel is narrow, with a minimum width), Pinned (only pinned icons show), Show All (nothing folds), or Compact. Compact shows on each row only the icons that hold a value there, side by side; pinned icons keep a fixed place, and **⋯** lists the rest. **Fold When Narrow** and **Show All Button** are here too. |
     | **Marks** | **Mark Shared Actions**: how View Layers that share an action are marked. |
+
+**Spacing** has three steps: Tight, Normal and Wide. Tight is the default and looks as before. More space makes the icon strip wider, so the names get shorter. At Normal or Wide a narrow list folds its icons sooner. In Auto mode, raise **Min Width** to keep the icons showing longer.
+
+**Order** moves the icons around. Pick an icon in the drop-down, then click the left or right arrow to move it one place. The reset button puts the built-in order back. Every tree row follows the order, in the Pinned and Compact modes too, and so does the **⋯** popup. **Render** always stays last. The icon pie keeps its own layout and does not follow the order. **Save as Default** keeps the order for new files.
 
 **Fold When Narrow** is on by default. When a list is too narrow for its rows, every icon folds into **⋯**, so names and tree lines keep their size. It overrules the Collapse mode.
 
@@ -291,6 +295,8 @@ Every switch that changes what this panel shows.
     | **Line Limit** (Debug Console) | Maximum number of log entries to display |
     | **Line Limit** (Undo Monitor) | Maximum number of undo steps to display |
     | **Divider** | Draw a thin line between the names and the icons of every row |
+    | **Spacing** | Tight, Normal or Wide space between the icons. Tight in new files |
+    | **Order** | The order of the icons in every tree row. Render always stays last |
     | **Fold When Narrow** | Fold every tree icon into the ⋯ button when a list is too narrow for its rows |
     | **Line Strength** | How strong the plain tree lines and the divider read, in percent |
     | **Refresh Interval** | Seconds between auto-refresh reads |
