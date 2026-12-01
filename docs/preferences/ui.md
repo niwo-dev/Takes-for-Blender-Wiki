@@ -71,7 +71,7 @@ The look the tree lists share. The same settings sit in the **List Design** popo
 | Setting | Default | Description |
 |---------|---------|-------------|
 | **Tree Line** | On | Draws the thin lines that show the tree levels in every list. |
-| **Line Strength** | 35 % | How strong the plain lines and the divider read, from 0 to 100 %. |
+| **Line Strength** | 100 % | How strong the plain lines and the divider read, from 0 to 100 %. |
 | **Tag Color** | On | Paints a tag's colour as a line on the row. |
 | **Tag Strip Width** | Medium | Thin, Medium or Wide for the tag line and the shared-action mark. Greyed while **Tag Color** is off. |
 | **View Layer Icon** | Box | **Box** or **Socket** for the active View Layer. **Color** tints the Socket only. |
@@ -207,7 +207,7 @@ Everything on the Interface tab, in one place.
     | **F12 / Ctrl+F12 (Native)** | Play sound after Blender's built-in F12 / Ctrl+F12 render finishes (any render not started by Takes operators) |
     | **Fold When Narrow** | Fold every tree icon into the ⋯ button when a list is too narrow for its rows. On in new files |
     | **Frame Budget** | How much time Auto may spend rebuilding outlines in a single frame. One frame at 60 frames per second is about 17 milliseconds, so half of that leaves the other half for Blender's own drawing |
-    | **Line Strength** | How strong the plain tree lines and the divider read, in percent. 35 % in new files |
+    | **Line Strength** | How strong the plain tree lines and the divider read, in percent. 100 % in new files |
     | **Mark Shared Actions** | Mark the View Layers that share the active View Layer's action |
     | **Marker Moved to a Free Frame** | Confirm when a new camera marker has to land on a later frame because the one asked for is taken. Found in: Camera popover, Multi-Cam |
     | **Order** | The order of the icons in every tree row. Built-in order in new files |
