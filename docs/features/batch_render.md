@@ -144,7 +144,7 @@ Every View Layer whose **render-toggle** icon is on. Which row is active or sele
 Click the render icon next to a View Layer row to toggle it.
 
 ??? tip "Modifier clicks and render order"
-    - ++shift++ + click — toggle every View Layer in the same scene at once.
+    - ++shift++ + click — toggle the View Layers of the same group at once. On a Scene or group icon, only the rows of that level toggle.
     - ++alt++ + click on a render-menu scope row, or on the sidebar render
       control — force-render every View Layer, even completed ones. Without it the
       queue skips finished ones, unless **Skip Completed** is off.

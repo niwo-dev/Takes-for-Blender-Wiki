@@ -38,7 +38,7 @@ Click any preset to open its picker. Click the **X** at the end of a row to clea
 ??? note "Where's Bookmark?"
     The ninth preset category, **Bookmark**, is deliberately not part of this
     grid — it is a render-config overview, while bookmark save / revert lives
-    in the Channels view.
+    in the Inspector's Watchlist.
 
 ## :material-swap-horizontal: Variants Mode
 

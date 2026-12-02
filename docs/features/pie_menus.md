@@ -42,13 +42,13 @@ Every slot can hold any one of nine actions.
     | Action | What it toggles |
     |--------|-----------------|
     | **Tree View** | Context panel (Takes Tree). |
-    | **Watchlist** | Inspector watchlist. |
-    | **Slotted Mode** | Slotted-mode panel. |
+    | **Watchlist** | Inspector, Watchlist page. |
+    | **Slotted Mode** | Inspector, Slotted Actions page. |
     | **Rules** | Globals → Rules mode. |
     | **Variants** | Globals → Variants (Variant Switch). |
     | **Tags** | Globals → Tags mode. |
     | **Batch Render** | Batch Render panel. |
-    | **Channels** | Inspector → Channels view. |
+    | **Channels** | Inspector, Watchlist page again: the Channels view is part of the Watchlist now. |
     | **None** | Empty slot. |
 
 ## :material-image-multiple: F12 Render Pie
@@ -188,7 +188,7 @@ Default layout: **N** Set as Rest Default, **E** Insert Keyframe (Native), **S**
     | Action | What it does |
     |--------|--------------|
     | **Set as Rest Default** | Insert the current value into the Rest State action at frame 0. |
-    | **Snap Active to Rest** | Snap the active property back to its rest value — no keyframe inserted. |
+    | **Snap Active to Rest** | Snap what the active object has moved off its rest value or its own keys back — no keyframe inserted. |
     | **Snap All to Rest** | Snap every drifted property in the scene to its rest value. |
     | **Insert Keyframe (Native)** | Blender's native keyframe insert for the current editor. |
     | **Open Still** / **Open Animation** | Open the matching sub-pie (offered only while that sub-pie is enabled). |

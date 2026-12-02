@@ -9,7 +9,7 @@ icon: material/school
 ## 1. A shot did not render? The switch that decides <span class="tks-min">4 <span class="tks-min__u">min</span></span> { #1-a-shot-did-not-render-the-switch-that-decides }
 <div class="tks-video" data-video="C2.1">Why did my layer not render? The render toggle, not the selection</div>
 
-Batch render follows the render icon on each row, not what is selected or active. Shift+click the icon to switch a whole scene at once.
+Batch render follows the render icon on each row, not what is selected or active. Shift+click a View Layer icon to switch its whole group at once.
 
 Read more: [Batch Render](../features/batch_render.md#what-gets-rendered)
 

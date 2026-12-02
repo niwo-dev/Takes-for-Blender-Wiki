@@ -49,9 +49,8 @@ The panel shows the source.
 - Hover the icon. The tooltip names the level the value comes from.
 - For the action, the source can read **Rest Mode**.
 - A preset row is dim when inherited. It is bright, with an **X**, when set here.
-
-??? info "What the panel does not show yet"
-    It does not name a source for the Default preset. A preset row shows an info icon when a keyed value differs from the preset.
+- Hover a preset name button. The tooltip names the source (a level, a rule or the Default preset), what that source hides, and the full value order.
+- A preset row shows an info icon when a keyed value differs from the preset.
 
 !!! note "Planned"
     A message that says a setting cannot apply because the value is animated.

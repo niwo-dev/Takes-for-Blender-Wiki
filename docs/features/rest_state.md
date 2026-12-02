@@ -98,7 +98,7 @@ Reach for these when an object is stuck in a pose it picked up from another View
 
 | Tool | Scope |
 |---|---|
-| **Snap Active to Rest** | One property |
+| **Snap Active to Rest** | The active object |
 | **{{ op('tks.snap_selected_to_rest').bl_label }}** | The selected objects |
 | **{{ op('tks.snap_all_to_rest').bl_label }}** | Everything |
 

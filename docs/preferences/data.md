@@ -90,7 +90,7 @@ Where the add-on keeps its own settings.
 |---------|--------------|
 | **Save Mode** | Which tier the settings file goes to: **Add-on**, **Project**, **Shared** or **Local**. |
 | **Configuration File** | Which settings file to load. One picker per tier. |
-| **Autosave Preferences** | On. Saves every change the moment you make it. |
+| **Autosave Preferences** | On. Saves half a second after your last change, and at once when you save the file or quit. Only the settings you changed are written. |
 | **Auto-Restart Dead Processes** | On. Restarts a background render process if it crashes. |
 | **Auto-migrate on File Load** | On. Updates data saved by an older add-on version when you open the file. |
 

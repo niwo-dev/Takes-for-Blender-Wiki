@@ -4,7 +4,7 @@ icon: material/bookmark-multiple
 
 # Bookmarks
 
-**Bookmarks** are quick-access pointers to animatable properties scattered across Blender's UI. Bookmark one and it appears as an editable row in the Inspector's Channels view, wherever the original control lives.
+**Bookmarks** are quick-access pointers to animatable properties scattered across Blender's UI. Bookmark one and it appears as an editable row in the Inspector's Watchlist, wherever the original control lives.
 
 ## :material-format-list-bulleted: What Gets Bookmarked
 
@@ -22,13 +22,13 @@ Any animatable property qualifies — anywhere a right-click menu offers *"Bookm
 
 1. Right-click an animatable property in any panel.
 2. Choose **{{ op('tks.bookmark_property').bl_label }}**.
-3. The bookmark appears in the Inspector's **Channels** view, grouped by target type.
+3. Switch on the bookmark icon in the Inspector's **Watchlist** header. The bookmark appears there, grouped by target type.
 
 ## :material-bookmark-remove: Removing a Bookmark
 
 Right-click a property that is already bookmarked. The menu entry flips to **{{ op('tks.unbookmark_property').bl_label }}**.
 
-It works on the original control and on the Channels row alike, because those rows are the real properties. Bookmark rows carry no separate remove button.
+It works on the original control and on the Watchlist row alike, because those rows are the real properties. Bookmark rows carry no separate remove button.
 
 ## :material-database: Where Bookmarks Live
 
@@ -40,7 +40,7 @@ It works on the original control and on the Channels row alike, because those ro
 
 Save a bookmark set as a **Bookmark preset**, one of the 9 preset categories (see [Render Presets](render_presets.md)). It shares a curated channel layout across scenes or with collaborators.
 
-Click the bookmark icon in the Channels header to show the preset row, then save or revert like any other preset.
+Click the bookmark icon in the Watchlist header to show the preset row, then save or revert like any other preset.
 
 ## :material-swap-horizontal: Import / Export
 

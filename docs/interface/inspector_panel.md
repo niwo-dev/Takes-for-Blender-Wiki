@@ -6,21 +6,19 @@ icon: material/magnify-scan
 
 **Location:** *3D Viewport > Sidebar (++n++) > Takes tab > Inspector*
 
-The Inspector lists the objects the cascade manages, with their actions, slots and sub-data.
+The Inspector lists the objects the cascade manages, with their actions, slots and animated parts.
 
-## :material-toggle-switch: Watchlist vs. Channels
+## :material-toggle-switch: Watchlist and Slotted Actions { #watchlist-vs-channels }
 
-A header toggle swaps the whole view. **Watchlist** shows managed objects, **Channels** shows one object's animatable properties.
+The Inspector has two pages. **Watchlist** shows managed objects with their animated parts. **Slotted Actions** shows the action and slot of the scene, the world and the active object.
 
-??? info "What each mode gives you"
-    Most of this page covers the Watchlist.
+??? info "What each page gives you"
+    Most of this page covers the Watchlist. Pick a page with the two icon buttons in the header.
 
-    | Mode | What it shows |
+    | Page | What it shows |
     |------|---------------|
-    | **Watchlist** (default) | Managed and pinned objects with their actions, slots and sub-data icons. |
-    | **Channels** | Every animatable property of the active object, grouped into Transform, Visibility, Modifiers and more. Adds a **Slotted / Channels** sub-mode toggle, a Bookmarks shelf and Timeline Controls — see [Channels Mode](#channels-mode). |
-
-    The mode sticks for the rest of your Blender session.
+    | **Watchlist** (default) | Managed and pinned objects, each with its animated parts as child rows. A part shows its keyframable values under the list, with a Bookmarks shelf and Timeline Controls — see [Part Values](#channels-mode). The Swap List sits here too — see [Swap List](#swap-list). |
+    | **Slotted Actions** | The Scene, World and Active Object sections, each with its action and slot rows. |
 
 ## :material-pin: Managed vs. Pinned
 
@@ -48,7 +46,7 @@ A **pinned** object keeps its own action instead. Click the **pin icon** on a ro
 
 The watchlist shows every object relevant to the current View Layer.
 
-Click a name to select it in the viewport. Click a sub-data icon to manage that datablock.
+Click a name to select it in the viewport. Click a part row to see its values under the list. Click an icon on a folded row to manage that datablock.
 
 The arrow at the left of an object row folds it open or closed. **{{ op('tks.inspector_tree_fold').bl_label }}** is that arrow. Open, the row lists its animated parts with their key counts. Closed, it shows their icons. ++shift++ + click folds every row the same way.
 
@@ -57,7 +55,8 @@ The arrow at the left of an object row folds it open or closed. **{{ op('tks.ins
     |--------|-------------|
     | **Pin** | Toggle managed or pinned state. |
     | **Name** | Object name — click to select it in the viewport. |
-    | **Sub-data icons** | One compact icon per animated datablock (material, node tree, shape key). |
+    | **Part icons** | On a folded row, one compact icon per animated datablock (material, node tree, data, modifier, object). |
+    | **Part rows** | Under an open row, one row per animated part. It shows the part's key count as *shown / all*, and a key diamond that lights while the first number is above zero. |
     | **Selected** checkbox | Shown left of the name while multi-select is on for objects. It marks the row for the bulk action. |
 
 ??? tip "Filters"
@@ -67,9 +66,9 @@ The arrow at the left of an object row folds it open or closed. **{{ op('tks.ins
 
     The stats row above the Watchlist, Actions and Slots lists carries a filter button, **{{ op('tks.clear_watchlist_filters').bl_label }}**, that switches every filter of that list off.
 
-### :material-arrow-collapse: Compact Mode
+### :material-arrow-collapse: Folded Rows { #compact-mode }
 
-Compact mode shrinks the sub-data into small icons beside each object.
+A folded object row shows its animated parts as small icons beside the name.
 
 A **bright** icon has an action, a **dimmed** one has none. Click an icon to open its action and slot popover.
 
@@ -184,21 +183,22 @@ The **On Duplicate** preference (*Preferences > Workflow > Automations > Actions
 
 ## :material-swap-horizontal: Swap List { #swap-list }
 
-The third view beside **Watchlist** and **Channels**. It swaps single material slots, with no variant setup.
+The Swap List swaps single material slots, with no variant setup. It lives in the Watchlist, as a **Material Swap** part under the object's row.
 
 One row is one material slot on one object, and the material to show there instead. Each take keeps its own rows, so every take can wear its own look.
 
-1. Select the object.
-2. Click **{{ op('tks.msw_add_object').bl_label }}**. Every material slot of the object appears as a row.
-3. On a row, pick the material to swap to. The left side shows what the slot holds without the swap.
+1. Highlight the object's row in the Watchlist.
+2. Open the row menu and pick **{{ op('tks.msw_add_object').bl_label }}**. A **Material Swap** part appears under the object.
+3. Select that part. Every material slot of the object shows as a row under the list.
+4. On a row, pick the material to swap to. The left side shows what the slot holds without the swap.
 
 Clear the swap and the slot goes back to the mesh, so a variant owns it again.
 
 ??? info "The buttons"
     | Button | What it does |
     |---|---|
-    | **{{ op('tks.msw_add_object').bl_label }}** | Adds the active object to the list. |
-    | **{{ op('tks.msw_remove_object').bl_label }}** | Removes the object and all its rows. Every swapped slot goes back to its original material first. |
+    | **{{ op('tks.msw_add_object').bl_label }}** | In the row menu of an object row that has no swap yet: adds the object to the list. |
+    | **{{ op('tks.msw_remove_object').bl_label }}** | In the row menu of the **Material Swap** row: removes the object and all its rows. Every swapped slot goes back to its original material first. |
     | **{{ op('tks.msw_remove_slot').bl_label }}** | Removes the material slot from the object. When more than one take swaps it, they are named first. |
 
 ### :material-help-rhombus: Settle Lost Swap & Settle Lost Slot { #settle-lost-swap }
@@ -304,21 +304,21 @@ Each override takes the place of its linked object in your collections, and the 
 ??? warning "When an override fails"
     A warning says how many objects could not be overridden. The Info editor lists their names.
 
-## :material-rhombus-outline: Channels Mode
+## :material-rhombus-outline: Part Values { #channels-mode }
 
-Flip the header toggle (see [Watchlist vs. Channels](#watchlist-vs-channels)) and the Inspector becomes a keyframing surface. It lists every animatable **property** of the active target.
+Select a part row in the Watchlist (see [Watchlist and Slotted Actions](#watchlist-vs-channels)) and the Inspector becomes a keyframing surface. It lists every animatable **property** of that part.
 
-The [navigation pie](../features/pie_menus.md#navigation-pie-slot-actions) slots **Slotted Mode** and **Channels** switch between the two sub-modes.
+In the [navigation pie](../features/pie_menus.md#navigation-pie-slot-actions), the **Watchlist** and **Channels** slots open the Watchlist page and **Slotted Mode** opens Slotted Actions.
 
 ### :material-format-list-text: What the view is made of
 
-Four bands, top to bottom: frame navigation, target-type rows, search and filter, then the property groups.
+Four bands, top to bottom: frame navigation, part buttons, search and filter, then the property groups.
 
 ??? info "Each band in detail"
     | Element | What it does |
     |---------|--------------|
     | **Frame-navigation bar** | Timeline controls, when enabled — jump between keyframes with Blender's own previous and next arrows, plus the **{{ op('tks.delete_all_inspector_keys').bl_label }}** trash button and **{{ op('tks.toggle_channel_view_mode').bl_label }}**, one button that switches the view between all frames (pressed, the default) and only the channels keyed on the frame you are on. |
-    | **Target-type rows** | One row per animated datablock type on the active object. The left side switches the view to that target; the right side counts its keys. |
+    | **Part buttons** | Under an object row, one button per animated datablock type on the object. The left side switches the view to that target; the right side counts its keys. |
     | **Search & filter** | A search field narrows the property list, the red ✕ clears it. A source filter limits rows to **All / Native / Add-on** properties. |
     | **Property groups** | Collapsible sub-panels — Transform, Delta Transform, Visibility, Viewport Display, Light Settings, Lens & Sensor, Modifiers, General Properties — each row showing its live value. |
 
@@ -344,7 +344,7 @@ The trash button in the frame-navigation bar runs **{{ op('tks.delete_all_inspec
 
 ### :material-bookmark-multiple: Bookmarks shelf
 
-The bookmark icon in the Channels header reveals the Bookmarks shelf.
+The bookmark icon in the Watchlist header reveals the Bookmarks shelf.
 
 Bookmarked target types stay switchable even with no keyframes, so your favourites never drop out of the list.
 

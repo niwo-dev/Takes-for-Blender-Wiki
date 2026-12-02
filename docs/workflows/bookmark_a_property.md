@@ -8,8 +8,8 @@ When the one value you keep tweaking is buried five panels deep.
 
 1. Right-click that property, anywhere in Blender's UI.
 2. Choose **{{ op('tks.bookmark_property').bl_label }}**.
-3. Open the **Inspector** panel and flip its header toggle to **Channels**.
-4. Click the bookmark icon in the **Channels** header to reveal the Bookmarks shelf.
+3. Open the **Inspector** panel on its **Watchlist** page.
+4. Click the bookmark icon in the **Watchlist** header to reveal the Bookmarks shelf.
 5. Edit or keyframe the property from its row there.
 
 You now have every scattered control you care about on one shelf.

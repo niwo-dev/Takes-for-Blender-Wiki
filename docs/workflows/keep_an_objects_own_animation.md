@@ -7,7 +7,7 @@ icon: material/pin
 When one object should hold onto its own action instead of taking the cascade's.
 
 1. Open the **Inspector** panel in the **Takes** tab (++n++).
-2. Switch the header toggle to **Watchlist** if it is showing **Channels**.
+2. Pick the **Watchlist** page in the header if it is showing **Slotted Actions**.
 3. Find the object's row in the list.
 4. Click the **pin icon** at the start of that row.
 5. Assign the action you want by hand in the **Actions & Slots** section.

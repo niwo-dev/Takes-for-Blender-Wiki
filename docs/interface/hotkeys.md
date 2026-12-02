@@ -167,7 +167,7 @@ The Variant Tree takes the same [Tree Edits](#tree-edits) keys. **Delete** alway
 | Click | Turn this View Layer on or off in the queue. |
 | ++alt++ + click | **{{ op('tks.show_rendered_image').bl_label }}** — open the image already rendered and saved for this View Layer, in the Render Result. Needs a finished render. |
 | ++ctrl++ + click | **Render & save** it through the queue. |
-| ++shift++ + click | Toggle every View Layer in this scene. |
+| ++shift++ + click | Toggle the View Layers of its own group, or the scene's ungrouped View Layers when it has none. On a Scene or group icon it reaches only the rows of that level: the Scenes of its Scene Group, or the sibling groups. |
 | Click **Render All Previews** | Preview the selected View Layers. |
 | ++alt++ + click **Render All Previews** | Preview every View Layer in every scene. |
 

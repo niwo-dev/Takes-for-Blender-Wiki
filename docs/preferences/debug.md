@@ -17,12 +17,14 @@ icon: material/bug
 
 Everything here starts off. Turn on **Enable Debug Logging** first — the groups below appear only then.
 
+Errors are the exception: they are always written to the log, even with logging off. An error that repeats from the same place is written once every 2 seconds.
+
 | Setting | What it does |
 |---------|--------------|
 | **Enable Debug Logging** | The master switch. |
 | *File* → **Folder**, **File Name** | Where the log goes. Leave both empty and the panel prints the default path. A day's log stops at 20 MB per file and goes on in a numbered part; the five newest parts stay. |
 | *Console* → **Print to Console** | Echo the same lines into Blender's System Console. |
-| *Console* → **Levels** | Which severities reach the log: **Debug**, **Info**, **Warning**, **Error**. |
+| *Console* → **Levels** | Which severities reach the log: **Debug**, **Info**, **Warning**. Errors always do. |
 | *Tools* → **Export Debug Log**, **Email Dev Support** | Save a copy to send on, or open a support mail. |
 
 ## :material-format-list-checkbox: Topics

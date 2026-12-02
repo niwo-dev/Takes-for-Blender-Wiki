@@ -30,7 +30,7 @@ The bottom row is the panel switcher. Click a tab to show that panel and hide th
 ??? info "Top row — right side: warnings, save, help, gear"
     | Control | Description |
     |---------|-------------|
-    | **Warning icons** | One small red icon per warning family that has something to show: **Presets**, **Cascade**, **Cameras**, **Variants**, **Objects**, **System**. Hover one to see which warnings are inside and how many. Click it to open that family's panel below the header — see [Warnings](#warnings). The cache notice (box icon) keeps an icon of its own. |
+    | **Warning icons** | One small red icon per warning family that has something to show: **Presets**, **Cascade**, **Cameras**, **Variants**, **Objects**, **System**. Hover one to see which warnings are inside and how many. Click it to open that family's panel below the header — see [Warnings](#warnings). |
     | **Save** | Appears in red when there are unsaved preference changes. Click it to save. |
     | **Help** | Opens the documentation (this wiki). |
     | **Settings (gear)** | Click — opens the addon's preferences. **Alt+Click** — toggles the hidden diagnostic panel ([Process Monitor / Debug Console / View Layer Switch Profiler](../features/process_monitor.md)). Its sidebar carries **Restart Processes**, and each view adds its own: **{{ op('tks.dm_copy').bl_label }}** in the Debug Console, and **{{ op('tks.undo_monitor_record').bl_label }}**, **{{ op('tks.undo_monitor_copy').bl_label }}** and **{{ op('tks.um_log_files').bl_label }}** in the Undo Monitor. See [Debug](../preferences/debug.md). |
@@ -43,7 +43,7 @@ The bottom row is the panel switcher. Click a tab to show that panel and hide th
     |-----|-------|
     | **{{ panel('TKS_PT_Globals').bl_label }}** (world icon, no text label) | Project-wide settings, presets, rules, tags, Variant Switch — see [Globals Panel](../features/globals.md). |
     | **{{ panel('TKS_PT_Context').bl_label }}** | The Takes Tree and per–View Layer cascade. |
-    | **{{ panel('TKS_PT_Inspector').bl_label }}** | Watchlist of managed and pinned objects with their actions and slots, plus the Channels view — a property-centric keyframing mode listing every animatable property of the active object (see [Channels Mode](inspector_panel.md#channels-mode)). |
+    | **{{ panel('TKS_PT_Inspector').bl_label }}** | Watchlist of managed and pinned objects with their animated parts and actions, each part showing its keyframable values (see [Part Values](inspector_panel.md#channels-mode)), plus the Slotted Actions page. |
     | **{{ panel('TKS_PT_BatchRender').bl_label }}** | Render queue and modal/background controls. |
 
     A **link toggle** (🔗 / 🔓) sits between Context and Inspector. With it on, clicking
@@ -230,7 +230,8 @@ Click the family icon again to close the panel. Opening another family closes th
     | **Objects** | Waiting Objects | An object you set to a take wears no action yet. | The objects, each with an action picker or a way back to the take. |
     | **Objects** | Linked Objects | A watched object comes from another file and has no library override yet, or a linked file is missing. | The **Linked Files** card: each file with buttons to show, reload and override its objects. See [Linked Files](inspector_panel.md#linked-files). |
     | **Objects** | Adopted Objects | The file was made without Takes and came with its own animation. | The card described [below](#adopted). |
-    | *(own icon, box)* | Cache Version | The active scene was last saved by a different addon version (a MAJOR.MINOR mismatch), so cached tree data may be stale. | A cache notice with a refresh action. It belongs to no family, so opening a family never hides it. |
+    | **System** | Cache Version | The active scene was last saved by a different addon version (a MAJOR.MINOR mismatch), so cached tree data may be stale. | A cache notice with a refresh action. |
+    | **System** | Undo Shortcuts | A shortcut of yours, or a switched-off add-on key, stops **{{ pref('undo_gesture_macro').label }}** from working. | The card described [below](#undo-shortcuts). |
     | **System** | View Layer Preload | [View Layer Preload](context_properties.md#view-layer-preload) is enabled and a preload is running, or some layers are still cold ("Not Ready"). | The per-layer preload panel — readiness state for every View Layer, per-section Preload buttons, Cancel and ETA while running. It can open the **System** family **automatically** when an automatic preload starts, if you opt in via the preferences. |
 
 ### :material-folder-alert-outline: Output Path Faults { #output-path-faults }
@@ -260,9 +261,9 @@ It asks one question. **Keep It All** leaves everything as it is. **Decide One b
 
 ### Autokey Is Being Blocked
 
-This warning has no badge. It appears on its own, right below the navigation bar.
+This warning is a member of the **System** family. Open the System panel to see it.
 
-It means Autokey is on, but Blender would silently swallow your keyframes anyway. Pick **Let Takes Manage** to hand the setting to Takes, or **Keep Setting** to leave it alone.
+It means Autokey is on, but Blender would silently swallow your keyframes anyway. Pick **Let Takes Manage** to hand the setting to Takes. The warning stays until Autokey keys again or you switch Autokey off.
 
 ??? warning "Why your keys vanish, and what each button does"
     Blender's *Only Insert Available* preference skips any channel that has never been
@@ -272,12 +273,27 @@ It means Autokey is on, but Blender would silently swallow your keyframes anyway
     | Button | Effect |
     | -------- | -------- |
     | **Let Takes Manage** | Takes borrows the preference: it switches *Only Insert Available* off while Autokey is on, and hands it back when Autokey goes off. Turns on **Manage 'Only Insert Available'** in [Preferences ▸ Workflow](../preferences/workflow.md). |
-    | **Keep Setting** | Takes never touches the preference, and the warning stays silenced for good. You can re-enable the automation later under [Preferences ▸ Workflow](../preferences/workflow.md). |
 
-    The same two choices appear as a one-time **Autokey Setup** popup the first time you
-    toggle Autokey. Changing *Only Insert Available* by hand while Takes is holding it
+    The first time you toggle Autokey, a one-time **Autokey Setup** popup asks the same
+    question and also offers to keep Blender's setting. If you keep it, Takes never touches the
+    preference, and you can re-enable the automation under
+    [Preferences ▸ Workflow](../preferences/workflow.md). The warning here stays until you
+    let Takes manage it. Changing *Only Insert Available* by hand while Takes is holding it
     withdraws your consent — Takes stops managing it and the warning returns, so you can
     decide again.
+
+### Undo Shortcuts { #undo-shortcuts }
+
+This **System** warning means **{{ pref('undo_gesture_macro').label }}** cannot work for the shortcuts it lists. A move can then need two ++ctrl+z++ presses, with no action in the tree between them.
+
+The card lists up to four shortcuts, then "and N more". Each one is a shortcut that something else holds first, or an add-on key that was switched off by hand.
+
+??? info "What each button does"
+    | Button | What it does |
+    |--------|--------------|
+    | **{{ op('tks.undo_keys_repair').bl_label }}** | Opens a dialog that lists each shortcut and what changes. Confirm it and the blocking shortcuts are switched off, not deleted, and a switched-off add-on key is switched on again. No other shortcut changes. |
+    | **Change Myself** | Opens Blender's keymap preferences, so you change the listed shortcuts yourself. |
+    | **Keep Mine** | Asks you to confirm, then switches **{{ pref('undo_gesture_macro').label }}** off and leaves your shortcuts as they are. A move can then need two ++ctrl+z++ presses. Switch it on again in the add-on's preferences, see [Debug](../preferences/debug.md). |
 
 ## :material-keyboard: Hotkeys
 
