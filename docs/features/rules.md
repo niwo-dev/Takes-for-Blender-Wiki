@@ -54,6 +54,8 @@ Take → View Layer → View Layer Group → Scene → Scene Group → Global
 
 Rules are evaluated on every View Layer switch, batch render and cascade sync.
 
+A rule's preset follows the same order as a preset you set yourself: a rule on a nearer tier beats a preset set on a farther tier, in every slot. For a file that came out differently, see [Presets Follow the Value Order](../interface/navigation_panel.md#warnings).
+
 ## :material-pencil: Editing a Rule
 
 1. Open *Globals > Rules*.

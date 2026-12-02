@@ -51,3 +51,6 @@ To update to a newer version:
 !!! note "Settings Persistence"
     Your addon preferences are saved to a JSON file and persist across updates
     as long as **Autosave Preferences** is enabled (default).
+
+!!! tip "Files changed under a running Blender"
+    If the add-on's files change while Blender runs, a red **Add-on Changed** warning appears in the Takes panel. Save your file and click **Restart Blender** there. See [Warnings](../interface/navigation_panel.md#warnings).

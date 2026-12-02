@@ -24,6 +24,8 @@ Its header carries a four-button switcher for choosing which view you see.
     | **View Layer Switch Profiler** | Time | Per-step timing for the most recent View Layer switch. |
     | **Undo Monitor** | Recover | Every step the add-on takes around a Ctrl+Z, in order. See [Undo-Redo](../preferences/debug.md#undo-redo). |
 
+    The **View Layer Switch Profiler** splits Blender's own recalculation after the switch into **Per Object** and **Per Modifier** groups, with a row for the layer build and count rows for the objects updated. A **Re-warm** group reports the last background re-warm: the layers warmed, the time per layer, and how the run ended.
+
     The gear shows the **Process Monitor** and **Debug Console** — they are the same
     panel in two modes. The **View Layer Switch Profiler** and the **Undo Monitor** are
     separate panels, reached from the switcher. The switcher is mirrored in their
@@ -47,7 +49,7 @@ Click a row to switch that one process off. Disabled rows stop firing until you 
     |-------|--------|
     | **Core** | View Layer switch, load, undo and redo handlers, cache checks, viewport tool sync. |
     | **UI Sync** | Tree drawing, list syncing, panel redraws. |
-    | **Rest State** | View Layer switch hook, autokey mirror, action restore, rest cache. |
+    | **Rest State** | View Layer switch hook, autokey mirror, action restore, rest cache, and **Rest Action Watch**, which skips undo and redo. |
     | **Still Mode** | The Still frame lock. |
     | **Cameras** | Camera playhead follow and reset. |
     | **Diff State** | Geometry watch, frame watch, load reset. |

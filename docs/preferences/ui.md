@@ -13,7 +13,7 @@ Where the Takes panels show, and which tab each place opens with. These settings
 | Setting | Default | Description |
 |---------|---------|-------------|
 | **Takes Panels** | Both | **Sidebar**, **Own Editor** or **Both**: show the Takes panels in the 3D View sidebar, in an own Takes editor, or in both. |
-| **Tab per Place** | On | The sidebar and the Takes editor each keep their own open tab. Off: both show the same tab. Greyed unless **Takes Panels** is **Both**. |
+| **Tab per Place** | On | The sidebar and the Takes editor each keep their own open tab. Each Takes editor saves its open tab with the file. Off: both show the same tab. Greyed unless **Takes Panels** is **Both**. |
 | **Sidebar Start Tab** | Inspector | The tab the sidebar opens with (Context, Globals, Inspector or Batch Render), applied when Blender starts and after a file is opened. Greyed while **Takes Panels** is **Own Editor**. |
 | **Editor Start Tab** | Context | The tab the Takes editor and the Takes window open with. Greyed unless **Takes Panels** is **Both** and **Tab per Place** is on. |
 
@@ -96,6 +96,7 @@ Extra columns on the Inspector lists. All default to **on**.
 | Objects | Action, Slot |
 | Actions | Slot Count, Key Count, Fake User |
 | Slots | User Count, Key Count, Action |
+| Inspector Channels | **Source Button**: the small info button at the end of each Channels row. Hover it to see who holds the value. On |
 
 ## :material-file-tree: Tree Icons { #tree }
 
@@ -237,6 +238,7 @@ Everything on the Interface tab, in one place.
     | **Show In Overlays Menu** | Show the Diff State switch in Blender's own Overlays menu |
     | **Show Tree Lines** | Draw the tree indent lines by default (tag colors have their own switch) |
     | **Sidebar Start Tab** | The tab the 3D View sidebar opens with |
+    | **Source Button** | Show the info button at the end of each Inspector Channels row. Found in: Columns |
     | **Tag Strip Width** | Thin, Medium or Wide for the tag line and the shared-action mark |
     | **Spacing** | Tight, Normal or Wide space between the icons. Tight in new files |
     | **Still Mode Click** | Which kind a plain click on the Still Mode button switches on |

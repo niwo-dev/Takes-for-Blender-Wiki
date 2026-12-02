@@ -49,6 +49,8 @@ The bottom row is the panel switcher. Click a tab to show that panel and hide th
     A **link toggle** (🔗 / 🔓) sits between Context and Inspector. With it on, clicking
     either reveals both at once. With it off, the switcher returns to one-at-a-time mode.
 
+Choose **Window ▸ New Takes Window** to open the Takes panels in a window of their own. It shares the main window's view layer, so picking a take there switches the main viewport. The menu item appears only when **Takes Panels** in [Preferences ▸ Interface](../preferences/ui.md#panels) is **Own Editor** or **Both**.
+
 ## :material-file-tree: The Takes Tree
 
 One list for your whole project. Five tiers live in the tree.
@@ -79,9 +81,13 @@ Every View Layer row carries a strip of cascade override icons. They show at a g
     - **Output** — Output tag/rule
     - **Render** — Render preset
 
+Double-click a row's icon to fold or unfold that row. Double-clicking the name still renames it.
+
 ??? tip "Narrow panels: the overflow ⋯ button"
     When the panel is narrow, the cascade icons collapse into one **⋯** button.
     Click it to open a popover showing all icons in full. The popover also lists the icons you switched off under **Icons**.
+
+    The **⋯** button shows what hides behind it. It is dim while none of those icons holds a value, bright while one does, and red while one has a problem. The Render icon never lights it.
 
     On a take, the popover has a **Note** place in the Tag slot, so you can write a note while the Tag icon is folded. ++alt++ + click on the note keeps it; clear it in its editor.
 
@@ -138,6 +144,11 @@ Ticked rows are what these actions work on, instead of the highlighted row alone
 - **{{ op('tks.delete_selected_context_items').bl_label }}** with the **−** button.
 - ++shift++ + click an up or down arrow, as above.
 - Group, ungroup, and paste of View Layer settings.
+
+??? info "Mixed ticks and skipped rows"
+    With different kinds of rows ticked, ++ctrl+g++ or ++alt+g++ opens a small dialog: **Several kinds of rows are ticked. Pick what to group.** It lists Scenes, Scene Groups, View Layers and View Layer Groups. View Layers are offered per scene, or as one group per scene.
+
+    Paste, **Push to Selected** and **Push Tag to Selected** use only ticks that count: the list is in multi-select and no type filter hides the row. Their last message ends with how many ticked rows they skipped, for example "Skipped 3 ticked rows that are hidden."
 
 Click a stat icon to filter by type. Only rows of that type then show a tick and count. See [Multi-Select](hotkeys.md#multi-select).
 
@@ -216,6 +227,7 @@ Click the family icon again to close the panel. Opening another family closes th
     | Family | Warning | Trigger | What it surfaces |
     |--------|---------|---------|------------------|
     | **Presets** | Preset Changes | One or more render-related presets are **dirty** (edited live, not saved). | Per-tier list of dirty preset types and Accept / Revert controls. |
+    | **Presets** | Presets Follow the Value Order | You opened a file whose presets now resolve differently, because a rule on a nearer level beats a preset on a farther one. | A card that lists each take, slot, old and new preset, and where the answer comes from. **Got it** closes it. **List all takes** lists every take. |
     | **Presets** | Missing Presets | One or more cascade preset references point to a JSON file that no longer exists. | Missing-preset list with file paths so you can re-import or re-create. |
     | **Cascade** | Rest Drift | The Rest Action is drifting from the current values for one or more managed objects. | Rest-drift list with per-property snap controls. |
     | **Cascade** | Slot Names | A slot rename is pending — a slot's name no longer matches its template. | Slot-mismatch list with rename actions. |
@@ -226,10 +238,11 @@ Click the family icon again to close the panel. Opening another family closes th
     | **Variants** | Variant Conflicts | A [Variant Switch](../features/variant_switch.md) would collapse two materials of one pool onto a single object, or two products drive the same object. | Conflict list naming the products, pools and objects involved, plus a rescan. |
     | **Presets** | Incompatible Presets | One or more preset JSON files on disk were written by an incompatible schema version. | Incompatible-preset list with quarantine / migrate actions — see [Render Presets](../features/render_presets.md). |
     | **Cameras** | Multi-Cam Paused | A take cuts between cameras while it is pinned to one frame, or two cuts sit on the same frame. | The takes involved, with the fix for each. |
-    | **Variants** | Lost Swaps | A material swap's slot was removed. | The lost swaps, to move or let go. |
+    | **Variants** | Lost Swaps | A material swap's slot was removed. | The lost swaps, to move or let go. **Drop All Swaps** lets go of every lost swap at once. |
     | **Objects** | Waiting Objects | An object you set to a take wears no action yet. | The objects, each with an action picker or a way back to the take. |
     | **Objects** | Linked Objects | A watched object comes from another file and has no library override yet, or a linked file is missing. | The **Linked Files** card: each file with buttons to show, reload and override its objects. See [Linked Files](inspector_panel.md#linked-files). |
     | **Objects** | Adopted Objects | The file was made without Takes and came with its own animation. | The card described [below](#adopted). |
+    | **System** | Add-on Changed | The add-on's files changed on disk while Blender runs, so the session still runs the old code. | A red box with **Save File** and **Restart Blender**. **Save File** is greyed when the file was never saved or has nothing to save. **Restart Blender** opens a new Blender on this file and closes this one, and asks first if the file has unsaved changes. |
     | **System** | Cache Version | The active scene was last saved by a different addon version (a MAJOR.MINOR mismatch), so cached tree data may be stale. | A cache notice with a refresh action. |
     | **System** | Undo Shortcuts | A shortcut of yours, or a switched-off add-on key, stops **{{ pref('undo_gesture_macro').label }}** from working. | The card described [below](#undo-shortcuts). |
     | **System** | View Layer Preload | [View Layer Preload](context_properties.md#view-layer-preload) is enabled and a preload is running, or some layers are still cold ("Not Ready"). | The per-layer preload panel — readiness state for every View Layer, per-section Preload buttons, Cancel and ETA while running. It can open the **System** family **automatically** when an automatic preload starts, if you opt in via the preferences. |
@@ -237,6 +250,8 @@ Click the family icon again to close the panel. Opening another family closes th
 ### :material-folder-alert-outline: Output Path Faults { #output-path-faults }
 
 This **System** warning lists every Output path that would go to the wrong place or be refused. Each row has a **{{ op('tks.fix_output_fault').bl_label }}** button. **{{ op('tks.fix_output_faults').bl_label }}** repairs a scene or the whole file.
+
+Each scene has its own box that you can fold. A fault row shows the old path and the new one, with a refresh-icon button (**{{ op('tks.fix_output_fault').bl_label }}**) and a pencil button (**{{ op('tks.edit_output_fault').bl_label }}**) to edit it by hand. The warning lists faults even while the **Output** tab is closed.
 
 **{{ op('tks.show_output_settings').bl_label }}** takes you to the scene with the fault. It opens the **Output** tab of the Properties editor, where the red fields are.
 
@@ -292,7 +307,7 @@ The card lists up to four shortcuts, then "and N more". Each one is a shortcut t
     | Button | What it does |
     |--------|--------------|
     | **{{ op('tks.undo_keys_repair').bl_label }}** | Opens a dialog that lists each shortcut and what changes. Confirm it and the blocking shortcuts are switched off, not deleted, and a switched-off add-on key is switched on again. No other shortcut changes. |
-    | **Change Myself** | Opens Blender's keymap preferences, so you change the listed shortcuts yourself. |
+    | **Change Myself** | Opens Blender's keymap preferences, so you change the listed shortcuts yourself. If Blender cannot open them, the button says so and does nothing. |
     | **Keep Mine** | Asks you to confirm, then switches **{{ pref('undo_gesture_macro').label }}** off and leaves your shortcuts as they are. A move can then need two ++ctrl+z++ presses. Switch it on again in the add-on's preferences, see [Debug](../preferences/debug.md). |
 
 ## :material-keyboard: Hotkeys

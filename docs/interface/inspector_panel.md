@@ -20,6 +20,8 @@ The Inspector has two pages. **Watchlist** shows managed objects with their anim
     | **Watchlist** (default) | Managed and pinned objects, each with its animated parts as child rows. A part shows its keyframable values under the list, with a Bookmarks shelf and Timeline Controls — see [Part Values](#channels-mode). The Swap List sits here too — see [Swap List](#swap-list). |
     | **Slotted Actions** | The Scene, World and Active Object sections, each with its action and slot rows. |
 
+The switch time badge on the action row gives the full time of the last view layer switch, with the add-on's share in brackets, such as "365ms (190ms)". It reads the same with the step row open or closed. In a narrow row it shows the full time alone.
+
 ## :material-pin: Managed vs. Pinned
 
 A **managed** object takes its action from the cascade of the active View Layer.
@@ -49,6 +51,8 @@ The watchlist shows every object relevant to the current View Layer.
 Click a name to select it in the viewport. Click a part row to see its values under the list. Click an icon on a folded row to manage that datablock.
 
 The arrow at the left of an object row folds it open or closed. **{{ op('tks.inspector_tree_fold').bl_label }}** is that arrow. Open, the row lists its animated parts with their key counts. Closed, it shows their icons. ++shift++ + click folds every row the same way.
+
+The row menu beside the list is greyed out until you select a row. The same goes for the menus of the Actions and Slots lists.
 
 ??? info "The columns"
     | Column | Description |
@@ -312,7 +316,7 @@ In the [navigation pie](../features/pie_menus.md#navigation-pie-slot-actions), t
 
 ### :material-format-list-text: What the view is made of
 
-Four bands, top to bottom: frame navigation, part buttons, search and filter, then the property groups.
+Four bands, top to bottom: frame navigation, part buttons, search and filter, then the property groups. The part buttons start with **All**, which is active whenever you select an object.
 
 ??? info "Each band in detail"
     | Element | What it does |
@@ -323,6 +327,8 @@ Four bands, top to bottom: frame navigation, part buttons, search and filter, th
     | **Property groups** | Collapsible sub-panels — Transform, Delta Transform, Visibility, Viewport Display, Light Settings, Lens & Sensor, Modifiers, General Properties — each row showing its live value. |
 
     A property row that carries no label of its own shows Blender's name for that property.
+
+    Rows of the object, its data, modifiers, shape keys, particles and material also end in a small info button. Hover it to see which step (File, Rest value, Value Lock, Camera Visibility, Keys and so on) holds the value. Hide the button with **Source Button** under [Interface → Columns](../preferences/ui.md#columns).
 
     Every property row ends in Blender's native **keyframe decorator** (the diamond), so
     keying works exactly as in the Properties editor. Values driven by a driver or the

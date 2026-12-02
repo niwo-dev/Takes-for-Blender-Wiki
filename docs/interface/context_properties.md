@@ -296,7 +296,14 @@ The **+** adds a blank take. **{{ op('tks.new_take_from_here').bl_label }}** sta
 
 The first switch to a View Layer can be slow. **Preload View Layers** builds them in the background.
 
-It only runs when you enable preloading in the preferences.
+It only runs when you enable preloading in the preferences. While a preload runs, every mode button in the Navigation panel is greyed, so nothing clashes with it.
+
+??? info "Re-warm after a switch"
+    After you switch view layer, Takes also re-builds the other layers in the background, so the next switch stays quick. It only warms layers in Still Mode. The layers you visited last go first, then the nearest in the tree. It is on by default.
+
+    - **{{ pref('rewarm_viewlayers').label }}** turns it on or off.
+    - **{{ pref('rewarm_timing').label }}**: **When Idle** (the default) builds a layer only after you stop working for a moment. **Paced** builds while you work and rests after each layer, as long as **Pacing** says.
+    - **{{ pref('rewarm_show_progress').label }}** (off by default) draws a thin progress bar in the Navigation panel.
 
 ??? info "Preload controls"
     Preloading never changes the layer you are currently on. While it is disabled

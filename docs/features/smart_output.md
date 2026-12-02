@@ -58,6 +58,10 @@ The pencil button beside a pattern opens the **{{ op('tks.syntax_cheat_sheet_pop
 
 Choose the style you like with **{{ pref('smart_output_bracket_style').label }}**, under *Preferences > Workflow > Render > Render Output*.
 
+After you change it, the status bar says for a few seconds how many output fields still use the old brackets. Those fields turn red. **{{ op('tks.sync_brackets').bl_label }}** converts them.
+
+With **{{ pref('smart_output_auto_sync_brackets').label }}** on, the change converts them for you: every output field of every scene in the open file, and the add-on's two default names. A field that holds a `{token}` in curly brackets is left alone and counted, because Blender's own path templates use them. The setting is off by default.
+
 ??? info "All seven styles"
     | Style | Syntax | Example |
     |-------|--------|---------|

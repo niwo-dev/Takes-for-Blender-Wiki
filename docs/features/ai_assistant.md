@@ -37,10 +37,11 @@ You can also give it standing instructions. See [Prompts](prompts.md).
 
     | Verb | What it does |
     |------|--------------|
-    | `api.status()` | What the engine is doing right now — switching, preloading, or rendering. |
+    | `api.status()` | What the engine is doing right now — switching, preloading, or rendering. It also gives the number of errors logged since start and the last five. |
     | `api.describe()` | The project's shape: scenes, view layers, takes, and their names. |
     | `api.help()` | The guide plus the live verb list, read from the installed build. |
-    | `api.explain(...)` | Which cascade tier won for a property, and with what value. |
+    | `api.explain(...)` | Which cascade tier won for a property, and with what value. For a camera, world, compositor or action it also says which step of the value order, which level or which mode holds the live value. |
+    | `api.explain_channel(...)` | Who holds the value of one Inspector Channels row (object, data, modifier, shape key, particle or material), with the step and its label, such as Rest value, Value Lock or Keys. Read-only. |
     | `api.list_variants()` | Every product and its variant names. |
     | `api.create_take(...)` | Start the next round — returns the name the engine chose. |
     | `api.rename_take(...)` | Give a take a meaningful name instead of `Take_002`. |
@@ -52,12 +53,18 @@ You can also give it standing instructions. See [Prompts](prompts.md).
     | `api.action_name_patterns()` / `api.set_action_name_patterns(...)` | Read or set your action name patterns, your standard, and how the list shows names. |
     | `api.create_scene(...)` / `api.create_view_layer(...)` | Make a new scene or view layer, empty or as a copy of another. |
     | `api.create_group(...)` / `api.assign_to_group(...)` | Make a Scene or View Layer Group and move scenes or view layers into it. |
+    | `api.delete_group(...)` | Delete a Scene or View Layer Group. Its members move to *Ungrouped*. The default group cannot be deleted. |
     | `api.create_world(...)` / `api.create_camera(...)` | Make a new World or camera for a level. |
     | `api.list_presets(...)` / `api.assign_preset(...)` / `api.apply_preset(...)` | List saved presets, put one on a take, view layer, group, scene or Global (or clear it), or apply one once. Saving and deleting have their own verbs. |
-    | `api.get_tree_display(...)` / `api.set_tree_display(...)` | Read or set how the tree's icons look: the icon spacing (Tight, Normal or Wide), Auto mode's Min Width, and the order of the icons. |
+    | `api.get_tree_display(...)` / `api.set_tree_display(...)` | Read or set how the tree's icons look: the Collapse mode (Auto, Pinned, Show All or Compact), which icon columns show and which are pinned, Fold When Narrow, the icon spacing (Tight, Normal or Wide), Auto mode's Min Width, and the order of the icons. It also covers the List Design settings (Tree Line, Line Strength, Tag Color, Tag Strip Width, View Layer Icon and its color), the divider, and Show All with its button. Show All needs a compact mode and the button on; it is off after File > Open. |
+    | `api.takes_editor_areas()` / `api.open_takes_editor()` / `api.set_takes_placement(...)` | List the Takes editors, open one in a new window (like Window > New Takes Window), and choose where Takes shows: sidebar, own editor or both, with Tab per Place and the start tab of each place. |
+    | `api.set_editor_tab(...)` | Open a tab in one Takes editor or in all of them. It is refused while Tab per Place is off. |
     | `api.get_prompt(...)` / `api.set_prompt(...)` / `api.prompts_in_force(...)` | Ask which saved prompt is in force for a take, and assign one to any level of the tree. |
     | `api.set_output(...)` / `api.resolve_path(...)` | Set a scene's render output folder and file name, and check what a path turns into, including every token that will not be filled in. |
     | `api.render_view_layer(..., confirm=True)` / `api.render_status()` / `api.cancel_render()` | Render one take, follow the job, and stop a background render. Status also says how the last job ended. |
+    | `api.get_bracket_style()` / `api.set_bracket_style(...)` / `api.fix_brackets(...)` | Read or set Syntax Brackets, with a count of the output fields still in the old brackets, and convert one scene's output fields. `set_bracket_style` can convert every scene at once. |
+    | `api.still_scattered_keys()` / `api.still_gather_all(...)` / `api.still_gather_object(...)` | List the keys a Still take has off its still frame and gather them onto it. Gathering all keys asks for confirmation first. |
+    | `api.settings_file_status()` | Whether the add-on's settings files were read, and whether autosave is on. |
     | `api.restore_takes()` / `api.keep_current_takes()` | The two ways out of a lost-take-data state. |
     | `api.reset()` | Free a lock a previous assistant call left behind. |
 

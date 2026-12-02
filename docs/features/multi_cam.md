@@ -86,7 +86,7 @@ If you are finished with it, **Clear List** throws it away after saying how many
 
 Multi-Cam needs a take that animates. A take pinned to a single frame has no time to cut across.
 
-Press Multi-Cam there and it switches the take to Animation for you. Setting a take back to Still parks its Multi-Cam.
+Press Multi-Cam there and it switches the take to Animation for you. Setting a take back to Still parks its Multi-Cam. Global Still does not: it leaves Multi-Cam on, so the cuts play again when you turn Global Still off.
 
 ??? info "Managing the two yourself"
     Switch **Multi-Cam Follows Animation Mode** off under

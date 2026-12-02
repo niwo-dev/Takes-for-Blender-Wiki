@@ -40,7 +40,7 @@ Everything keyframed or driven stays fully editable.
 - **[Rest State Mode](rest_state.md)** and the lock guard the same values, so
   they take turns: engaging one releases the other.
 - **Take switching** keeps working while locked, on any View Layer, with or
-  without an action.
+  without an action. Locked values hold across switches, also on unselected objects. A value that was keyed when you locked returns to its rest value on a switch.
 
 ## :material-lock-open-variant: Soft mode { #soft-mode }
 

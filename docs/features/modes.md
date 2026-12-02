@@ -22,13 +22,14 @@ They are not settings you set once. You switch one on, work in it, and switch it
 
 ## :material-swap-horizontal: Some modes take turns
 
-Four pairs cannot both be on. This is on purpose, not a bug — each pair wants the same thing to behave in opposite ways.
+Five pairs cannot both be on. This is on purpose, not a bug — each pair wants the same thing to behave in opposite ways.
 
 | These two | Why only one |
 |---|---|
 | **Value Lock** and **Autokey** | The lock holds unkeyed values still. Autokey would key every nudge, and a keyed value leaves the lock's care. |
 | **Value Lock** and **Rest Mode** | Both guard the same unkeyed values. Switching one on releases the other. |
 | **Variant Live** and **Autokey** | A material swap is not something you want keyed. Arming Live switches Autokey off, and gives it back after. |
+| **Rest Mode** and **Variant Live** | Both write which part objects are shown. Switching one on releases the other and says so. |
 | **Still Mode** and **Frame Sync** | Still pins the playhead. Frame Sync moves it. Still wins, and Frame Sync waits. |
 
 So a greyed-out mode button is usually another mode holding it, not a fault.

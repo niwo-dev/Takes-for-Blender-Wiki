@@ -44,7 +44,7 @@ Your preset is saved to disk, ready to assign anywhere.
 
 Presets ride the cascade. Set one at any of the six tiers, from **Global** down to **Take**.
 
-A deeper tier always beats a wider one.
+A deeper tier always beats a wider one. A [rule](rules.md) on a nearer tier also beats a preset set on a farther tier, in every preset slot.
 
 ??? info "What each tier is good for"
     - **Global** — default render settings for the whole project.
@@ -94,7 +94,7 @@ Change a setting after a preset is applied and the preset goes **dirty** — the
 
 **Accept** saves your change into the preset. **Revert** puts the stored value back. ++alt++-click **Accept** to also push the result to every other scene using that preset.
 
-Every pending change also collects in the Navigation panel's **Preset Changes** warning.
+Every pending change also collects in the Navigation panel's **Preset Changes** warning. A value that Rest Mode overrules on purpose does not count as a change.
 
 ??? info "Resolving changes at three levels of detail"
     1. **Everything at once.** The top row's **Accept**

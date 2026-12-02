@@ -13,7 +13,7 @@ Those baseline values live at frame 0. Takes keeps them safe while you animate e
 
 Key a property, and its old unkeyed value is copied into the Rest Action first.
 
-Switch View Layers, and anything with no animation there snaps back to that baseline. An object the take does not key first follows the parent layers that key it; only values no layer keys snap to the baseline.
+Switch View Layers, and anything with no animation there snaps back to that baseline. While Rest Mode is on, a hand-set object (**This Take**, **All Takes** or pinned) shows its own action only. It keeps its shape keys, and unkeyed values stay as the mode left them. An object the take does not key first follows the parent layers that key it; only values no layer keys snap to the baseline.
 
 ```mermaid
 graph LR
@@ -106,6 +106,9 @@ Reach for these when an object is stuck in a pose it picked up from another View
     An unkeyed property returns to its rest value. A keyed one returns to its own
     frame-0 keyframe — or to the rest pose while **Rest State Mode** is on. Anything
     driven by a driver is left alone.
+
+    In the 3D Viewport, with no field under the mouse, **Snap Active to Rest**
+    snaps what the active object has moved. It tells you when nothing differs.
 
     **Snap Active to Rest** greys out in the pie when the active object has nothing
     stored in the Rest Action.

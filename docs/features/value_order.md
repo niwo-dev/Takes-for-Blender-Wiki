@@ -24,7 +24,7 @@ Step 6 is the strongest. Open the fold for one example each.
     1. **Blender's value.** Nothing else is set, so the lamp keeps the power the file holds.
     2. **Default preset.** No level holds a Render preset, so the Default preset from the preferences applies. See [Default Presets](render_presets.md#default-presets).
     3. **Levels.** **Global** says Camera A. Take 7 says Camera B. Take 7 shows Camera B, every other take shows A. The six levels are Global, Scene Group, Scene, View Layer Group, View Layer and Take. See [The Cascade](cascade.md#override-tiers).
-    4. **A hand-set object.** You set a logo's **Mode** to **This Take** or **All Takes**. Takes leaves its action alone when you switch. See [Keep an Object's Own Animation](../workflows/keep_an_objects_own_animation.md).
+    4. **A hand-set object.** You set a logo's **Mode** to **This Take** or **All Takes**. Takes leaves its action alone when you switch. Under **Rest Mode** or **Parent Borrow** the object shows its own action only, keeps its shape keys, and unkeyed values stay as the mode left them. See [Keep an Object's Own Animation](../workflows/keep_an_objects_own_animation.md).
     5. **A mode.** While **Rest Mode** is on, every layer shows its neutral baseline, whatever the levels say. While **Still Mode** is locked on, every take uses the kind you chose. While **Multi-Cam** is on, the take's camera field only reads out the camera the cuts put on screen. **Value Lock**, **Variant Live** and **Isolate** (the camera visibility mode) work the same way. See [The Modes](modes.md).
     6. **Animation.** The lens has keys. A preset wants 50 mm. The keys win.
 
@@ -46,11 +46,12 @@ The panel shows the source.
 
 - A **bright** cascade icon means the value is set on this level. A **dimmed** one means it comes from a level above.
 - An inherited value shows greyed in the field.
-- Hover the icon. The tooltip names the level the value comes from.
+- Hover the icon. The tooltip names the level the value comes from, what that level hides, and the full value order.
+- An empty row shows in grey what its levels give. Under **Rest Mode** the tooltip of an empty action row names **Rest Mode**.
 - For the action, the source can read **Rest Mode**.
 - A preset row is dim when inherited. It is bright, with an **X**, when set here.
 - Hover a preset name button. The tooltip names the source (a level, a rule or the Default preset), what that source hides, and the full value order.
-- A preset row shows an info icon when a keyed value differs from the preset.
+- A preset row shows an info icon when a keyed value differs from the preset. Hover the icon, or the preset's name button, to see who wants the value and why.
 
 !!! note "Planned"
     A message that says a setting cannot apply because the value is animated.

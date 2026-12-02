@@ -17,7 +17,7 @@ icon: material/bug
 
 Everything here starts off. Turn on **Enable Debug Logging** first — the groups below appear only then.
 
-Errors are the exception: they are always written to the log, even with logging off. An error that repeats from the same place is written once every 2 seconds.
+Errors are the exception: they are always written to the log, even with logging off. Under **Enable Debug Logging** a red line counts them ("3 errors since start"). It stays hidden at zero. An error that repeats from the same place is written once every 2 seconds.
 
 | Setting | What it does |
 |---------|--------------|

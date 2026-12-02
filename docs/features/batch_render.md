@@ -76,12 +76,20 @@ Above the list it reports how many view layers it will **skip for a missing came
     | **Failed** | Something went wrong — hover for details. |
     | **Cancelled** | Skipped because the batch was cancelled. |
 
+    A take whose compositor has no output node, or whose output preset fails,
+    does not render. Its row shows **Failed**, and hovering it names the step
+    (for example "'Name' has no output node").
+
     A view layer with no camera anywhere in its cascade cannot render. Finding that out
     after a long queue has run is the failure the skip warning heads off.
+
+    A take still waiting with a faulty output path shows **Invalid Path** in red. Click it to open [Output Path Faults](../interface/navigation_panel.md#output-path-faults). A render click that a fault blocks opens the same list, with no pop-up.
 
 ### :material-view-column: Queue Columns
 
 Click the **gear icon** in the queue header to choose which info columns show beside each row.
+
+Each row shows the view layer's **Output Name**: the file name its tokens resolve to. On a faulty path it turns red and keeps the unfilled name.
 
 ??? info "The three sub-controls"
     - **Icons** — turn individual columns on or off. At least two must stay
@@ -94,6 +102,8 @@ Click the **gear icon** in the queue header to choose which info columns show be
 ### :material-briefcase-outline: Render Jobs
 
 The **Render Jobs** popover tracks render jobs on disk. Press {{ keys('tks.render_jobs_popover') }} to open it. It opens at your mouse pointer, so it appears where you clicked. **Rescan Disk** re-checks for frames that arrived from elsewhere — a render farm, another machine, a resumed batch.
+
+Each row has a **View Layer** column, and the folder icon sits before the resolved **Output Name**. A layer with a faulty output path reads **Invalid Path** in red, and a click opens [Output Path Faults](../interface/navigation_panel.md#output-path-faults).
 
 Beside the total bar it always shows the time spent and the time left. Each job's type is an icon; hover it to read the type. When no view layer is enabled for rendering, a boxed note says so.
 
@@ -151,6 +161,15 @@ Click the render icon next to a View Layer row to toggle it.
 
     **Render order.** The batch follows the tree order you see, top to bottom —
     not Blender's own scene and View Layer order.
+
+Before a batch or a ++ctrl++-click render starts, Takes warns you about takes that would not render as you expect. A warning never stops the render.
+
+??? info "The warnings before a render"
+    - **No world or no compositor.** A line counts the takes that render with no world or no compositor, because nothing sets one.
+    - **Preset settings of an earlier take.** A line counts the takes that keep the preset settings an earlier take left in a slot, because nothing sets their own.
+    - **Rest Mode.** The render ignores it, and each take renders its own action.
+    - **Parent Borrow.** The render ignores it, and each take renders its own action.
+    - **Value Lock in Soft mode.** Temporary changes do not render, and each take renders its own values. You see this line only when Value Lock would hold something. Hard mode gets no line.
 
 ## :material-export: Output
 

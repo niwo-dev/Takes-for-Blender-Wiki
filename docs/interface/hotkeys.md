@@ -55,7 +55,7 @@ Keys shared by several lists are focus-aware: only the active list reacts.
 | {{ keys('tks.global_duplicate') }} | **Duplicate** | Two bindings: full copy and linked copy. |
 | ++shift++ + right-click | **Row menu** | Opens the right-click menu of the highlighted Takes row. Not on empty tree space. |
 
-*The expand chevron on Scene, Group and View Layer rows answers to modifiers. Take rows are the end of a branch, so they carry no chevron.*
+*The expand chevron on Scene, Group and View Layer rows answers to modifiers. Take rows are the end of a branch, so they carry no chevron. A double-click on a row's icon folds or unfolds that row in every list with sub-items, except the variant list. A double-click on the name still renames.*
 
 | Shortcut | Reach |
 |----------|-------|
