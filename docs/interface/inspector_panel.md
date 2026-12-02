@@ -50,6 +50,8 @@ The watchlist shows every object relevant to the current View Layer.
 
 Click a name to select it in the viewport. Click a sub-data icon to manage that datablock.
 
+The arrow at the left of an object row folds it open or closed. **{{ op('tks.inspector_tree_fold').bl_label }}** is that arrow. Open, the row lists its animated parts with their key counts. Closed, it shows their icons. ++shift++ + click folds every row the same way.
+
 ??? info "The columns"
     | Column | Description |
     |--------|-------------|

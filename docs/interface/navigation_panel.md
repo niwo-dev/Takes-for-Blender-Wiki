@@ -176,7 +176,7 @@ The **{{ op('tks.icon_visibility_settings').bl_label }}** popover is where you c
 
 **Spacing** has three steps: Tight, Normal and Wide. Tight is the default and looks as before. More space makes the icon strip wider, so the names get shorter. At Normal or Wide a narrow list folds its icons sooner. In Auto mode, raise **Min Width** to keep the icons showing longer.
 
-**Order** moves the icons around. Pick an icon in the drop-down, then click the left or right arrow to move it one place. The reset button puts the built-in order back. Every tree row follows the order, in the Pinned and Compact modes too, and so does the **⋯** popup. **Render** always stays last. The icon pie keeps its own layout and does not follow the order. **Save as Default** keeps the order for new files.
+**Order** moves the icons around. Pick an icon in the drop-down, then click the left or right arrow to move it one place. Both arrows and the reset button are **{{ op('tks.tree_column_move').bl_label }}** buttons. The reset button asks for a confirmation, then puts the built-in order back. Every tree row follows the order, in the Pinned and Compact modes too, and so does the **⋯** popup. **Render** always stays last. The icon pie keeps its own layout and does not follow the order. **Save as Default** keeps the order for new files.
 
 **Fold When Narrow** is on by default. When a list is too narrow for its rows, every icon folds into **⋯**, so names and tree lines keep their size. It overrules the Collapse mode.
 

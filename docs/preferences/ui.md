@@ -4,7 +4,18 @@ icon: material/view-dashboard
 
 # Interface Tab
 
-*Confirmation dialogs, list row heights, column visibility, tree appearance.*
+*Where the panels show, confirmation dialogs, list row heights, column visibility, tree appearance.*
+
+## :material-window-maximize: Panels
+
+Where the Takes panels show, and which tab each place opens with. These settings are saved per machine, so a shared configuration never changes a colleague's layout.
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Takes Panels** | Both | **Sidebar**, **Own Editor** or **Both**: show the Takes panels in the 3D View sidebar, in an own Takes editor, or in both. |
+| **Tab per Place** | On | The sidebar and the Takes editor each keep their own open tab. Off: both show the same tab. Greyed unless **Takes Panels** is **Both**. |
+| **Sidebar Start Tab** | Inspector | The tab the sidebar opens with (Context, Globals, Inspector or Batch Render), applied when Blender starts and after a file is opened. Greyed while **Takes Panels** is **Own Editor**. |
+| **Editor Start Tab** | Context | The tab the Takes editor and the Takes window open with. Greyed unless **Takes Panels** is **Both** and **Tab per Place** is on. |
 
 ## :material-comment-question: Confirmations
 
@@ -204,6 +215,7 @@ Everything on the Interface tab, in one place.
     | **Delete Group** | Confirm before deleting a Group from the Split View lists. Found in: Context tab (Tree) |
     | **Diff State Click** | Which kind a plain click on the Diff State button switches on |
     | **Divider** | Draw a thin line between the names and the icons of every row. On in new files |
+    | **Editor Start Tab** | The tab the Takes editor and the Takes window open with |
     | **F12 / Ctrl+F12 (Native)** | Play sound after Blender's built-in F12 / Ctrl+F12 render finishes (any render not started by Takes operators) |
     | **Fold When Narrow** | Fold every tree icon into the ⋯ button when a list is too narrow for its rows. On in new files |
     | **Frame Budget** | How much time Auto may spend rebuilding outlines in a single frame. One frame at 60 frames per second is about 17 milliseconds, so half of that leaves the other half for Blender's own drawing |
@@ -224,9 +236,12 @@ Everything on the Interface tab, in one place.
     | **Show In Mode Row** | Show the Diff State switch in the Takes mode row |
     | **Show In Overlays Menu** | Show the Diff State switch in Blender's own Overlays menu |
     | **Show Tree Lines** | Draw the tree indent lines by default (tag colors have their own switch) |
+    | **Sidebar Start Tab** | The tab the 3D View sidebar opens with |
     | **Tag Strip Width** | Thin, Medium or Wide for the tag line and the shared-action mark |
     | **Spacing** | Tight, Normal or Wide space between the icons. Tight in new files |
     | **Still Mode Click** | Which kind a plain click on the Still Mode button switches on |
     | **Swap Materials List** | How many rows the Swap List shows for materials |
+    | **Tab per Place** | Let the sidebar and the Takes editor each keep their own open tab |
     | **Tag** | Show the Tag column in the tree. On in new files |
+    | **Takes Panels** | Where the Takes panels show: sidebar, own editor or both |
     | **Timeline Click** | Which kind a plain click on the Timeline button switches on |
