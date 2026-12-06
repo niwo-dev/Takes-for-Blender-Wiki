@@ -118,6 +118,18 @@ The [Isolate](../workflows/show_one_camera.md) modes know about cuts:
 
 Isolate starts **Off**, and **Hide Other Cameras** starts off too, so cameras you set up by hand stay alone until you turn them on. **Isolate Active Camera** still works while Isolate is Off.
 
+## :material-lock: Camera Locks { #camera-locks }
+
+Each take decides what happens to its camera's padlocks when you switch to it. Open the take's row menu and pick **Camera Locks**.
+
+- **Leave** touches nothing. This is the default.
+- **Lock** locks the camera's transform.
+- **Unlock** frees it.
+
+By default only Still takes act on the choice. Under **Preferences ▸ Workflow ▸ Automations ▸ Cameras**, set **{{ pref('auto_camera_lock_acts_on').label }}** to **All Takes** to include Animation and Multi-Cam takes. A Multi-Cam take then acts on every camera it cuts to.
+
+The same section picks which padlocks it sets: **{{ pref('auto_camera_lock_location').label }}**, **{{ pref('auto_camera_lock_rotation').label }}** and **{{ pref('auto_camera_lock_scale').label }}**. A take that the setting skips shows "Still takes only" on its row menu entry.
+
 ## :material-movie-open: Rendering
 
 Renders honour the cuts. [Batch Render](batch_render.md) sets each job's cuts up before it starts and puts the timeline back afterwards.

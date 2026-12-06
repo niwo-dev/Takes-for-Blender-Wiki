@@ -104,7 +104,7 @@ Reach for these when an object is stuck in a pose it picked up from another View
 
 ??? info "What exactly snaps where"
     An unkeyed property returns to its rest value. A keyed one returns to its own
-    frame-0 keyframe — or to the rest pose while **Rest State Mode** is on. Anything
+    animation curve at the current frame — or to the rest pose while **Rest State Mode** is on. Anything
     driven by a driver is left alone.
 
     In the 3D Viewport, with no field under the mouse, **Snap Active to Rest**

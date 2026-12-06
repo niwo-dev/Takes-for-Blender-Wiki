@@ -34,6 +34,8 @@ Five pairs cannot both be on. This is on purpose, not a bug — each pair wants 
 
 So a greyed-out mode button is usually another mode holding it, not a fault.
 
+When **Autokey** refuses to switch on, a message tells you why and what to turn off first. For example: "Autokey stays off while Value Lock is on". The same message names Rest State Mode or Variant Live when one of them holds it.
+
 ## :material-eye: Seeing which are on
 
 Each active mode draws a coloured pill in the viewport, so you can read the file's state with the sidebar closed.

@@ -94,7 +94,7 @@ Where the add-on keeps its own settings.
 | **Auto-Restart Dead Processes** | On. Restarts a background render process if it crashes. |
 | **Auto-migrate on File Load** | On. Updates data saved by an older add-on version when you open the file. |
 
-A settings file that cannot be read is kept unchanged as a dated backup, and a popup tells you once. Nothing is saved automatically until you choose **Save Preferences** or **Load Preferences**.
+A settings file that cannot be read is kept unchanged as a dated backup, and a popup tells you once. A save swaps the whole file in at once, so a crash mid-save never leaves half a file. Nothing is saved automatically until you choose **Save Preferences** or **Load Preferences**.
 
 Settings files carry a format number. A file from a newer version loads as far as this version understands it, and a popup tells you. The settings it does not know stay in the file.
 
