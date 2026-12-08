@@ -217,7 +217,7 @@ Everything on the Interface tab, in one place.
     | **Diff State Click** | Which kind a plain click on the Diff State button switches on |
     | **Divider** | Draw a thin line between the names and the icons of every row. On in new files |
     | **Editor Start Tab** | The tab the Takes editor and the Takes window open with |
-    | **F12 / Ctrl+F12 (Native)** | Play sound after Blender's built-in F12 / Ctrl+F12 render finishes (any render not started by Takes operators) |
+    | **F12 / Ctrl+F12 (Native)** | Play sound after Blender's built-in F12 / Ctrl+F12 render finishes (any render not started by the Takes add-on) |
     | **Fold When Narrow** | Fold every tree icon into the ⋯ button when a list is too narrow for its rows. On in new files |
     | **Frame Budget** | How much time Auto may spend rebuilding outlines in a single frame. One frame at 60 frames per second is about 17 milliseconds, so half of that leaves the other half for Blender's own drawing |
     | **Line Strength** | How strong the plain tree lines and the divider read, in percent. 100 % in new files |

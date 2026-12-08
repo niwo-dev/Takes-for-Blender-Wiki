@@ -30,7 +30,7 @@ Read more: [Keep an Object's Own Animation](../workflows/keep_an_objects_own_ani
 ## 4. Auto Keying records nothing? The fix <span class="tks-min">4 <span class="tks-min__u">min</span></span> { #4-auto-keying-records-nothing-the-fix }
 <div class="tks-video" data-video="A5.4">Autokey not recording? Only Insert Available in Blender 5.2, and the fix</div>
 
-Since Blender 5.2, Only Insert Available is on by default and skips every channel that has never been keyed. Let Takes Manage switches it off while Auto Keying is on.
+Since Blender 5.2, Only Insert Available is on by default and skips every channel that has never been keyed. Let the Takes Add-on Manage switches it off while Auto Keying is on.
 
 Read more: [Autokey Is Being Blocked](../interface/navigation_panel.md#autokey-is-being-blocked)
 

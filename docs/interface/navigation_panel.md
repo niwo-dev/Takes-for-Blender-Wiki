@@ -241,7 +241,7 @@ Click the family icon again to close the panel. Opening another family closes th
     | **Variants** | Lost Swaps | A material swap's slot was removed. | The lost swaps, to move or let go. **Drop All Swaps** lets go of every lost swap at once. |
     | **Objects** | Waiting Objects | An object you set to a take wears no action yet. | The objects, each with an action picker or a way back to the take. |
     | **Objects** | Linked Objects | A watched object comes from another file and has no library override yet, or a linked file is missing. | The **Linked Files** card: each file with buttons to show, reload and override its objects. See [Linked Files](inspector_panel.md#linked-files). |
-    | **Objects** | Adopted Objects | The file was made without Takes and came with its own animation. | The card described [below](#adopted). |
+    | **Objects** | Adopted Objects | The file was made without the Takes add-on and came with its own animation. | The card described [below](#adopted). |
     | **System** | Add-on Changed | The add-on's files changed on disk while Blender runs, so the session still runs the old code. | A red box with **Save File** and **Restart Blender**. **Save File** is greyed when the file was never saved or has nothing to save. **Restart Blender** opens a new Blender on this file and closes this one, and asks first if the file has unsaved changes. |
     | **System** | Cache Version | The active scene was last saved by a different addon version (a MAJOR.MINOR mismatch), so cached tree data may be stale. | A cache notice with a refresh action. |
     | **System** | Undo Shortcuts | A shortcut of yours, or a switched-off add-on key, stops **{{ pref('undo_gesture_macro').label }}** from working. | The card described [below](#undo-shortcuts). |
@@ -278,7 +278,7 @@ It asks one question. **Keep It All** leaves everything as it is. **Decide One b
 
 This warning is a member of the **System** family. Open the System panel to see it.
 
-It means Autokey is on, but Blender would silently swallow your keyframes anyway. Pick **Let Takes Manage** to hand the setting to Takes. The warning stays until Autokey keys again or you switch Autokey off.
+It means Autokey is on, but Blender would silently swallow your keyframes anyway. Pick **Let the Takes Add-on Manage** to hand the setting to the Takes add-on. The warning stays until Autokey keys again or you switch Autokey off.
 
 ??? warning "Why your keys vanish, and what each button does"
     Blender's *Only Insert Available* preference skips any channel that has never been
@@ -287,14 +287,14 @@ It means Autokey is on, but Blender would silently swallow your keyframes anyway
 
     | Button | Effect |
     | -------- | -------- |
-    | **Let Takes Manage** | Takes borrows the preference: it switches *Only Insert Available* off while Autokey is on, and hands it back when Autokey goes off. Turns on **Manage 'Only Insert Available'** in [Preferences ▸ Workflow](../preferences/workflow.md). |
+    | **Let the Takes Add-on Manage** | The Takes add-on borrows the preference: it switches *Only Insert Available* off while Autokey is on, and hands it back when Autokey goes off. Turns on **Manage 'Only Insert Available'** in [Preferences ▸ Workflow](../preferences/workflow.md). |
 
     The first time you toggle Autokey, a one-time **Autokey Setup** popup asks the same
-    question and also offers to keep Blender's setting. If you keep it, Takes never touches the
+    question and also offers to keep Blender's setting. If you keep it, the Takes add-on never touches the
     preference, and you can re-enable the automation under
     [Preferences ▸ Workflow](../preferences/workflow.md). The warning here stays until you
-    let Takes manage it. Changing *Only Insert Available* by hand while Takes is holding it
-    withdraws your consent — Takes stops managing it and the warning returns, so you can
+    let the Takes add-on manage it. Changing *Only Insert Available* by hand while the Takes add-on is holding it
+    withdraws your consent — the Takes add-on stops managing it and the warning returns, so you can
     decide again.
 
 ### Undo Shortcuts { #undo-shortcuts }
