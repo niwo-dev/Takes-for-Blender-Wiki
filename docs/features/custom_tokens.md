@@ -119,7 +119,7 @@ Categories are only labels. Click a category title to rename the group, or its i
 
 The preset row at the top of the Token tab saves and loads **named sets** of your custom tokens.
 
-Two sets ship with your install: **Starter Pack** (16 essentials) and **Example Library** (all 50 below). Load either via **Select**.
+No token sets come with the add-on. The examples further down this page show how each token is set up; copy the ones you need by hand into a set of your own.
 
 ??? info "Where sets are stored"
     A set holds the token definitions plus the category icons. Sets sit in the
@@ -148,7 +148,7 @@ A wrong path can't crash anything. The token resolves to nothing and shows dimme
 
 ## :material-library: Example Library — 50 tokens to learn from
 
-Fifty ready-made recipes, all verified against live Blender data. Load them in one click via the **Example Library** preset, or open a category below and copy just the ones you need.
+Fifty ready-made recipes, all verified against live Blender data. Open a category below and copy just the ones you need.
 
 ??? info "Camera Rig — 14 tokens (Source: Camera)"
     | Token | Reads | Format | Example |
