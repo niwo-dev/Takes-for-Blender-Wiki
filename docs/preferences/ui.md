@@ -23,6 +23,8 @@ Every confirmation dialog can be switched off here. All default to **on**.
 
 A few dialogs, such as Remove from Watchlist, Add Cut on a taken frame and New Project Preferences, also carry **Don't remind me for this Blender session**. It lasts until you close Blender and is not saved.
 
+**{{ op('tks.confirm_dialogs_restore').bl_label }}** turns every confirmation back on and forgets the skips of this session.
+
 ??? info "Every confirmation, by group"
     | Group | Settings |
     |----------|----------|

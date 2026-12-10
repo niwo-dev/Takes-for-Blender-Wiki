@@ -278,6 +278,8 @@ A render directory must start with `//` (blend-relative) or an absolute path. An
 
 No render starts while a field is red: Batch Render names each take, field and reason in a prompt, and a render of a single take refuses too. Blender's own ++f12++ cannot be stopped, so it warns and you press ++esc++. A token that does not exist, or brackets that do not match, also turn the field red.
 
+A field with a token that does not exist also gets a red ✖ button. It opens **{{ op('tks.repair_missing_tokens').bl_label }}**, which lists the unknown tokens and every field that uses them. Pick **Strip** to remove them in one undo step. **Close gaps the strip leaves** also removes the separator each token left behind. **Also strip the default names** includes the default names in the settings; ++ctrl+z++ does not undo those.
+
 When Takes can repair the field, a red wrench button appears beside it. It fills an empty field with its default, puts `//` in front of a folder with no root, and closes brackets that were left open. Hover it to see what it will write.
 
 ??? info "The three checks"
