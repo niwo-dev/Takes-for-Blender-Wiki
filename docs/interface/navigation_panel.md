@@ -51,6 +51,22 @@ The bottom row is the panel switcher. Click a tab to show that panel and hide th
 
 Choose **Window ▸ New Takes Window** to open the Takes panels in a window of their own. It shares the main window's view layer, so picking a take there switches the main viewport. The menu item appears only when **Takes Panels** in [Preferences ▸ Interface](../preferences/ui.md#panels) is **Own Editor** or **Both**.
 
+??? info "The Takes editor header: the panel menu"
+    <!-- Every panel row of this menu runs {{ op('tks.show_editor_panel').bl_label }}; the rows carry the panel names, so no page text shows that label. -->
+    A Takes editor or Takes window has a menu button at the right edge of its header. It shows the icon of the panel you are on, and its name when the editor is wide enough. Click it to open the panel menu. A click on a panel shows that panel in this editor only.
+
+    | Entry | What a click does |
+    |-------|-------------------|
+    | **Context**, **Inspector**, **Batch Render** | Shows that panel. |
+    | **Globals** | Opens a sub-menu: **Presets**, **Variant**, **Rules**, **Tags**, **Prompts**. A click shows the Globals panel on that part. |
+    | **Monitoring** | Opens a sub-menu: **Process Monitor**, **Debug Console**, **VL Switch Profiler**, **Undo Monitor**. A click shows that monitor — see [Process Monitor](../features/process_monitor.md). |
+    | **Help** | Opens the documentation. |
+    | **Settings** | Opens the add-on's preferences. |
+
+    The row of the panel you are on looks pressed. The menu ends with the add-on's version in grey.
+
+    On the **Context** panel, a red warning button sits left of the menu button while a warning family has something to show. Its menu lists one row per family with its count. A click opens that family's box in the Context panel; a click on the open family closes it. See [Warnings](#warnings).
+
 ## :material-file-tree: The Takes Tree
 
 One list for your whole project. Five tiers live in the tree.
