@@ -63,14 +63,16 @@ Find your symptom below. Each row names the one thing to check first.
     yours alone. Blender keeps no backup of them, so any that were already
     lost have to be set again.
 
-## :material-bug: Still stuck — send a log
+## :material-bug: Still stuck — send a report
 
-??? info "Five steps to a log a developer can read"
-    1. Open *Preferences ▸ Developer* and turn on **Enable Debug Logging**.
+Open **Help** → **Report a Problem…** in Blender's top bar and work down the steps. It records the problem and collects the files for you. See [Getting Help](getting_started/getting_help.md).
+
+??? info "Five steps to a log by hand"
+    1. Open *Preferences ▸ Developer ▸ Logging* and turn on **Enable Debug Logging**.
     2. Under **Levels**, switch on the severities you want. They all start off.
     3. Open **Topics** and tick only the topic named after your symptom.
     4. Reproduce the problem.
-    5. Click **Export Debug Log**, then **Email Dev Support**.
+    5. Click **Export Debug Log**, then email the file to support@niwo.eu.
 
 ??? tip "Pick the right topic"
     A topic is named after the symptom you would report. **SWITCH** for take and

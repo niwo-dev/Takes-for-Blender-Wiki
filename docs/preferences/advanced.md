@@ -60,10 +60,11 @@ It is always available and safe. It only touches the add-on's own caches and the
     3. Disables and re-enables the add-on, rebuilding all per-scene runtime
        state from scratch.
 
-    This is the heavier counterpart to the developer-focused
-    [Reload Add-on](index.md#support-developer). A plain reload refreshes the
-    code; **{{ op('tks.rebuild_cache').bl_label }}** also flushes cached data and
-    re-stamps the file.
+    A plain add-on reload only refreshes the code. **{{ op('tks.rebuild_cache').bl_label }}**
+    also flushes cached data and re-stamps the file.
+
+    After editing the add-on's own Python files, a full Blender restart is still
+    the most reliable way to load everything fresh.
 
 !!! warning "Reloads the add-on"
     Because this disables and re-enables the add-on, any unsaved add-on UI state

@@ -4,7 +4,32 @@ icon: material/bug
 
 # Developer Tab
 
-*Logging, per-topic filters, and developer utilities.*
+*Problem reports, logging, per-topic filters, and developer utilities.*
+
+## :material-lifebuoy: Support { #support }
+
+The **Support** sub-tab opens first. Press **Report a Problem…** to send us what happened, step by step. **Help** → **Report a Problem…** in Blender's top bar does the same.
+
+A box above the button lists the steps of the report. While a report is open, a box under the button says where it opened.
+
+Nothing is sent until you press Send in your mail program. Reports go only to support@niwo.eu.
+
+| Setting | What it does |
+|---------|--------------|
+| **Report a Problem…** | Opens the problem report: three questions, the topic, a recording of the problem, a look for crash logs, the files, then the email. |
+| **{{ pref('ask_report_on_trouble').label }}** | Shows a problem notice in the System warnings when Takes noticed a crash, a Blender that did not close normally, or errors of its own. It asks once. The notice never opens a report by itself. |
+
+??? info "Where the report opens"
+    - From Preferences, or anywhere outside a Takes window, it opens in the 3D View sidebar on the Takes tab.
+    - Pressed in a Takes window, it opens in that window.
+    - If you hide the Takes tab from the sidebar in your preferences, it opens in a Takes window.
+
+??? info "What the report does with logging"
+    - The topic you pick decides which parts of Takes log in detail while you record the problem.
+    - Your saved log settings below are not changed. When the recording ends, logging is as before.
+    - The notice's **Details** fold lists what Takes found. Takes only looks on this computer.
+
+    Every step is on [Getting Help](../getting_started/getting_help.md).
 
 <!-- Alias anchor. Ten Developer-tab controls in the add-on wire their
      right-click Online Manual at `preferences/debug/#settings`, but this
@@ -25,13 +50,13 @@ Errors are the exception: they are always written to the log, even with logging 
 | *File* → **Folder**, **File Name** | Where the log goes. Leave both empty and the panel prints the default path. A day's log stops at 20 MB per file and goes on in a numbered part; the five newest parts stay. |
 | *Console* → **Print to Console** | Echo the same lines into Blender's System Console. |
 | *Console* → **Levels** | Which severities reach the log: **Debug**, **Info**, **Warning**. Errors always do. |
-| *Tools* → **Export Debug Log**, **Email Dev Support** | Save a copy to send on, or open a support mail. |
+| *Tools* → **Export Debug Log** | Saves a copy of the log to send on. A problem report collects the log for you. |
 
 ## :material-format-list-checkbox: Topics
 
 A **topic** is one debugging session, named after the symptom you would report — take switching, batch render, variant switch. A **subtopic** is one stage inside it.
 
-Turn on only the topics you are chasing. Logging everything buries the lines that matter.
+Turn on only the topics you are chasing. Logging everything buries the lines that matter. A problem report picks its own topics while it records, so you do not need this tab for it.
 
 Expand a topic's chevron to reach its subtopics. **All Topics** and **All Subtopics** at the top flip the whole list at once.
 
@@ -125,6 +150,7 @@ Everything on the Developer tab, in one place. These are diagnostic switches: le
     | Setting | What it does |
     | --- | --- |
     | **ANIM (Actions & Slots)** | Actions and slots: what gets assigned, and to whom |
+    | **{{ pref('ask_report_on_trouble').label }}** | Show the problem notice in the System warnings when Takes noticed a problem. Takes only looks on this computer; nothing is sent by itself |
     | **Cascade-Token Boundary Refire** | Re-fire the unified View Layer switch snap path when undo/redo crosses a forward cascade boundary (tracked via `scene[{scenegroup}]`). Disabling this leaves the state after an undo that crosses view layers at stale rest-cache values |
     | **Data-block Renames** | Only the renames: which data-block was renamed, and to what |
     | **Mutation Queue Recovery Windows** | Gate `bpy.ops.ed.undo_push('Takes Auto-Merge')` from the mutation queue during post-undo, View Layer switch, and autokey settling periods. Disabling this re-introduces phantom 'Takes Auto-Merge' undo steps — every Ctrl+Z forces 5–8 extra presses to walk past the cascade chain reactions |

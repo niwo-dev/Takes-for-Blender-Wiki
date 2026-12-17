@@ -6,7 +6,7 @@ icon: material/monitor-dashboard
 
 The **Process Monitor** shows what the addon's background processes are doing, live.
 
-Open it when the viewport stutters, a switch feels slow, or a bug report asks for a log.
+Open it when the viewport stutters, a switch feels slow, or a problem report needs a log.
 
 ## :material-map-marker: Where to Find It
 
@@ -32,9 +32,10 @@ Its header carries a four-button switcher for choosing which view you see.
     headers, so you can hop between all four once any one of them is open.
 
     **Which one you want.** Viewport stuttering during scrub: the Process Monitor.
-    A slow View Layer switch: the Profiler. A log for a bug report: turn on
-    *Preferences > Developer > Enable Debug Logging*, reproduce the problem, then copy lines
-    from the Debug Console.
+    A slow View Layer switch: the Profiler. A log by hand: turn on
+    *Preferences > Developer > Logging > Enable Debug Logging*, reproduce the problem, then copy lines
+    from the Debug Console. To send a report, use **Help** → **Report a Problem…**
+    instead, see [Getting Help](../getting_started/getting_help.md).
 
 ## :material-file-tree: Process Tree Hierarchy
 
@@ -133,7 +134,7 @@ Open it with the last button of the monitor switcher, press **{{ op('tks.undo_mo
     |--------|--------------|
     | **Undo Monitor Settings** | Sets how many steps to show (25, 50, 75, 100 or all) and whether the Timestamp and Detail columns appear. |
     | **{{ op('tks.undo_monitor_record').bl_label }}** | Starts or stops recording. ++alt++ + click forgets the steps held in memory; the tape file keeps them. |
-    | **{{ op('tks.undo_monitor_copy').bl_label }}** | Copies the steps of the open tape to the clipboard, ready for a bug report. |
+    | **{{ op('tks.undo_monitor_copy').bl_label }}** | Copies the steps of the open tape to the clipboard, ready for a problem report. |
     | **{{ op('tks.um_log_files').bl_label }}** | Picks the tape file and the session. ++shift++ + click opens the folder. |
 
     Every step goes into a tape file on disk, so a recording survives a restart. A new recording is added below the last one.

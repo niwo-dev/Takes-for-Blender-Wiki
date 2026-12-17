@@ -16,9 +16,9 @@ Read more: [Troubleshooting](../troubleshooting.md)
 ## 2. How to report a bug so it gets fixed <span class="tks-min">5 <span class="tks-min__u">min</span></span> { #2-how-to-report-a-bug-so-it-gets-fixed }
 <div class="tks-video" data-video="A8.2">How to report a bug in Takes: logging topics, export, email</div>
 
-Switch on logging for the right topic, make the problem happen once, then export the log and send it. The log shows what happened, so the cause can be found.
+Open Help, then Report a Problem, and work down the steps: answer three questions, pick the topic, show the problem, then send the email. Takes records what it does, so the cause can be found.
 
-Read more: [Developer Preferences](../preferences/debug.md)
+Read more: [Getting Help](../getting_started/getting_help.md) · [Developer Preferences](../preferences/debug.md)
 
 ## 3. Blender feels slow? Find out why <span class="tks-min">5 <span class="tks-min__u">min</span></span> { #3-blender-feels-slow-find-out-why }
 <div class="tks-video" data-video="A8.3">Blender slow when switching takes? Profiler, Process Monitor and Preload</div>

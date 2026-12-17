@@ -40,6 +40,8 @@ How renders name their files, and what you hear when they finish.
     | **Success Sound** | enum | *(scanned)* | File played on a successful render. |
     | **Failed Sound** | enum | *(scanned)* | File played on a failed or cancelled render. |
 
+    The **play** button beside **Success Sound** and **Failed Sound** plays that sound, so you can hear it without rendering. It respects the **Enable Render Sounds** switch.
+
     **Play Sound For** picks which render flows ring. The master switch gates them
     all. Single-image renders (Ctrl+click, active View Layer, native F12) and batch
     renders (foreground, background, preview thumbnails) each have their own toggle.

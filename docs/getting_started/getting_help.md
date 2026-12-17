@@ -8,7 +8,7 @@ When something goes wrong and you want to send it to us, with the files that sho
 
 ## :material-file-document-alert: Report a Problem from Inside Blender
 
-Open **Help** → **Report a Problem…** in Blender's top bar. A **Problem Report** panel opens in the Takes tab. Work down its steps, then press **Send by Email**.
+Open **Help** → **Report a Problem…** in Blender's top bar. A **Problem Report** panel opens in the 3D View sidebar, on the Takes tab. Work down its steps, then press **Send by Email**.
 
 1. **Answer 3 questions**, or press **Skip**.
 2. **Topic**: pick what it is about, and say if you can make it happen again.
@@ -22,6 +22,7 @@ Nothing leaves your computer until you press Send in your mail program. No .blen
 
 ??? info "The steps in detail"
     - The Takes **Help** menu (the **?** icon) has the same entry.
+    - Pressed in a Takes window, the report opens in that window. It also does if you hide the Takes tab from the sidebar in your preferences.
     - **Answer 3 questions**: what you did, what you expected, what happened instead.
     - **Topic**: the dropdown has 12 topics. **Not sure** is the default.
     - If you pick **I cannot, or Blender crashed or froze**, step 3 is left out.

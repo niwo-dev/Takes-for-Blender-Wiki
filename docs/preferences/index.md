@@ -158,26 +158,17 @@ They scan custom properties, tidy stale presets, and open the folders the add-on
     | **{{ op('tks.rebuild_cache').bl_label }}** | Clears the add-on's caches and restarts it. The Navigation panel offers it when the cache looks stale. |
     | **Hide these notice boxes** | The ✕ on a tip or warning box. It hides every box of that kind across the whole add-on at once. Bring them back under *Preferences > Interface > Confirmations*. |
 
-## :material-lifebuoy: Support & Developer
+## :material-lifebuoy: Support & Developer { #support-developer }
 
-**Preview Sound** plays your render-completion sound so you can audition it without rendering.
+The **Developer** tab opens on its **Support** sub-tab. It shows a short note on how a problem report works and the **Report a Problem…** button.
 
-**Email Dev Support** opens your mail client with a support ticket ready to send. **Reload Add-on** picks up code changes without restarting Blender.
+**Report a Problem…** opens the step-by-step problem report in the 3D View sidebar, on the Takes tab. Nothing is sent until you press Send in your mail program.
 
-??? info "The fine print"
-    **Preview Sound** respects the *Enable Render Sounds* switch — see
-    [render sounds](workflow.md#render).
+Below it, **Ask to Report Problems** decides if Takes shows a problem notice when it notices a crash or errors of its own.
 
-    **Email Dev Support** stamps the subject line with your add-on and Blender
-    versions, and reminds you to attach the exported log.
+The other sub-tabs are **Logging**, **Topics**, **Undo-Redo** and **Utilities**. All five are on the [Developer Tab](debug.md) page.
 
-    **Reload Add-on** clears the cached Python bytecode, then disables and
-    re-enables the add-on. It is meant for development. For a deeper reset, see
-    [Rebuild Cache & Reload Add-on](advanced.md#rebuild-cache).
-
-??? warning "Reload or restart?"
-    **Reload Add-on** rebuilds the add-on's runtime state in place. That is enough
-    most of the time.
-
-    After editing the add-on's own Python files, a full Blender restart is still
-    the most reliable way to load everything fresh.
+??? info "Where the related buttons are"
+    - The play button for the render-completion sounds is in the *Workflow* tab, see [render sounds](workflow.md#render).
+    - **Rebuild Cache** clears the add-on's caches and reloads it, see [Rebuild Cache](advanced.md#rebuild-cache).
+    - Every step of the report is on [Getting Help](../getting_started/getting_help.md).
