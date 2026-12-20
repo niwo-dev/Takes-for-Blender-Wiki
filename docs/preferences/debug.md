@@ -19,6 +19,8 @@ Nothing is sent until you press Send in your mail program. Reports go only to su
 | **Report a Problem…** | Opens the problem report: three questions, the topic, a recording of the problem, a look for crash logs, the files, then the email. |
 | **{{ pref('ask_report_on_trouble').label }}** | Shows a problem notice in the System warnings when Takes noticed a crash, a Blender that did not close normally, or errors of its own. It asks once. The notice never opens a report by itself. |
 
+While you check the files, each one has a tick box beside its name. Untick a file to leave it out of the report. When the problem notice asks you once, **Turn On** shows it from then on and **No Thanks** leaves it off. **{{ pref('ask_report_on_trouble').label }}** changes that later.
+
 ??? info "Where the report opens"
     - From Preferences, or anywhere outside a Takes window, it opens in the 3D View sidebar on the Takes tab.
     - Pressed in a Takes window, it opens in that window.

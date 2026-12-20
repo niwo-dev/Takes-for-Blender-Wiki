@@ -31,7 +31,8 @@ Nothing leaves your computer until you press Send in your mail program. No .blen
     - **Not sure** switches on all parts, except the few that write on every redraw and would flush out the start of the problem.
     - Your saved log settings are not changed. When the recording ends, logging is as it was before.
     - **Look for crash logs**: Takes tells you if it was likely the cause. Press **Details** for more, or **Use Another File…** to pick a different file.
-    - **Check the files**: **Hide my user name in paths** is on by default. Object names and file names stay visible.
+    - **Check the files**: each file has a tick box beside its name. Untick a file to leave it out. **Hide my user name in paths** is on by default. Object names and file names stay visible.
+    - **Send the email**: tick the agreement first. **Send by Email** opens a new email with the report. Your report number is in the box above it, with a **Copy** button. Copy it to name your report when you ask us to delete it.
     - After you send, the panel shows a reminder and a thank-you. It closes by itself after a short countdown on the **Close** button.
     - Press **Delete Report** to throw a report away.
 
@@ -47,6 +48,7 @@ Nothing leaves your computer until you press Send in your mail program. No .blen
     - When Takes notices a problem, it can show a notice in the System warnings with **Send a Report…**. The problem can be a crash, Blender not closed normally last time, or errors Takes wrote to its log.
     - It asks once if you want this. You can change it later under **Preferences** → **Developer** → **Support** with **Ask to Report Problems**.
     - The notice never opens a report by itself. Its **Details** fold lists what it found: the errors grouped by kind with counts, or the crash file.
+    - The one-time question has two buttons: **Turn On** and **No Thanks**.
     - Takes only looks on this computer. Nothing is sent by itself.
 
 ## :material-power-plug-off: When Blender Does Not Start
