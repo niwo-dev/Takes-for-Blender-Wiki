@@ -194,6 +194,7 @@ nav:
         - Multi-Cam: features/multi_cam.md
         - Video Sequencer: features/sequencer.md
         - Process Monitor: features/process_monitor.md
+        - External Files: features/external_files.md
         - AI Assistant: features/ai_assistant.md
         - Prompts: features/prompts.md
     - Preferences:

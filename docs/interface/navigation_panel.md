@@ -57,7 +57,7 @@ Choose **Window ▸ New Takes Window** to open the Takes panels in a window of t
 
     | Entry | What a click does |
     |-------|-------------------|
-    | **Context**, **Inspector**, **Batch Render** | Shows that panel. |
+    | **Context**, **Inspector**, **Batch Render**, **External Files** | Shows that panel. **External Files** lists the files this file uses from outside — see [External Files](../features/external_files.md). |
     | **Globals** | Opens a sub-menu: **Presets**, **Variant**, **Rules**, **Tags**, **Prompts**. A click shows the Globals panel on that part. |
     | **Monitoring** | Opens a sub-menu: **Process Monitor**, **Debug Console**, **VL Switch Profiler**, **Undo Monitor**. A click shows that monitor — see [Process Monitor](../features/process_monitor.md). |
     | **Help** | Opens the documentation. |

@@ -107,6 +107,10 @@ Each row has a **View Layer** column, and the folder icon sits before the resolv
 
 Beside the total bar it always shows the time spent and the time left. Each job's type is an icon; hover it to read the type. When no view layer is enabled for rendering, a boxed note says so.
 
+A job that wrote a log shows a text icon in its row. It runs **{{ op('tks.render_job_open_log').bl_label }}** and opens the log file of that job: the settings it rendered with, how it ended and, for a failure, the reason. The **Job Log** setting in [Preferences ▸ Workflow](../preferences/workflow.md) picks which jobs write one: **Off**, **Failed Jobs** (the default) or **All Jobs**. A job whose output path is faulty says so instead of opening a log. When no log exists yet, Takes says that.
+
+The broken-chain button in the header opens [External Files](external_files.md), to find files this project is missing.
+
 ??? info "Group by Scene"
     The **Group by Scene** button in the header switches the list. On, the scenes sit on the left and the jobs of the chosen scene on the right. Off, every job of every scene is in one list. **Start View** in Preferences → Workflow → **Render Jobs Popover** picks how the popover opens: **Per Scene** or **All Scenes**.
 
