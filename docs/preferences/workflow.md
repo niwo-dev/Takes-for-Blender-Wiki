@@ -33,14 +33,15 @@ How renders name their files, and what you hear when they finish.
     | **{{ pref('use_render_versioning').label }}** | bool | On | Count up a render version each time you render. |
     | **{{ pref('smart_output_render_version_scope').label }}** | enum | Per Scene | Where the `{rev}` render-version counter is stored: one shared by the whole scene, or one per view layer. |
     | **{{ pref('smart_output_render_version_padding').label }}** | int | 3 | How many digits a bare version gets — `v001`, `v01` or `v1`. |
-    | **{{ pref('render_jobs_popup_position').label }}** | enum | At Cursor | Where the Render Jobs popover opens: at your mouse, top middle, or centre. |
+    | **{{ pref('batch_job_log').label }}** | enum | Failed Jobs | Which batch render jobs write a log file beside their output: **Off**, **Failed Jobs** or **All Jobs**. The log names the settings the job rendered with, how it ended and, for a failure, the reason. A crashed job also keeps the last engine lines and Blender's crash report. **Open Log** in the [Render Jobs](../features/batch_render.md#render-jobs) popover opens it. |
+| **{{ pref('render_jobs_popup_position').label }}** | enum | At Cursor | Where the Render Jobs popover opens: at your mouse, top middle, or centre. |
     | **{{ pref('render_jobs_popup_width').label }}** | int | — | How wide that popover opens. You can also drag its corner grip. |
     | **Enable Render Sounds** | bool | On | Plays a notification sound when a render completes. |
     | **Sound Folder** | path | *(empty)* | Your own folder of sound files. Empty falls back to the bundled ones. |
     | **Success Sound** | enum | *(scanned)* | File played on a successful render. |
     | **Failed Sound** | enum | *(scanned)* | File played on a failed or cancelled render. |
 
-    The **play** button beside **Success Sound** and **Failed Sound** plays that sound, so you can hear it without rendering. It respects the **Enable Render Sounds** switch.
+    The **play** button beside **Success Sound** and **Failed Sound** runs **{{ op('tks.preview_render_sound').bl_label }}**. It plays that sound, so you can hear it without rendering. It respects the **Enable Render Sounds** switch.
 
     **Play Sound For** picks which render flows ring. The master switch gates them
     all. Single-image renders (Ctrl+click, active View Layer, native F12) and batch

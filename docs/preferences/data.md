@@ -16,6 +16,18 @@ Two folders you can point anywhere — a personal one and a team one.
 | **Shared Presets Folder** | The team preset directory. |
 | **Lock Shared Folder** | On by default. Stops the add-on writing into the shared folder. |
 
+### :material-folder-search: Asset Locations { #asset-locations }
+
+The folders **Search and Fix** looks in, after the folder of the .blend file. A row holds a folder field and a **Kind** menu. **Any Kind** searches the folder for every file; pick one kind to look there only for that kind. The folder button beside the field picks the folder. The **X** runs **{{ op('tks.remove_asset_folder').bl_label }}**.
+
+**{{ op('tks.add_asset_folder').bl_label }}** adds a row. It waits while a row is still empty, and the list holds 20 folders at most. The search order is on [External Files](../features/external_files.md#search-and-fix).
+
+### :material-package-down: Collect Folders { #collect-folders }
+
+The subfolder each kind of file goes to when you run **Collect into Project Folder**. The defaults are `textures`, `movies`, `sounds`, `fonts`, `volumes` and `caches`. A name that is not one plain folder name shows in red, and the default is used instead.
+
+**Separate Same-Name Files** is on by default. It keeps two different files with the same name apart, in a subfolder named after the folder they came from. Off, the second file is skipped. See [External Files](../features/external_files.md#collect).
+
 ## :material-backup-restore: Snapshots & Recovery {: #snapshots }
 
 Your takes, groups, tags, rules and variants ride on a World inside the `.blend`. That keeps them with the file. But delete or purge that World and the whole organisation goes too — the tree rebuilds itself flat.
