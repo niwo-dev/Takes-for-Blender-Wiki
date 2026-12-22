@@ -186,7 +186,9 @@ Open the **≡** menu right of the **Search** field and choose **Developer**. Th
 
 Below it, **Ask to Report Problems** decides if Takes shows a problem notice when it notices a crash or errors of its own.
 
-The other sub-tabs are **Logging**, **Topics**, **Undo-Redo** and **Utilities**. They need [Show Advanced](#show-advanced). All five are on the [Developer Tab](debug.md) page.
+The **Experimental** sub-tab holds the switches for [features that do not fully work yet](debug.md#experimental).
+
+The other sub-tabs are **Logging**, **Topics**, **Undo-Redo** and **Utilities**. They need [Show Advanced](#show-advanced). All six are on the [Developer Tab](debug.md) page.
 
 ??? info "Where the related buttons are"
     - The play button for the render-completion sounds is in the *Workflow* tab, see [render sounds](workflow.md#render).

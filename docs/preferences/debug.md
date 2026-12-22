@@ -33,6 +33,19 @@ While you check the files, each one has a tick box beside its name. Untick a fil
 
     Every step is on [Getting Help](../getting_started/getting_help.md).
 
+## :material-flask-outline: Experimental { #experimental }
+
+This sub-tab lists features that do not fully work yet. Each one has its own switch, and every switch is off at the start.
+
+A switch only shows or hides the feature. It never changes your saved data or your renders. A flask icon marks a feature you switched on.
+
+| Setting | What it does |
+|---------|--------------|
+| **{{ pref('experimental_camera_rule').label }}** | Shows the **Rule** field in the camera popover of a take, a scene group and a view layer group. The rule is only saved there. It does not change the camera or its preset yet. |
+
+??? info "A Rule field shows although the switch is off"
+    That take or group already holds a rule. The field stays, so you can see the rule and clear it.
+
 <!-- Alias anchor. Ten Developer-tab controls in the add-on wire their
      right-click Online Manual at `preferences/debug/#settings`, but this
      section is called Logging, which is the better name and stays. The
@@ -153,6 +166,7 @@ Everything on the Developer tab, in one place. These are diagnostic switches: le
     | --- | --- |
     | **ANIM (Actions & Slots)** | Actions and slots: what gets assigned, and to whom |
     | **{{ pref('ask_report_on_trouble').label }}** | Show the problem notice in the System warnings when Takes noticed a problem. Takes only looks on this computer; nothing is sent by itself |
+    | **{{ pref('experimental_camera_rule').label }}** | Show the Rule field for cameras on takes and groups. The rule is only saved there; it does not change the camera or its preset yet |
     | **Cascade-Token Boundary Refire** | Re-fire the unified View Layer switch snap path when undo/redo crosses a forward cascade boundary (tracked via `scene[{scenegroup}]`). Disabling this leaves the state after an undo that crosses view layers at stale rest-cache values |
     | **Data-block Renames** | Only the renames: which data-block was renamed, and to what |
     | **Mutation Queue Recovery Windows** | Gate `bpy.ops.ed.undo_push('Takes Auto-Merge')` from the mutation queue during post-undo, View Layer switch, and autokey settling periods. Disabling this re-introduces phantom 'Takes Auto-Merge' undo steps — every Ctrl+Z forces 5–8 extra presses to walk past the cascade chain reactions |
