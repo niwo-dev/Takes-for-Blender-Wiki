@@ -6,7 +6,9 @@ icon: material/cog
 
 Open them under *Edit > Preferences > Add-ons > Takes for Blender*.
 
-Four tabs hold every setting: **Workflow**, **Interface**, **Data** and **Developer**. Each splits into sub-tabs.
+Four tabs hold every setting: **Workflow**, **Interface**, **Data** and **Developer**. Each splits into sub-tabs. **Developer** opens from the **≡** menu beside the search field.
+
+Can't find a setting? It may be an advanced one: switch on [Show Advanced](#show-advanced).
 
 Your changes save themselves as you make them. [Save Mode](data.md#add-on) decides where they land.
 
@@ -67,9 +69,27 @@ Tabs and sub-tabs with no match go dim too, so you see at a glance where a setti
 ??? info "More detail"
     The field is not saved. It starts empty each time you open Preferences.
 
+## :material-star-outline: Show Advanced { #show-advanced }
+
+Preferences open with the main settings only. To see every setting, open the **≡** menu right of the **Search** field and switch on **{{ pref('show_advanced').label }}**.
+
+A star behind a name marks an advanced setting, for example **Syntax \***.
+
+Hidden settings keep their values and still work. The search always finds them, even while they are hidden.
+
+??? info "Sub-tabs that need Show Advanced"
+    | Tab | Advanced sub-tabs |
+    | --- | ----------------- |
+    | **Workflow** | **Syntax** |
+    | **Interface** | **Columns** |
+    | **Data** | **Tools** |
+    | **Developer** | **Logging**, **Topics**, **Undo-Redo** and **Utilities** |
+
+    Other sub-tabs hide only some of their sections and rows.
+
 ## :material-unfold-less-horizontal: Solo Accordions { #solo-accordions }
 
-The **{{ pref('accordion_solo_mode').label }}** toggle sits right of the **Search** field in the header row. It decides how sections open and close.
+The **{{ pref('accordion_solo_mode').label }}** toggle sits in the **≡** menu right of the **Search** field. It decides how sections open and close.
 
 Off (the default), each section opens and closes on its own. On, opening a section closes the others in its menu.
 
@@ -109,7 +129,7 @@ With *Autosave Preferences* on — the default — you never touch these. Switch
 
 ### :material-map-legend: Storage Legend
 
-The **Configuration Inspector** sits below the Add-on section on *Data > Add-on*. It lists every preference with a small icon.
+The **Configuration Inspector** sits below the Add-on section on *Data > Add-on*. Switch on [Show Advanced](#show-advanced) to see it. It lists every preference with a small icon.
 
 That icon tells you where the value is stored. Open the inspector's *Legend* to read them, or hover an entry for the full explanation.
 
@@ -123,7 +143,7 @@ That icon tells you where the value is stored. Open the inspector's *Legend* to 
 
 ## :material-format-text: Naming-Template Repair
 
-The [naming templates](workflow.md#syntax) on *Workflow > Syntax* only accept tokens in `{curly}` braces. Each template also accepts only its own tokens.
+The [naming templates](workflow.md#syntax) on *Workflow > Syntax* only accept tokens in `{curly}` braces. That sub-tab needs [Show Advanced](#show-advanced). Each template also accepts only its own tokens.
 
 When a field holds a bad token, a fix-up button appears in its ▾ row popover.
 
@@ -160,13 +180,13 @@ They scan custom properties, tidy stale presets, and open the folders the add-on
 
 ## :material-lifebuoy: Support & Developer { #support-developer }
 
-The **Developer** tab opens on its **Support** sub-tab. It shows a short note on how a problem report works and the **Report a Problem…** button.
+Open the **≡** menu right of the **Search** field and choose **Developer**. The tab opens on its **Support** sub-tab. It shows a short note on how a problem report works and the **Report a Problem…** button.
 
 **Report a Problem…** opens the step-by-step problem report in the 3D View sidebar, on the Takes tab. Nothing is sent until you press Send in your mail program.
 
 Below it, **Ask to Report Problems** decides if Takes shows a problem notice when it notices a crash or errors of its own.
 
-The other sub-tabs are **Logging**, **Topics**, **Undo-Redo** and **Utilities**. All five are on the [Developer Tab](debug.md) page.
+The other sub-tabs are **Logging**, **Topics**, **Undo-Redo** and **Utilities**. They need [Show Advanced](#show-advanced). All five are on the [Developer Tab](debug.md) page.
 
 ??? info "Where the related buttons are"
     - The play button for the render-completion sounds is in the *Workflow* tab, see [render sounds](workflow.md#render).
