@@ -18,8 +18,15 @@ Nothing is sent until you press Send in your mail program. Reports go only to su
 |---------|--------------|
 | **Report a Problem…** | Opens the problem report: three questions, the topic, a recording of the problem, a look for crash logs, the files, then the email. |
 | **{{ pref('ask_report_on_trouble').label }}** | Shows a problem notice in the System warnings when Takes noticed a crash, a Blender that did not close normally, or errors of its own. It asks once. The notice never opens a report by itself. |
+| **{{ pref('sent_reports_keep_days').label }}** | How many days a copy of a sent report stays in **Sent Reports**. The default is 30, from 1 to 365. At most 20 reports are kept. |
 
 While you check the files, each one has a tick box beside its name. Untick a file to leave it out of the report. When the problem notice asks you once, **Turn On** shows it from then on and **No Thanks** leaves it off. **{{ pref('ask_report_on_trouble').label }}** changes that later.
+
+??? info "Sent Reports: the list of what you sent"
+    - Each line shows the date, the topic and a short text. The folder button opens the report's folder with the email text and the zip.
+    - A report is listed when your mail program opened with it.
+    - Tick reports and press **Remove Selected**, or press **Remove All**. **Remove All** always asks first.
+    - Removing a report deletes only the copy on your computer. The developer keeps the email.
 
 ??? info "Where the report opens"
     - From Preferences, or anywhere outside a Takes window, it opens in the 3D View sidebar on the Takes tab.
@@ -169,6 +176,7 @@ Everything on the Developer tab, in one place. These are diagnostic switches: le
     | **{{ pref('experimental_camera_rule').label }}** | Show the Rule field for cameras on takes and groups. The rule is only saved there; it does not change the camera or its preset yet |
     | **Cascade-Token Boundary Refire** | Re-fire the unified View Layer switch snap path when undo/redo crosses a forward cascade boundary (tracked via `scene[{scenegroup}]`). Disabling this leaves the state after an undo that crosses view layers at stale rest-cache values |
     | **Data-block Renames** | Only the renames: which data-block was renamed, and to what |
+    | **{{ pref('sent_reports_keep_days').label }}** | How many days a copy of a sent report stays in Sent Reports |
     | **Mutation Queue Recovery Windows** | Gate `bpy.ops.ed.undo_push('Takes Auto-Merge')` from the mutation queue during post-undo, View Layer switch, and autokey settling periods. Disabling this re-introduces phantom 'Takes Auto-Merge' undo steps — every Ctrl+Z forces 5–8 extra presses to walk past the cascade chain reactions |
     | **NAMING (Names & Tokens)** | Smart names and the tokens they resolve from |
     | **One Keyframe, One Ctrl+Z** | Run the take's share of a keyframe inside your own G and I, so one keyframe costs one Ctrl+Z. Off: the add-on does its part a moment later in a step of its own, and a keyframe can cost two presses. Switch off if another add-on needs G or I for itself |

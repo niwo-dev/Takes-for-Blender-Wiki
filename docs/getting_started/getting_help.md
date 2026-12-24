@@ -44,11 +44,18 @@ Nothing leaves your computer until you press Send in your mail program. No .blen
     - The report goes only to support@niwo.eu. Report files are deleted after 90 days, or sooner if you ask.
     - The developer reads every report and uses it to fix problems. If something is unclear, you may get an email from an address at niwo.eu.
 
+??? info "Reports you already sent"
+    - Takes keeps a copy of each report you send. Find the list under **Preferences** → **Developer** → **Support** → **Sent Reports**.
+    - If you sent the same problem before, a box above **Send by Email** says so. **Show Sent Report** opens the old one. You can still send again.
+    - More about the list: [Support](../preferences/debug.md#support).
+
 ??? info "The problem notice"
-    - When Takes notices a problem, it can show a notice in the System warnings with **Send a Report…**. The problem can be a crash, Blender not closed normally last time, or errors Takes wrote to its log.
+    - When Takes notices a problem, it can show a notice in the System warnings with **Send…** and **Don't Send**. The problem can be a crash, Blender not closed normally last time, or errors Takes wrote to its log.
     - It asks once if you want this. You can change it later under **Preferences** → **Developer** → **Support** with **Ask to Report Problems**.
     - The notice never opens a report by itself. Its **Details** fold lists what it found: the errors grouped by kind with counts, or the crash file.
     - The one-time question has two buttons: **Turn On** and **No Thanks**.
+    - After **Don't Send**, or after you opened the email, Takes does not ask about that problem again. It asks only about new ones.
+    - The arrow beside **Don't Send** stops the notice for a while: **Don't Ask This Session** or **Don't Ask Today**.
     - Takes only looks on this computer. Nothing is sent by itself.
 
 ## :material-power-plug-off: When Blender Does Not Start

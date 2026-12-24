@@ -236,6 +236,8 @@ Warnings are sorted into six families. Each family with a problem shows one smal
 
 Click the family icon again to close the panel. Opening another family closes the first one.
 
+A family is open in one place at a time: the 3D View sidebar, one Takes editor or one Takes window. Open it somewhere else and it moves there. While the panels are locked, and for a wrong naming token, it shows in every place.
+
 !!! warning "Panels greyed out?"
     While Takes is waiting on a restore question, the whole panel locks — badges and mode buttons included. Answer the restore block and it unlocks. See [Snapshots & Recovery](../preferences/data.md#snapshots).
 
