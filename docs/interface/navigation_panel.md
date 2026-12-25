@@ -261,9 +261,32 @@ A family is open in one place at a time: the 3D View sidebar, one Takes editor o
     | **Objects** | Linked Objects | A watched object comes from another file and has no library override yet, or a linked file is missing. | The **Linked Files** card: each file with buttons to show, reload and override its objects. See [Linked Files](inspector_panel.md#linked-files). |
     | **Objects** | Adopted Objects | The file was made without the Takes add-on and came with its own animation. | The card described [below](#adopted). |
     | **System** | Add-on Changed | The add-on's files changed on disk while Blender runs, so the session still runs the old code. | A red box with **Save File** and **Restart Blender**. **Save File** is greyed when the file was never saved or has nothing to save. **Restart Blender** opens a new Blender on this file and closes this one, and asks first if the file has unsaved changes. |
+    | **System** | File Upgrade | You opened a file from an older version, or rows of it found no match. | The card described [below](#file-upgrade). |
     | **System** | Cache Version | The active scene was last saved by a different addon version (a MAJOR.MINOR mismatch), so cached tree data may be stale. | A cache notice with a refresh action. |
     | **System** | Undo Shortcuts | A shortcut of yours, or a switched-off add-on key, stops **{{ pref('undo_gesture_macro').label }}** from working. | The card described [below](#undo-shortcuts). |
     | **System** | View Layer Preload | [View Layer Preload](context_properties.md#view-layer-preload) is enabled and a preload is running, or some layers are still cold ("Not Ready"). | The per-layer preload panel — readiness state for every View Layer, per-section Preload buttons, Cancel and ETA while running. It can open the **System** family **automatically** when an automatic preload starts, if you opt in via the preferences. |
+
+### :material-file-sync: Upgrading an Older File { #file-upgrade }
+
+A file from an older version is upgraded when you open it. Your groups and takes stay as they are. Scenes and view layers get a fixed ID, so a rename or an undo can no longer mix them up.
+
+The **File Upgrade** warning in **System** shows what was updated. Save the file to keep the change. Until then, the file on disk stays as it was.
+
+If the file still waits, the card reads **File from an older version**. Press **{{ op('tks.upgrade_file').bl_label }}**. This happens after an undo, or when a part of the upgrade failed. One ++ctrl+z++ takes the upgrade back.
+
+Some rows may be listed as **Without a match**. Their scene or view layer is gone from the file. Give each row a new place, or remove it.
+
+??? info "The buttons for rows without a match"
+    | Button | What it does |
+    |--------|--------------|
+    | **{{ op('tks.upgrade_match_row').bl_label }}** (magnifier on a row) | Pick the scene or view layer the row goes to, then press **Select Target**. What the target already has stays. |
+    | **{{ op('tks.upgrade_drop_row').bl_label }}** (**✕** on a row) | Deletes that row from the file, with its groups, takes and marks. |
+    | **Remove All Rows** | Deletes every row without a match. It shows when there is more than one row. |
+
+    - Both remove buttons always ask first and list what goes.
+    - Each change is one undo step.
+    - With more than five rows, the list folds under **Rows**.
+    - A line that starts with **This Take:** names an object that keeps its old marks.
 
 ### :material-folder-alert-outline: Output Path Faults { #output-path-faults }
 
