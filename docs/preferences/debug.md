@@ -14,6 +14,13 @@ A box above the button lists the steps of the report. While a report is open, a 
 
 Nothing is sent until you press Send in your mail program. Reports go only to support@niwo.eu.
 
+The problem notice in the System warnings has a shorter way: **Send…**. It opens a report with no steps, already filled with what Takes found.
+
+<!-- The notice's button reads "Send…" and runs {{ op('tks.support_report_quick').bl_label }}. -->
+
+??? info "The short report behind Send…"
+    It shows what Takes found and the files that go into the email. Tick the agreement, then press **Send by Email**. **Cancel** closes it without sending.
+
 | Setting | What it does |
 |---------|--------------|
 | **Report a Problem…** | Opens the problem report: three questions, the topic, a recording of the problem, a look for crash logs, the files, then the email. |
@@ -23,10 +30,12 @@ Nothing is sent until you press Send in your mail program. Reports go only to su
 While you check the files, each one has a tick box beside its name. Untick a file to leave it out of the report. When the problem notice asks you once, **Turn On** shows it from then on and **No Thanks** leaves it off. **{{ pref('ask_report_on_trouble').label }}** changes that later.
 
 ??? info "Sent Reports: the list of what you sent"
-    - Each line shows the date, the topic and a short text. The folder button opens the report's folder with the email text and the zip.
+    - Each line shows the date, the topic and a short text. The folder button, **{{ op('tks.support_sent_open').bl_label }}**, opens the report's folder with the email text and the zip.
     - A report is listed when your mail program opened with it.
     - Tick reports and press **Remove Selected**, or press **Remove All Reports**. **Remove All Reports** always asks first.
     - Removing a report deletes only the copy on your computer. The developer keeps the email.
+
+    <!-- Both remove buttons run {{ op('tks.support_sent_remove').bl_label }}; each carries its own name, so no page text shows that label. -->
 
 ??? info "Where the report opens"
     - From Preferences, or anywhere outside a Takes window, it opens in the 3D View sidebar on the Takes tab.
