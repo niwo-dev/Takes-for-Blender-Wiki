@@ -17,7 +17,7 @@ The Inspector has two pages. **Watchlist** shows managed objects with their anim
 
     | Page | What it shows |
     |------|---------------|
-    | **Watchlist** (default) | Managed and pinned objects, each with its animated parts as child rows. A part shows its keyframable values under the list, with a Bookmarks shelf and Timeline Controls — see [Part Values](#channels-mode). The Swap List sits here too — see [Swap List](#swap-list). |
+    | **Watchlist** (default) | Managed and pinned objects, each with its animated parts as child rows. A part shows its keyframable values under the list, with a bookmark preset box and **Channel Tools** — see [Part Values](#channels-mode). The Swap List sits here too — see [Swap List](#swap-list). |
     | **Slotted Actions** | The Scene, World and Active Object sections, each with its action and slot rows. |
 
 The switch time badge on the action row gives the full time of the last view layer switch, with the add-on's share in brackets, such as "365ms (190ms)". It reads the same with the step row open or closed. In a narrow row it shows the full time alone.
@@ -316,14 +316,15 @@ In the [navigation pie](../features/pie_menus.md#navigation-pie-slot-actions), t
 
 ### :material-format-list-text: What the view is made of
 
-Four bands, top to bottom: frame navigation, part buttons, search and filter, then the property groups. The part buttons start with **All**, which is active whenever you select an object.
+Top to bottom: the bookmark preset box, one tool row, then the property groups. The tool row holds the search field, the part filter and the **{{ op('tks.channels_tools').bl_label }}** button (the wrench and screwdriver icon).
 
 ??? info "Each band in detail"
     | Element | What it does |
     |---------|--------------|
-    | **Frame-navigation bar** | Timeline controls, when enabled — jump between keyframes with Blender's own previous and next arrows, plus the **{{ op('tks.delete_all_inspector_keys').bl_label }}** trash button and **{{ op('tks.toggle_channel_view_mode').bl_label }}**, one button that switches the view between all frames (pressed, the default) and only the channels keyed on the frame you are on. |
-    | **Part buttons** | Under an object row, one button per animated datablock type on the object. The left side switches the view to that target; the right side counts its keys. |
-    | **Search & filter** | A search field narrows the property list, the red ✕ clears it. A source filter limits rows to **All / Native / Add-on** properties. |
+    | **Bookmark preset box** | Picks and saves sets of bookmarks. |
+    | **Search field** | Narrows the property list. A red button clears it. |
+    | **Part filter** | A drop-down with one entry per animated part of the object, each with its key count. **All** shows every part. |
+    | **{{ op('tks.channels_tools').bl_label }}** | Opens the tools below. The button stays pressed while **Only Keyed on This Frame** is ticked. |
     | **Property groups** | Collapsible sub-panels — Transform, Delta Transform, Visibility, Viewport Display, Light Settings, Lens & Sensor, Modifiers, General Properties — each row showing its live value. |
 
     A property row that carries no label of its own shows Blender's name for that property.
@@ -334,9 +335,22 @@ Four bands, top to bottom: frame navigation, part buttons, search and filter, th
     keying works exactly as in the Properties editor. Values driven by a driver or the
     NLA are shown disabled with a badge, so you never fight an animation source unaware.
 
+### :material-tools: Channel Tools { #channel-tools }
+
+Press the wrench and screwdriver button in the tool row. A pop-over opens and stays open while you work in it.
+
+??? info "What the pop-over holds"
+    | Control | What it does |
+    |---------|--------------|
+    | **Frame** | The current frame, with Blender's previous and next keyframe arrows beside it. |
+    | **Only Keyed on This Frame** | Ticked, only the channels keyed on the frame you are on show. |
+    | **Show Bookmarks Without Keys** | Keeps bookmarked properties in the list while they have no keys. On at first. |
+    | **Add Material Swap** | Starts a material swap for the selected object. It shows only where a swap can be added. |
+    | **{{ op('tks.delete_all_inspector_keys').bl_label }}** | Deletes keys, see below. |
+
 ### :material-delete-sweep: Deleting keys in bulk
 
-The trash button in the frame-navigation bar runs **{{ op('tks.delete_all_inspector_keys').bl_label }}**. Modifier keys widen its reach.
+**{{ op('tks.delete_all_inspector_keys').bl_label }}** is in **{{ op('tks.channels_tools').bl_label }}**. Modifier keys widen its reach.
 
 ??? info "The modifier matrix"
     | Click | Scope |
@@ -350,7 +364,7 @@ The trash button in the frame-navigation bar runs **{{ op('tks.delete_all_inspec
 
 ### :material-bookmark-multiple: Bookmarks shelf
 
-The bookmark icon in the Watchlist header reveals the Bookmarks shelf.
+The bookmark preset box sits at the top of the values. **Show Bookmarks Without Keys**, in **{{ op('tks.channels_tools').bl_label }}**, keeps your bookmarks listed before they have keys.
 
 Bookmarked target types stay switchable even with no keyframes, so your favourites never drop out of the list.
 

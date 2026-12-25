@@ -112,7 +112,7 @@ only while both **Show Assigned Camera** and **Hide Other Cameras** are off. See
 | ++shift+d++ | **Duplicate** the selected action. Always a full copy. |
 | ++ctrl+t++ | **Retarget** the selected slot to another action. |
 
-*The trash button in the Channels frame-navigation bar widens with modifiers.*
+*The **{{ op('tks.delete_all_inspector_keys').bl_label }}** button in [Channel Tools](inspector_panel.md#channel-tools) widens with modifiers.*
 
 | Shortcut | Scope |
 |----------|-------|
