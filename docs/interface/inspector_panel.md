@@ -376,4 +376,3 @@ Every switch that changes what the Inspector shows.
     | **Show Pin Column** | Show the Pin column in Objects list |
     | **Show Slot Column** | Show the Slot column in Objects list |
     | **Show Slot Count** | Show slot count in Watchlist |
-    | **Show Timeline Controls** | Show timeline frame navigation and filters |

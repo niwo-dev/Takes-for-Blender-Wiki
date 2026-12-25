@@ -10,12 +10,13 @@ icon: material/view-dashboard
 
 Where the Takes panels show, and which tab each place opens with. These settings are saved per machine, so a shared configuration never changes a colleague's layout.
 
+The sidebar and each Takes editor always keep their own open tab. A Takes editor saves its open tab with the file.
+
 | Setting | Default | Description |
 |---------|---------|-------------|
 | **Takes Panels** | Both | **Sidebar**, **Own Editor** or **Both**: show the Takes panels in the 3D View sidebar, in an own Takes editor, or in both. |
-| **Tab per Place** | On | The sidebar and the Takes editor each keep their own open tab. Each Takes editor saves its open tab with the file. Off: both show the same tab. Greyed unless **Takes Panels** is **Both**. |
 | **Sidebar Start Tab** | Inspector | The tab the sidebar opens with (Context, Globals, Inspector or Batch Render), applied when Blender starts and after a file is opened. Greyed while **Takes Panels** is **Own Editor**. |
-| **Editor Start Tab** | Context | The tab the Takes editor and the Takes window open with. Greyed unless **Takes Panels** is **Both** and **Tab per Place** is on. |
+| **Editor Start Tab** | Context | The tab the Takes editor and the Takes window open with. Greyed while **Takes Panels** is **Sidebar**. |
 
 ## :material-comment-question: Confirmations
 
@@ -245,7 +246,6 @@ Everything on the Interface tab, in one place.
     | **Spacing** | Tight, Normal or Wide space between the icons. Tight in new files |
     | **Still Mode Click** | Which kind a plain click on the Still Mode button switches on |
     | **Swap Materials List** | How many rows the Swap List shows for materials |
-    | **Tab per Place** | Let the sidebar and the Takes editor each keep their own open tab |
     | **Tag** | Show the Tag column in the tree. On in new files |
     | **Takes Panels** | Where the Takes panels show: sidebar, own editor or both |
     | **Timeline Click** | Which kind a plain click on the Timeline button switches on |
