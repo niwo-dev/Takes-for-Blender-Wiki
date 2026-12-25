@@ -25,7 +25,7 @@ While you check the files, each one has a tick box beside its name. Untick a fil
 ??? info "Sent Reports: the list of what you sent"
     - Each line shows the date, the topic and a short text. The folder button opens the report's folder with the email text and the zip.
     - A report is listed when your mail program opened with it.
-    - Tick reports and press **Remove Selected**, or press **Remove All**. **Remove All** always asks first.
+    - Tick reports and press **Remove Selected**, or press **Remove All Reports**. **Remove All Reports** always asks first.
     - Removing a report deletes only the copy on your computer. The developer keeps the email.
 
 ??? info "Where the report opens"
