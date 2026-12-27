@@ -54,7 +54,7 @@ Every scope row runs in the selected mode. While a render runs, the button becom
     | **Other** | **Active Layer Only** | Just the active View Layer. |
     | | **Resume — Skip Done** | Enabled View Layers across all scenes, skipping ones that already finished. |
     | | **Retry Failed** | Only View Layers whose last attempt failed or was cancelled. |
-    | | **{{ op('tks.calibrate_render_times').bl_label }}** | Probe-render the queue to seed the [time estimates](#calibrate-render-times). |
+    | | **{{ op('tks.calibrate_render_times').bl_label }}** | Test-render the queue to get [time estimates](#calibrate-render-times). |
 
     The same dispatcher powers the [F12 Render Pie](pie_menus.md#f12-render-pie),
     so anything you assign to a pie slot maps to one of these rows.
@@ -105,7 +105,7 @@ The **Render Jobs** popover tracks render jobs on disk. Press {{ keys('tks.rende
 
 Each row has a **View Layer** column, and the folder icon sits before the resolved **Output Name**. A layer with a faulty output path reads **Invalid Path** in red, and a click opens [Output Path Faults](../interface/navigation_panel.md#output-path-faults).
 
-Beside the total bar it always shows the time spent and the time left. Each job's type is an icon; hover it to read the type. When no view layer is enabled for rendering, a boxed note says so.
+Beside the total bar it always shows the time spent and the time left. Before a batch, hover the time left to read its likely range. Each job's type is an icon; hover it to read the type. When no view layer is enabled for rendering, a boxed note says so.
 
 A job that wrote a log shows a text icon in its row. It runs **{{ op('tks.render_job_open_log').bl_label }}** and opens the log file of that job: the settings it rendered with, how it ended and, for a failure, the reason. The **Job Log** setting in [Preferences ▸ Workflow](../preferences/workflow.md) picks which jobs write one: **Off**, **Failed Jobs** (the default) or **All Jobs**. A job whose output path is faulty says so instead of opening a log. When no log exists yet, Takes says that.
 
@@ -124,32 +124,35 @@ The broken-chain button in the header opens [External Files](external_files.md),
 
 ## :material-timer-cog: Calibrate Render Times
 
-Open the render menu and click **Calibrate Render Times** under **Other**. It estimates how long each view layer needs, before you commit to a real batch.
+Open the render menu and click **Calibrate Render Times** under **Other**. It measures how long each queued take needs, before you commit to a real batch.
 
-It probe-renders in the background, so you keep working. Re-run it whenever the scene changes. Click it again to cancel.
+It test-renders in the background, so you keep working. Re-run it whenever the scene changes. Click it again to cancel. Save your file first.
 
 ??? info "How the estimate is made"
-    1. A headless Blender starts in the background — your session stays interactive.
-    2. Each queued View Layer is probe-rendered at **two reduced resolutions**.
-       Everything else stays real: samples, adaptive sampling, denoising, compositing.
-    3. A line is fitted through the two timings and stretched along the pixel axis
-       alone to the full output resolution. Extrapolating only pixels is what keeps
-       adaptive-sampling scenes honest — a pixels-times-samples model assumes the
-       sample cap is reached, which adaptive sampling rarely does.
-    4. Estimates stream back row by row. Each **Estimated Render Time** column
-       updates as its probe finishes. View Layers sharing a scene's render settings
-       share one probe, so calibration is quicker on multi-layer scenes.
+    1. A second Blender starts in the background — your session stays interactive.
+    2. Each queued take is set up as the batch will render it: its settings, camera,
+       frames and render preset.
+    3. Takes starts with tiny test renders and goes up in size. Where the time allows,
+       it renders the full size. An animation is tested at three places of its range.
+    4. The result shows in the take's row as soon as its test is done.
 
-    Re-run it after geometry rebuilds, an engine swap, a samples bump, and so on.
+    A very heavy image is not tested in full size. Its time is worked out from the
+    smaller tests.
 
-??? note "Why probe instead of measure?"
-    A probe takes seconds per View Layer instead of minutes, so the first estimate
-    is approximate — but it does not stay that way. The remaining time corrects
-    itself once the first view layer finishes and shows how this run really performs.
-    Background renders also show the render engine's own remaining-time prediction
-    for the view layer in flight. And the queue remembers each view layer's recent render
-    times along with the settings they were measured at, rescaling them when
-    resolution or samples change.
+### :material-clock-outline: Read the Time Estimate
+
+Before a batch, the queue header shows the best guess and the likely range, for example **~20m 50s (15m – 30m)**. A render is never exactly as fast as the last one, because other programs use the computer too.
+
+Takes learns from every finished render, so you often need no calibration at all. A take nothing was measured for shows a dash, and the total counts it as **unknown**.
+
+??? note "When the time is far off"
+    - A new take borrows its time from another take of the scene. If that one is much
+      heavier or lighter, the guess is off. Calibrate the queue, or render it once.
+    - The first render after Blender starts takes a few seconds longer.
+    - A batch that starts a new Blender for every take needs extra time per take.
+
+    While a batch runs, the time left corrects itself with every finished take, and in
+    an animation with every finished frame.
 
 ## :material-checkbox-multiple-marked-outline: What Gets Rendered
 
