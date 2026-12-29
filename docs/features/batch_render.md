@@ -133,7 +133,8 @@ It test-renders in the background, so you keep working. Re-run it whenever the s
     2. Each queued take is set up as the batch will render it: its settings, camera,
        frames and render preset.
     3. Takes starts with tiny test renders and goes up in size. Where the time allows,
-       it renders the full size. An animation is tested at three places of its range.
+       it renders the full size. An animation with quick frames is tested as one short
+       film, any other animation at three places of its range.
     4. The result shows in the take's row as soon as its test is done.
 
     A very heavy image is not tested in full size. Its time is worked out from the
@@ -144,6 +145,24 @@ It test-renders in the background, so you keep working. Re-run it whenever the s
 Before a batch, the queue header shows the best guess and the likely range, for example **~20m 50s (15m – 30m)**. A render is never exactly as fast as the last one, because other programs use the computer too.
 
 Takes learns from every finished render, so you often need no calibration at all. A take nothing was measured for shows a dash, and the total counts it as **unknown**.
+
+??? info "How close the estimate is"
+    The best guess before the start, compared with the clock when the batch was done:
+
+    | What Takes knew before | Cycles pictures | Cycles animation | EEVEE pictures | EEVEE animation |
+    |---|---|---|---|---|
+    | A fresh calibration | 2 – 9 % off | 1 % off | 1 % off | under 1 % off |
+    | An earlier render of the same takes | 1 – 5 % off | under 1 % off | 2 % off | 1 % off |
+    | Only the time of a similar take | 6 % off | 2 % off | not measured | 2 % off |
+
+    These are batches of 15 to 65 seconds in a background Blender, measured in
+    December 2026 with Blender 5.3 on Windows 11 and an NVIDIA RTX A5000 laptop
+    graphics card, on a quiet computer.
+
+    A batch in the open Blender was 2 to 12 % off. Very short jobs there take longer
+    than the guess: three frames per take took 22 seconds instead of 15.
+
+    Your numbers depend on your computer and your scenes.
 
 ??? note "When the time is far off"
     - A new take borrows its time from another take of the scene. If that one is much
