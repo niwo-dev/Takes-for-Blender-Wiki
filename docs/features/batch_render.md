@@ -137,7 +137,7 @@ It test-renders in the background, so you keep working. Re-run it whenever the s
     4. The result shows in the take's row as soon as its test is done.
 
     A very heavy image is not tested in full size. Its time is worked out from the
-    smaller tests.
+    smaller tests, and from a take that rendered about as fast.
 
 ### :material-clock-outline: Read the Time Estimate
 
@@ -148,8 +148,9 @@ Takes learns from every finished render, so you often need no calibration at all
 ??? note "When the time is far off"
     - A new take borrows its time from another take of the scene. If that one is much
       heavier or lighter, the guess is off. Calibrate the queue, or render it once.
-    - The first render after Blender starts takes a few seconds longer.
-    - A batch that starts a new Blender for every take needs extra time per take.
+    - The estimate already counts the start of a background Blender and its slow first
+      render. On a slow computer, or with a very big file, the start takes longer.
+    - Other programs that use the computer slow the render down.
 
     While a batch runs, the time left corrects itself with every finished take, and in
     an animation with every finished frame.
