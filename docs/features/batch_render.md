@@ -140,29 +140,54 @@ It test-renders in the background, so you keep working. Re-run it whenever the s
     A very heavy image is not tested in full size. Its time is worked out from the
     smaller tests, and from a take that rendered about as fast.
 
-### :material-clock-outline: Read the Time Estimate
+### :material-clock-outline: How Accurate Is the Time Estimate? { #read-the-time-estimate }
 
-Before a batch, the queue header shows the best guess and the likely range, for example **~20m 50s (15m – 30m)**. A render is never exactly as fast as the last one, because other programs use the computer too.
+Expect a background batch to finish within a few percent of the estimate. In our tests it was about 3 % off on average.
 
-Takes learns from every finished render, so you often need no calibration at all. A take nothing was measured for shows a dash, and the total counts it as **unknown**.
+| What we rendered | What Takes knew before | How far off |
+|---|---|---|
+| **Pictures, Cycles** | | |
+| 3 pictures | Calibrated | 6 % too long |
+| 3 pictures | Rendered once before | 2 % too long |
+| 9 pictures | Calibrated | 2 % too long |
+| 9 pictures | Rendered once before | 5 % too long |
+| 7 pictures | Only 2 of them rendered before | 6 % too long |
+| **Pictures, EEVEE** | | |
+| 5 pictures | Calibrated | 1 % too long |
+| 5 pictures | Rendered once before | 2 % too long |
+| **Animation, Cycles** | | |
+| 2 shots, 12 frames each | Calibrated | 1 – 4 % off |
+| 2 shots, 12 frames each | Rendered once before | 0 – 16 % off |
+| 1 shot, 12 frames | Only a similar take calibrated | 2 % too long |
+| **Animation, EEVEE** | | |
+| 1 shot, 29 frames | Calibrated | under 1 % |
+| 1 shot, 29 frames | Rendered once before | 1 % too long |
+| 1 shot, 29 frames | Only a similar take calibrated | 2 % too long |
+| **In Blender, you wait** | | |
+| 3 pictures | Calibrated | 11 % too short |
+| 3 pictures | Rendered once before | 10 % too short |
+| 3 pictures | Rendered twice before | 2 % too short |
+| 4 shots, 3 frames each | Calibrated | 30 % too short |
+| 4 shots, 12 frames each | Rendered once before | 3 % too long |
 
-??? info "How close the estimate is"
-    The best guess before the start, compared with the clock when the batch was done:
+The weak spot is a very short job in the open Blender: it takes longer than the estimate says.
 
-    | What Takes knew before | Cycles pictures | Cycles animation | EEVEE pictures | EEVEE animation |
-    |---|---|---|---|---|
-    | A fresh calibration | 2 – 9 % off | 1 % off | 1 % off | under 1 % off |
-    | An earlier render of the same takes | 1 – 5 % off | under 1 % off | 2 % off | 1 % off |
-    | Only the time of a similar take | 6 % off | 2 % off | not measured | 2 % off |
-
-    These are batches of 15 to 65 seconds in a background Blender, measured in
-    December 2026 with Blender 5.3 on Windows 11 and an NVIDIA RTX A5000 laptop
-    graphics card, on a quiet computer.
-
-    A batch in the open Blender was 2 to 12 % off. Very short jobs there take longer
-    than the guess: three frames per take took 22 seconds instead of 15.
-
+??? info "How we tested"
+    Most batches took 15 to 65 seconds. We tested in December 2026 with Blender 5.3
+    on Windows 11 and an NVIDIA RTX A5000 laptop graphics card, on a quiet computer.
     Your numbers depend on your computer and your scenes.
+
+    A computer is not always equally fast. The two Cycles shots took 55 seconds in one
+    run and 82 seconds in another, with the same settings. No estimate can know that.
+
+??? info "What the time in the queue header means"
+    Before a batch you see the best guess and the likely range, for example
+    **~20m 50s (15m – 30m)**. A render is never exactly as fast as the last one,
+    because other programs use the computer too.
+
+    Takes learns from every finished render, so you often need no calibration at all.
+    A take nothing was measured for shows a dash, and the total counts it as
+    **unknown**.
 
 ??? note "When the time is far off"
     - A new take borrows its time from another take of the scene. If that one is much
