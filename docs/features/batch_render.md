@@ -130,7 +130,25 @@ It test-renders in the background, so you keep working. It is quick: nine pictur
 
 Click it again or press ++esc++ to stop. The times it found so far stay.
 
-You need it once. After that, the estimate follows a new size, frame range, sample count or noise limit, and learns from every real render. Run it again when the scene itself got much heavier or lighter.
+You need it once. After that, the estimate follows a new size, frame range, sample count or noise limit, and learns from every real render. Run it again when the scene itself got much heavier or lighter, or when you open the file on another computer.
+
+??? info "When you open the file on another computer"
+    The measured times are saved in your file, and Takes knows which computer they come
+    from. Another computer is faster or slower, so its times need a correction.
+
+    - **At first** you see the times of the other computer as they are.
+    - **After one calibration or one render on yours**, Takes compares the two computers and
+      corrects the takes you have not measured yet.
+    - **Back on the first computer** you see its own times again. Nothing is lost.
+
+    The best way is to calibrate the whole queue once. If you measure only one light take,
+    a much heavier one can still show half its real time, or less.
+
+    The graphics card and the processor count as two computers. When you switch the Cycles
+    device, each keeps its own times.
+
+    In a file from an older version of Takes, the times do not say where they were measured.
+    Calibrate it once.
 
 ??? info "How the estimate is made"
     1. A second Blender starts in the background — your session stays interactive.
