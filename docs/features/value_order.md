@@ -51,7 +51,7 @@ The panel shows the source.
 - For the action, the source can read **Rest Mode**.
 - A preset row is dim when inherited. It is bright, with an **X**, when set here.
 - Hover a preset name button. The tooltip names the source (a level, a rule or the Default preset), what that source hides, and the full value order.
-- A preset row shows an info icon when a keyed value differs from the preset. Hover the icon, or the preset's name button, to see who wants the value and why.
+- When a keyed value differs from the preset, hover the preset's name button to see who wants the value and why. To also show an info icon on the row, switch on **{{ pref('show_preset_info_icon').label }}** under [Interface → Columns](../preferences/ui.md#columns).
 
 !!! note "Planned"
     A message that says a setting cannot apply because the value is animated.

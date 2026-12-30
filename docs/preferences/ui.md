@@ -78,14 +78,22 @@ Each list can follow the global row height or carry its own: **{{ op('tks.toggle
 
 ## :material-table-column: Columns
 
-Extra columns on the Inspector lists. All default to **on**.
+Extra columns on the Inspector lists, all **on** at first. The expert icons below them are all **off** at first.
 
 | List | Columns |
 |--------|------|
 | Objects | Action, Slot |
 | Actions | Slot Count, Key Count, Fake User |
 | Slots | User Count, Key Count, Action |
-| Inspector Channels | **Source Button**: the small info button at the end of each Channels row. Hover it to see who holds the value. On |
+
+Switch on an expert icon only when you need what it tells you:
+
+| Expert icon | What it shows |
+|--------|------|
+| **{{ pref('show_layer_weight_mark').label }}** | A small mark after a View Layer's name in the takes tree. Hover it to see how slow the layer is to switch to |
+| **Source Button** | A small info button at the end of each Inspector Channels row. Hover it to see who holds the value |
+| **{{ pref('show_preset_info_icon').label }}** | An info icon on a preset row while animation also controls the preset's values |
+| **{{ pref('show_switch_details_button').label }}** | A button beside the Watchlist. It opens the steps and times of the last take switch |
 
 ## :material-file-tree: Tree { #tree }
 
@@ -242,19 +250,22 @@ Everything on the Interface tab, in one place.
     | **Frame Budget** | How much time Auto may spend rebuilding outlines in a single frame. One frame at 60 frames per second is about 17 milliseconds, so half of that leaves the other half for Blender's own drawing |
     | **{{ pref('default_tree_line_strength').label }}** | How strong the plain tree lines and the divider read, in percent. 100 % at first |
     | **{{ pref('default_twin_mark').label }}** | Mark the View Layers that share the active View Layer's action |
+    | **{{ pref('show_layer_weight_mark').label }}** | Show how slow a View Layer is to switch to, after its name. Off at first. Found in: Columns |
     | **Marker Moved to a Free Frame** | Confirm when a new camera marker has to land on a later frame because the one asked for is taken. Found in: Camera popover, Multi-Cam |
     | **Order** | The order of the icons in every tree row. Built-in order at first |
+    | **{{ pref('show_preset_info_icon').label }}** | Show an info icon on a preset row whose values are also animated. Off at first. Found in: Columns |
     | **Shape Refresh** | How eagerly a marked outline follows a shape that is being deformed, by a shape key or anything else. Auto measures what each object costs and lets the cheap ones keep up while the heavy ones wait for playback to stop |
     | **Shared Action Color** | Color of the bar marking View Layers that share the active action |
     | **Show In Mode Row** | Show the Diff State switch in the Takes mode row |
     | **Show In Overlays Menu** | Show the Diff State switch in Blender's own Overlays menu |
     | **{{ pref('tree_icon_sets_as').label }}** | Drop-down or buttons for the icon sets in the tree title. Found in: Tree |
     | **Sidebar Start Tab** | The tab the 3D View sidebar opens with |
-    | **Source Button** | Show the info button at the end of each Inspector Channels row. Found in: Columns |
+    | **Source Button** | Show the info button at the end of each Inspector Channels row. Off at first. Found in: Columns |
     | **{{ pref('default_tree_line_width').label }}** | Thin, Medium or Wide for the tag line and the shared-action mark |
     | **Spacing** | Tight, Normal or Wide space between the icons. Tight at first |
     | **Still Mode Click** | Which kind a plain click on the Still Mode button switches on |
     | **Swap Materials List** | How many rows the Swap List shows for materials |
+    | **{{ pref('show_switch_details_button').label }}** | Show the button for the last take switch's steps beside the Watchlist. Off at first. Found in: Columns |
     | **Takes Panels** | Where the Takes panels show: sidebar, own editor or both |
     | **Timeline Click** | Which kind a plain click on the Timeline button switches on |
     | **Tree Line** | Draw the tree indent lines (tag colors have their own switch) |

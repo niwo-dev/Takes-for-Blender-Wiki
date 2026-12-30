@@ -329,7 +329,7 @@ Top to bottom: the bookmark preset box, one tool row, then the property groups. 
 
     A property row that carries no label of its own shows Blender's name for that property.
 
-    Rows of the object, its data, modifiers, shape keys, particles and material also end in a small info button. Hover it to see which step (File, Rest value, Value Lock, Camera Visibility, Keys and so on) holds the value. Hide the button with **Source Button** under [Interface → Columns](../preferences/ui.md#columns).
+    Rows of the object, its data, modifiers, shape keys, particles and material can also end in a small info button. It is off at first. Hover it to see which step (File, Rest value, Value Lock, Camera Visibility, Keys and so on) holds the value. Show the button with **Source Button** under [Interface → Columns](../preferences/ui.md#columns).
 
     Every property row ends in Blender's native **keyframe decorator** (the diamond), so
     keying works exactly as in the Properties editor. Values driven by a driver or the
