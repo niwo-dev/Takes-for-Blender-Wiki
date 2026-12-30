@@ -244,7 +244,7 @@ A switch looks dim when it is on but a narrower step decides what you see. You c
     The switches are remembered on each computer. With **Autosave Preferences** off, they go back to the saved state each time a file opens. See [Preference Files](../preferences/data.md).
 
 ??? info "If you update from an older version"
-    - You start with **All**, **Used** and **Animation** on.
+    - You start with **Used** and **Animation** on.
     - Icons you had hidden stay hidden. They are off in **All** and **Used**, and left out of the ready-made sets. A set with no icon left has its eye closed.
     - **Restore Ready-Made Sets** brings the full sets back. To show an icon in **All** or **Used** again, click it in that row of the list.
     - Your pinned icons and your collapse mode are not taken over. Set them up once as a set.
