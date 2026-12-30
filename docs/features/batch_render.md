@@ -126,54 +126,71 @@ The broken-chain button in the header opens [External Files](external_files.md),
 
 Open the render menu and click **Calibrate Render Times** under **Other**. It measures how long each queued take needs, before you commit to a real batch.
 
-It test-renders in the background, so you keep working. Re-run it whenever the scene changes. Click it again to cancel. Save your file first.
+It test-renders in the background, so you keep working. It is quick: nine pictures took about 30 seconds in our test. The queue header counts the seconds of the take it works on. Save your file first.
+
+Click it again or press ++esc++ to stop. The times it found so far stay.
+
+You need it once. After that, the estimate follows a new size, frame range, sample count or noise limit, and learns from every real render. Run it again when the scene itself got much heavier or lighter.
 
 ??? info "How the estimate is made"
     1. A second Blender starts in the background — your session stays interactive.
     2. Each queued take is set up as the batch will render it: its settings, camera,
        frames and render preset.
-    3. Takes starts with tiny test renders and goes up in size. Where the time allows,
-       it renders the full size. An animation with quick frames is tested as one short
-       film, any other animation at three places of its range.
-    4. The result shows in the take's row as soon as its test is done.
+    3. The first two takes are tested in more than one size. Takes learns from them how
+       the time grows with the image.
+    4. A later take that is like them gets one small test. Its full time is worked out.
+    5. An animation with quick frames is tested as one short film, any other animation
+       at three places of its range.
+    6. The result shows in the take's row as soon as its test is done.
 
-    A very heavy image is not tested in full size. Its time is worked out from the
-    smaller tests, and from a take that rendered about as fast.
+    The first real render of a take also corrects the worked-out times of the takes that
+    are like it.
 
 ### :material-clock-outline: How Accurate Is the Time Estimate? { #read-the-time-estimate }
 
-Expect a background batch to finish within a few percent of the estimate. In our tests it was about 3 % off on average.
+Expect a batch to finish within about 10 % of the estimate. In our tests it was about 5 % off on average.
 
 | What we rendered | What Takes knew before | How far off |
 |---|---|---|
 | **Pictures, Cycles** | | |
-| 3 pictures | Calibrated | 6 % too long |
-| 3 pictures | Rendered once before | 2 % too long |
-| 9 pictures | Calibrated | 2 % too long |
-| 9 pictures | Rendered once before | 5 % too long |
+| 3 pictures | Calibrated | 5 – 8 % too long |
+| 3 pictures | Rendered once before | 0 – 5 % too long |
+| 8 pictures | Calibrated, and a similar one rendered | 4 % too long |
+| 9 pictures | Rendered once before | 1 % too long |
 | 7 pictures | Only 2 of them rendered before | 6 % too long |
+| 4 heavy pictures | Calibrated, and a similar one rendered | 10 % too short |
+| 5 heavy pictures | Rendered once before | 6 % too short |
 | **Pictures, EEVEE** | | |
-| 5 pictures | Calibrated | 1 % too long |
-| 5 pictures | Rendered once before | 2 % too long |
+| 4 pictures | Calibrated, and a similar one rendered | 6 % too long |
+| 5 pictures | Rendered once before | 3 % too long |
 | **Animation, Cycles** | | |
-| 2 shots, 12 frames each | Calibrated | 1 – 4 % off |
-| 2 shots, 12 frames each | Rendered once before | 0 – 16 % off |
-| 1 shot, 12 frames | Only a similar take calibrated | 2 % too long |
+| 1 shot, 12 frames | Calibrated | 2 % too long |
+| 3 shots, 12 frames each | Calibrated, and another one rendered | 6 % too short |
+| 4 shots, 12 frames each | Rendered once before | 6 % too short |
 | **Animation, EEVEE** | | |
-| 1 shot, 29 frames | Calibrated | under 1 % |
 | 1 shot, 29 frames | Rendered once before | 1 % too long |
-| 1 shot, 29 frames | Only a similar take calibrated | 2 % too long |
 | **In Blender, you wait** | | |
-| 3 pictures | Calibrated | 11 % too short |
-| 3 pictures | Rendered once before | 10 % too short |
-| 3 pictures | Rendered twice before | 2 % too short |
-| 4 shots, 3 frames each | Calibrated | 30 % too short |
-| 4 shots, 12 frames each | Rendered once before | 3 % too long |
+| 3 pictures | Calibrated | 7 – 10 % too long |
+| 3 pictures | Rendered once before | 2 % too long |
+| 4 shots, 3 frames each | Calibrated | 3 – 7 % too long |
+| 4 shots, 12 frames each | Rendered once before | 0 – 3 % too short |
+| 1 shot, 10 frames | Calibrated | 3 % too long |
 
-The weak spot is a very short job in the open Blender: it takes longer than the estimate says.
+??? info "When you change a setting after Calibrate"
+    The estimate follows the change. No new test is needed.
+
+    | What we changed | How far off |
+    |---|---|
+    | Sample count | 2 – 5 % |
+    | Noise limit | 2 – 8 % |
+    | Image size | 2 – 12 % |
+    | Frame range or step | 4 % |
+
+    One change needs a new test: when you switch **Noise Threshold** on or off in the
+    Cycles settings, the take shows a dash until you calibrate or render it again.
 
 ??? info "How we tested"
-    Most batches took 15 to 65 seconds. We tested in December 2026 with Blender 5.3
+    Most batches took 10 to 70 seconds, the longest about two minutes. We tested in December 2026 with Blender 5.3
     on Windows 11 and an NVIDIA RTX A5000 laptop graphics card, on a quiet computer.
     Your numbers depend on your computer and your scenes.
 
