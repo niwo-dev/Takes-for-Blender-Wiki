@@ -101,20 +101,20 @@ The list holds one row per set. **All** and **Used** are always the first two ro
     | Icons in a row | Puts a tree icon into the list or takes it out. |
     | Eye | A closed eye takes a set out of the tree title, and turns it off if it was on. On **All** and **Used** it hides only the button. |
     | **+** | Adds a set as a copy of the selected one. |
-    | **−** | Removes the selected set, after asking. ++ctrl+z++ does not bring it back. |
-    | **⌄** menu | Switches **All** and **Used** on or off, and holds **Restore Ready-Made Sets**. |
+    | **−** | Removes the selected set, after asking. Ctrl+Z does not bring it back. |
+    | **⌄** menu | Switches **All** and **Used** on or off, and holds **{{ op('tks.tree_icon_set_restore').bl_label }}**. |
     | Arrows | Move the selected set up or down. This is the order in the title. |
     | **Name** | The name of the set. Empty keeps the name of a ready-made set. |
-    | **Select Icon** | The icon of the set. |
-    | **Show Sets As** | **Drop-down** (default) or **Buttons** in the tree title. |
-    | **Restore Ready-Made Sets** | Puts the ready-made sets back as they came, after asking. ++ctrl+z++ does not take this back. Your own sets, the order and the switches stay. |
+    | **{{ op('tks.tree_icon_set_pick_icon').bl_label }}** | The icon of the set. |
+    | **{{ pref('tree_icon_sets_as').label }}** | **Drop-down** (default) or **Buttons** in the tree title. |
+    | **{{ op('tks.tree_icon_set_restore').bl_label }}** | Puts the ready-made sets back as they came, after asking. Ctrl+Z does not take this back. Your own sets, the order and the switches stay. |
 
     **All** and **Used** cannot be removed, moved or renamed.
 
 ??? info "Where sets and switches are saved"
     Sets and switches belong to you, never to the .blend file. A shared settings file can carry your sets to a team.
 
-    The switches **All**, **Used**, the set that is on and **Show Sets As** are kept on each computer. With **Autosave Preferences** off, they go back to the saved state each time a file opens. See [Preference Files](data.md).
+    The switches **All**, **Used**, the set that is on and **{{ pref('tree_icon_sets_as').label }}** are kept on each computer. With **Autosave Preferences** off, they go back to the saved state each time a file opens. See [Preference Files](data.md).
 
 ### :material-arrow-left-right: Icon Row { #tree-icon-row }
 
@@ -133,11 +133,11 @@ How the icons sit in each row.
 | Setting | Default | Description |
 |---------|---------|-------------|
 | **Tree Line** | On | Draws the thin lines that show the tree levels in every list. |
-| **Line Strength** | 100 % | How strong the plain lines and the divider read, from 0 to 100 %. |
+| **{{ pref('default_tree_line_strength').label }}** | 100 % | How strong the plain lines and the divider read, from 0 to 100 %. |
 | **Tag Color** | On | Paints a tag's colour as a line on the row. |
-| **Tag Strip Width** | Medium | Thin, Medium or Wide for the tag line and the shared-action mark. Greyed while **Tag Color** is off. |
+| **{{ pref('default_tree_line_width').label }}** | Medium | Thin, Medium or Wide for the tag line and the shared-action mark. Greyed while **Tag Color** is off. |
 | **View Layer Icon** | Box | **Box** or **Socket** for the active View Layer. **Color** tints the Socket only. |
-| **Mark Shared Actions** | Button | **Off**, **Button** or **Tree Line**: how View Layers that share an action are marked. **Color** (blue) applies to Tree Line only. |
+| **{{ pref('default_twin_mark').label }}** | Button | **Off**, **Button** or **Tree Line**: how View Layers that share an action are marked. **Color** (blue) applies to Tree Line only. |
 
 ## :material-monitor-dashboard: Viewport Overlay
 
@@ -228,7 +228,7 @@ Everything on the Interface tab, in one place.
 ??? info "Every interface setting"
     | Setting | What it does |
     | --- | --- |
-    | **All** | Show every icon of the All list when the panel is wide enough. Found in: Tree |
+    | **All** | Show every icon of the All list. They fold only in a very narrow panel. Off at first. Found in: Tree |
     | **Batch Operations** | Confirm before starting a Batch Render. Found in: Batch Render tab |
     | **Default Folder** | Default folder pattern for Smart Output reset button |
     | **Delete Group** | Confirm before deleting a Group from the Split View lists. Found in: Context tab (Tree) |
@@ -237,18 +237,18 @@ Everything on the Interface tab, in one place.
     | **Editor Start Tab** | The tab the Takes editor and the Takes window open with |
     | **F12 / Ctrl+F12 (Native)** | Play sound after Blender's built-in F12 / Ctrl+F12 render finishes (any render not started by the Takes add-on) |
     | **Frame Budget** | How much time Auto may spend rebuilding outlines in a single frame. One frame at 60 frames per second is about 17 milliseconds, so half of that leaves the other half for Blender's own drawing |
-    | **Line Strength** | How strong the plain tree lines and the divider read, in percent. 100 % at first |
-    | **Mark Shared Actions** | Mark the View Layers that share the active View Layer's action |
+    | **{{ pref('default_tree_line_strength').label }}** | How strong the plain tree lines and the divider read, in percent. 100 % at first |
+    | **{{ pref('default_twin_mark').label }}** | Mark the View Layers that share the active View Layer's action |
     | **Marker Moved to a Free Frame** | Confirm when a new camera marker has to land on a later frame because the one asked for is taken. Found in: Camera popover, Multi-Cam |
     | **Order** | The order of the icons in every tree row. Built-in order at first |
     | **Shape Refresh** | How eagerly a marked outline follows a shape that is being deformed, by a shape key or anything else. Auto measures what each object costs and lets the cheap ones keep up while the heavy ones wait for playback to stop |
     | **Shared Action Color** | Color of the bar marking View Layers that share the active action |
     | **Show In Mode Row** | Show the Diff State switch in the Takes mode row |
     | **Show In Overlays Menu** | Show the Diff State switch in Blender's own Overlays menu |
-    | **Show Sets As** | Drop-down or buttons for the icon sets in the tree title. Found in: Tree |
+    | **{{ pref('tree_icon_sets_as').label }}** | Drop-down or buttons for the icon sets in the tree title. Found in: Tree |
     | **Sidebar Start Tab** | The tab the 3D View sidebar opens with |
     | **Source Button** | Show the info button at the end of each Inspector Channels row. Found in: Columns |
-    | **Tag Strip Width** | Thin, Medium or Wide for the tag line and the shared-action mark |
+    | **{{ pref('default_tree_line_width').label }}** | Thin, Medium or Wide for the tag line and the shared-action mark |
     | **Spacing** | Tight, Normal or Wide space between the icons. Tight at first |
     | **Still Mode Click** | Which kind a plain click on the Still Mode button switches on |
     | **Swap Materials List** | How many rows the Swap List shows for materials |

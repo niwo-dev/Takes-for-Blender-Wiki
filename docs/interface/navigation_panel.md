@@ -246,7 +246,7 @@ A switch looks dim when it is on but a narrower step decides what you see. You c
 ??? info "If you update from an older version"
     - You start with **Used** and **Animation** on.
     - Icons you had hidden stay hidden. They are off in **All** and **Used**, and left out of the ready-made sets. A set with no icon left has its eye closed.
-    - **Restore Ready-Made Sets** brings the full sets back. To show an icon in **All** or **Used** again, click it in that row of the list.
+    - **{{ op('tks.tree_icon_set_restore').bl_label }}** brings the full sets back. To show an icon in **All** or **Used** again, click it in that row of the list.
     - Your pinned icons and your collapse mode are not taken over. Set them up once as a set.
 
 ### :material-palette-outline: List Design { #list-design }
@@ -402,14 +402,14 @@ Every switch that changes what this panel shows.
     | --- | --- |
     | **Line Limit** (Debug Console) | Maximum number of log entries to display |
     | **Line Limit** (Undo Monitor) | Maximum number of undo steps to display |
-    | **All** | Show every icon of the All list when the panel is wide enough |
+    | **All** | Show every icon of the All list. They fold only in a very narrow panel. Off at first |
     | **Used** | Show the icons that hold a value on a row |
     | **Icon Set** | The set that is on in the tree title |
-    | **Show Sets As** | Drop-down or buttons for the sets in the title |
+    | **{{ pref('tree_icon_sets_as').label }}** | Drop-down or buttons for the sets in the title |
     | **Divider** | Draw a thin line between the names and the icons of every row |
     | **Spacing** | Tight, Normal or Wide space between the icons. Tight in new files |
     | **Order** | The order of the icons in every tree row. Render always stays last |
-    | **Line Strength** | How strong the plain tree lines and the divider read, in percent |
+    | **{{ pref('default_tree_line_strength').label }}** | How strong the plain tree lines and the divider read, in percent |
     | **Refresh Interval** | Seconds between auto-refresh reads |
     | **Show Cache Version Warning** | Show details about the cache version mismatch between this file and the running add-on |
     | **Show Category** (Process Monitor) | Show category column |
@@ -419,7 +419,7 @@ Every switch that changes what this panel shows.
     | **Show Heartbeat** | Show heartbeat age column |
     | **Show Kind** | Show handler/timer column |
     | **Show Other Sources** | List undo tape files written by other add-on folders too |
-    | **Tag Strip Width** | Thin, Medium or Wide for the tag line and the shared-action mark |
+    | **{{ pref('default_tree_line_width').label }}** | Thin, Medium or Wide for the tag line and the shared-action mark |
     | **Show Time** | Show when each step happened |
     | **Show Timestamp** | Show timestamp column |
     | **Show Topic** | Show topic/subtopic column |
