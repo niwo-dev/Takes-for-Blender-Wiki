@@ -223,15 +223,16 @@ Both work together with the set. Each has its own list, so you decide which icon
 
 ### :material-arrow-collapse-horizontal: Narrow Panels { #row-steps }
 
-The tree shows the widest step that fits the panel. Names keep their room first, and the whole list takes the same step.
+The tree shows the widest step that fits the panel, and the whole list takes the same step.
 
-With all three on, the rows get narrower like this:
+With **All** on, every icon stays until the panel is very narrow. The names and the tree levels get narrower first. Then only **⋯** is left.
 
-1. The **All** icons, the set and the used icons.
-2. The set in fixed places, with used icons left of it.
-3. Only the set.
-4. The set loses one icon at a time, from the right.
-5. Only **⋯**.
+With **All** off, the names keep their room, and the rows get narrower like this:
+
+1. The set in fixed places, with used icons left of it.
+2. Only the set.
+3. The set loses one icon at a time, from the right.
+4. Only **⋯**.
 
 A step is there only while its switch is on. Without a set, the last step with icons loses them one at a time. **⋯** is always the last step.
 

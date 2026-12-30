@@ -100,14 +100,14 @@ The list holds one row per set. **All** and **Used** are always the first two ro
     |---------|--------------|
     | Icons in a row | Puts a tree icon into the list or takes it out. |
     | Eye | A closed eye takes a set out of the tree title, and turns it off if it was on. On **All** and **Used** it hides only the button. |
-    | Check box (**All**, **Used**) | Switches that mode on or off. |
     | **+** | Adds a set as a copy of the selected one. |
-    | **−** | Removes the selected set. |
+    | **−** | Removes the selected set, after asking. ++ctrl+z++ does not bring it back. |
+    | **⌄** menu | Switches **All** and **Used** on or off, and holds **Restore Ready-Made Sets**. |
     | Arrows | Move the selected set up or down. This is the order in the title. |
     | **Name** | The name of the set. Empty keeps the name of a ready-made set. |
     | **Select Icon** | The icon of the set. |
     | **Show Sets As** | **Drop-down** (default) or **Buttons** in the tree title. |
-    | **Restore Ready-Made Sets** | Puts the ready-made sets back as they came, after asking. Your own sets, the order and the switches stay. |
+    | **Restore Ready-Made Sets** | Puts the ready-made sets back as they came, after asking. ++ctrl+z++ does not take this back. Your own sets, the order and the switches stay. |
 
     **All** and **Used** cannot be removed, moved or renamed.
 
