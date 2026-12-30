@@ -105,7 +105,7 @@ The list holds one row per set. **All** and **Used** are always the first two ro
     | **−** | Removes the selected set. |
     | Arrows | Move the selected set up or down. This is the order in the title. |
     | **Name** | The name of the set. Empty keeps the name of a ready-made set. |
-    | **Choose Icon** | The icon of the set. |
+    | **Select Icon** | The icon of the set. |
     | **Show Sets As** | **Drop-down** (default) or **Buttons** in the tree title. |
     | **Restore Ready-Made Sets** | Puts the ready-made sets back as they came, after asking. Your own sets, the order and the switches stay. |
 
