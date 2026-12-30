@@ -4,7 +4,7 @@ icon: material/view-dashboard
 
 # Interface Tab
 
-*Where the panels show, confirmation dialogs, list row heights, column visibility, tree appearance.*
+*Where the panels show, confirmation dialogs, list row heights, column visibility, the tree and its icon sets.*
 
 ## :material-window-maximize: Panels
 
@@ -76,20 +76,6 @@ Each list can follow the global row height or carry its own: **{{ op('tks.toggle
     Objects, Actions, Slots, Swap List, Swap Materials, Tags, Variants, Prompts,
     Batch Queue, Process Monitor, Debug Log, Profiler, Preferences Setup.
 
-### :material-palette-outline: List Design { #list-design }
-
-The look the tree lists share. The same settings sit in the **List Design** popover; see [List Design](../interface/navigation_panel.md#list-design).
-
-**All Lists** holds the tree lines. **Takes and Variant Tree** holds the tag colour and the view layer marker.
-
-| Setting | Default | Description |
-|---------|---------|-------------|
-| **Tree Line** | On | Draws the thin lines that show the tree levels in every list. |
-| **Line Strength** | 100 % | How strong the plain lines and the divider read, from 0 to 100 %. |
-| **Tag Color** | On | Paints a tag's colour as a line on the row. |
-| **Tag Strip Width** | Medium | Thin, Medium or Wide for the tag line and the shared-action mark. Greyed while **Tag Color** is off. |
-| **View Layer Icon** | Box | **Box** or **Socket** for the active View Layer. **Color** tints the Socket only. |
-
 ## :material-table-column: Columns
 
 Extra columns on the Inspector lists. All default to **on**.
@@ -101,29 +87,57 @@ Extra columns on the Inspector lists. All default to **on**.
 | Slots | User Count, Key Count, Action |
 | Inspector Channels | **Source Button**: the small info button at the end of each Channels row. Hover it to see who holds the value. On |
 
-## :material-file-tree: Tree Icons { #tree }
+## :material-file-tree: Tree { #tree }
 
-Which icons the Takes tree rows show, and when they fold. The same settings sit in the **Tree Icons** popover; see [Tree Icons](../interface/navigation_panel.md#tree-display-settings).
+The icon sets, and the look of the takes tree and of every list. For what the switches in the tree title do, see [Tree Display Settings](../interface/navigation_panel.md#tree-display-settings).
+
+### :material-format-list-bulleted: Icon Sets { #tree-icon-sets }
+
+The list holds one row per set. **All** and **Used** are always the first two rows. A bright icon in a row is in that list; click it to change that.
+
+???+ info "What you can do in the list"
+    | Control | What it does |
+    |---------|--------------|
+    | Icons in a row | Puts a tree icon into the list or takes it out. |
+    | Eye | A closed eye takes a set out of the tree title, and turns it off if it was on. On **All** and **Used** it hides only the button. |
+    | Check box (**All**, **Used**) | Switches that mode on or off. |
+    | **+** | Adds a set as a copy of the selected one. |
+    | **−** | Removes the selected set. |
+    | Arrows | Move the selected set up or down. This is the order in the title. |
+    | **Name** | The name of the set. Empty keeps the name of a ready-made set. |
+    | **Choose Icon** | The icon of the set. |
+    | **Show Sets As** | **Drop-down** (default) or **Buttons** in the tree title. |
+    | **Restore Ready-Made Sets** | Puts the ready-made sets back as they came, after asking. Your own sets, the order and the switches stay. |
+
+    **All** and **Used** cannot be removed, moved or renamed.
+
+??? info "Where sets and switches are saved"
+    Sets and switches belong to you, never to the .blend file. A shared settings file can carry your sets to a team.
+
+    The switches **All**, **Used**, the set that is on and **Show Sets As** are kept on each computer. With **Autosave Preferences** off, they go back to the saved state each time a file opens. See [Preference Files](data.md).
+
+### :material-arrow-left-right: Icon Row { #tree-icon-row }
+
+How the icons sit in each row.
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| **Icons** | On | Per-icon visibility for the ten tree icons. Each toggle carries the icon's own name — Tag, Variant, Action, Compositor and so on. |
-| **Collapse Mode** | Auto | When the overflow `⋯` replaces the icons: Auto (by panel width), Pinned, Show All, or Compact (each row shows only its pinned icons and the icons that hold a value on that row, at any width). |
-| **Fold When Narrow** | On | When a list is too narrow for its rows, every icon folds into `⋯`, so names and tree lines keep their size. It overrules the Collapse mode. |
-| **Show All Button** | Off | Shows the **Show All** button beside the tree. See [Show All](../interface/navigation_panel.md#show-all). |
+| **Order** | Built-in | Pick an icon, then move it left or right. The reset button asks first, then puts the built-in order back. **Render** always stays last. The icon pie keeps its own layout. |
+| **Spacing** | Tight | Tight, Normal or Wide space between the icons. More space makes the names shorter, and a narrow list folds sooner. |
+| **Divider** | On | A thin line between the names and the icons, so a cut name shows where it is cut. |
 
-??? info "The rest of the tree settings"
-    | Setting | Default | Description |
-    |---------|---------|-------------|
-    | **Pin Outside Collapse** | Still and Render | Which icons stay visible when the overflow `⋯` takes over, one toggle per icon. |
-    | **Min Width** | 600 | Panel width in pixels at which Auto collapses. Range 200–1600. At Normal or Wide spacing, raise it. Shown only in Auto. |
-    | **Spacing** | Tight | Tight, Normal or Wide space between the icons of every row. More space makes the icon strip wider and the names shorter. At Normal or Wide a narrow list folds sooner. |
-    | **Order** | Built-in | Pick an icon, then move it left or right. The reset button puts the built-in order back. Every tree row, the Pinned and Compact modes and the `⋯` popup follow it. **Render** always stays last. The icon pie keeps its own layout. |
-    | **Divider** | On | Draws a thin line between the names and the icons of every row, so a cut name shows where it is cut. Its strength follows **Line Strength** in [List Design](#list-design). |
-    | **Mark Shared Actions** | Button | **Off**, **Button** or **Tree Line**: how View Layers that share an action are marked. **Color** (blue) applies to Tree Line only. |
+### :material-palette-outline: Look of the Lists { #list-design }
 
-    The ten icons are Tag, Still, Variant, Action, Compositor, World, Camera,
-    Automation Rule, Prompts and Render.
+**All Lists** holds the tree lines. **Takes and Variant Tree** holds the tag colour, the view layer marker and shared actions. A change shows in the tree at once.
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Tree Line** | On | Draws the thin lines that show the tree levels in every list. |
+| **Line Strength** | 100 % | How strong the plain lines and the divider read, from 0 to 100 %. |
+| **Tag Color** | On | Paints a tag's colour as a line on the row. |
+| **Tag Strip Width** | Medium | Thin, Medium or Wide for the tag line and the shared-action mark. Greyed while **Tag Color** is off. |
+| **View Layer Icon** | Box | **Box** or **Socket** for the active View Layer. **Color** tints the Socket only. |
+| **Mark Shared Actions** | Button | **Off**, **Button** or **Tree Line**: how View Layers that share an action are marked. **Color** (blue) applies to Tree Line only. |
 
 ## :material-monitor-dashboard: Viewport Overlay
 
@@ -214,38 +228,31 @@ Everything on the Interface tab, in one place.
 ??? info "Every interface setting"
     | Setting | What it does |
     | --- | --- |
+    | **All** | Show every icon of the All list when the panel is wide enough. Found in: Tree |
     | **Batch Operations** | Confirm before starting a Batch Render. Found in: Batch Render tab |
     | **Default Folder** | Default folder pattern for Smart Output reset button |
     | **Delete Group** | Confirm before deleting a Group from the Split View lists. Found in: Context tab (Tree) |
     | **Diff State Click** | Which kind a plain click on the Diff State button switches on |
-    | **Divider** | Draw a thin line between the names and the icons of every row. On in new files |
+    | **Divider** | Draw a thin line between the names and the icons of every row. On at first |
     | **Editor Start Tab** | The tab the Takes editor and the Takes window open with |
     | **F12 / Ctrl+F12 (Native)** | Play sound after Blender's built-in F12 / Ctrl+F12 render finishes (any render not started by the Takes add-on) |
-    | **Fold When Narrow** | Fold every tree icon into the ⋯ button when a list is too narrow for its rows. On in new files |
     | **Frame Budget** | How much time Auto may spend rebuilding outlines in a single frame. One frame at 60 frames per second is about 17 milliseconds, so half of that leaves the other half for Blender's own drawing |
-    | **Line Strength** | How strong the plain tree lines and the divider read, in percent. 100 % in new files |
+    | **Line Strength** | How strong the plain tree lines and the divider read, in percent. 100 % at first |
     | **Mark Shared Actions** | Mark the View Layers that share the active View Layer's action |
     | **Marker Moved to a Free Frame** | Confirm when a new camera marker has to land on a later frame because the one asked for is taken. Found in: Camera popover, Multi-Cam |
-    | **Order** | The order of the icons in every tree row. Built-in order in new files |
-    | **Pin Automation Rule** | Start new files with the Automation Rule column pinned open |
-    | **Pin Camera** | Start new files with the Camera column pinned open |
-    | **Pin Compositor** | Start new files with the Compositor column pinned open |
-    | **Pin Render** | Start new files with the Render column pinned open |
-    | **Pin Still** | Start new files with the Still column pinned open |
-    | **Pin Tag** | Start new files with the Tag column pinned open |
-    | **Pin World** | Start new files with the World column pinned open |
+    | **Order** | The order of the icons in every tree row. Built-in order at first |
     | **Shape Refresh** | How eagerly a marked outline follows a shape that is being deformed, by a shape key or anything else. Auto measures what each object costs and lets the cheap ones keep up while the heavy ones wait for playback to stop |
     | **Shared Action Color** | Color of the bar marking View Layers that share the active action |
-    | **Show All Button** | Show the Show All button beside the tree. Off in new files |
     | **Show In Mode Row** | Show the Diff State switch in the Takes mode row |
     | **Show In Overlays Menu** | Show the Diff State switch in Blender's own Overlays menu |
-    | **Show Tree Lines** | Draw the tree indent lines by default (tag colors have their own switch) |
+    | **Show Sets As** | Drop-down or buttons for the icon sets in the tree title. Found in: Tree |
     | **Sidebar Start Tab** | The tab the 3D View sidebar opens with |
     | **Source Button** | Show the info button at the end of each Inspector Channels row. Found in: Columns |
     | **Tag Strip Width** | Thin, Medium or Wide for the tag line and the shared-action mark |
-    | **Spacing** | Tight, Normal or Wide space between the icons. Tight in new files |
+    | **Spacing** | Tight, Normal or Wide space between the icons. Tight at first |
     | **Still Mode Click** | Which kind a plain click on the Still Mode button switches on |
     | **Swap Materials List** | How many rows the Swap List shows for materials |
-    | **Tag** | Show the Tag column in the tree. On in new files |
     | **Takes Panels** | Where the Takes panels show: sidebar, own editor or both |
     | **Timeline Click** | Which kind a plain click on the Timeline button switches on |
+    | **Tree Line** | Draw the tree indent lines (tag colors have their own switch) |
+    | **Used** | Show the icons that hold a value on a row. Found in: Tree |

@@ -84,9 +84,9 @@ The sixth, **Global**, is an implicit root you edit from the [Globals](../featur
 
 ### :material-format-list-bulleted: Row Elements
 
-Every View Layer row carries a strip of cascade override icons. They show at a glance which properties are overridden at that level.
+Every View Layer row carries a strip of cascade override icons. They show at a glance which properties are overridden at that level. You choose which ones show with [icon sets](#tree-icons).
 
-??? info "The nine row icons"
+??? info "The ten row icons"
     - **Tag** — Assigned color tag
     - **Still / Anim** — whether this row is a still or an animation
     - **Variant** — Active variant switch state
@@ -94,18 +94,19 @@ Every View Layer row carries a strip of cascade override icons. They show at a g
     - **Compositor** — Node tree override
     - **World** — World/environment override
     - **Camera** — Camera assignment
-    - **Output** — Output tag/rule
+    - **Automation Rule** — Output tag/rule
+    - **Prompts** — Assigned prompt
     - **Render** — Render preset
 
 Double-click a row's icon to fold or unfold that row. Double-clicking the name still renames it.
 
 ??? tip "Narrow panels: the overflow ⋯ button"
-    When the panel is narrow, the cascade icons collapse into one **⋯** button.
-    Click it to open a popover showing all icons in full. The popover also lists the icons you switched off under **Icons**.
+    Icons that have no place on the row sit behind one **⋯** button.
+    Click it to open a popover with those icons in full. See [how rows fold](#row-steps).
 
     The **⋯** button shows what hides behind it. It is dim while none of those icons holds a value, bright while one does, and red while one has a problem. The Render icon never lights it.
 
-    On a take, the popover has a **Note** place in the Tag slot, so you can write a note while the Tag icon is folded. ++alt++ + click on the note keeps it; clear it in its editor.
+    On a take, the popover has a **Note** place in the Tag slot, so you can write a note while the Tag icon is not on the row. ++alt++ + click on the note keeps it; clear it in its editor.
 
 ??? tip "Expand or collapse in bulk"
     The expand chevron on Scene, Group and View Layer rows responds to modifiers.
@@ -120,7 +121,7 @@ Double-click a row's icon to fold or unfold that row. Double-clicking the name s
 
 ### :material-vector-line: Tree Lines
 
-Thin indent lines draw the hierarchy for you. Tag colours can paint a line, so you spot a group fast. You set both in [List Design](#list-design).
+Thin indent lines draw the hierarchy for you. Tag colours can paint a line, so you spot a group fast. You set both under [the look of the lists](#list-design).
 
 In a narrow list the tree levels stay straight and the lines keep their width. While the preview image shows on a View Layer row, the preview takes the place of the View Layer icon.
 
@@ -170,59 +171,93 @@ Click a stat icon to filter by type. Only rows of that type then show a tick and
 
 ## :material-tune: Tree Display Settings { #tree-display-settings }
 
-Open the tree's **row menu** — ++shift+right-button++ on a row, or the dropdown button under the **+** and **−**. Three entries at the foot open a settings popover each: **{{ op('tks.list_design_settings').bl_label }}**, **{{ op('tks.icon_visibility_settings').bl_label }}** and **{{ op('tks.preview_settings').bl_label }}**.
+The title of the tree holds the switches that pick which icons each row shows. Everything else is on the **Tree** page of the preferences.
 
-**{{ op('tks.list_design_settings').bl_label }}** is the look every list shares. **{{ op('tks.icon_visibility_settings').bl_label }}** is what each tree row shows and when its icons fold.
+To open that page, open the row menu and choose **Tree Settings**. The row menu opens with ++shift+right-button++ on a row, or with the dropdown button under **+** and **−**.
 
-Each of the two has a **{{ op('tks.sync_tree_to_prefs').bl_label }}** button. It saves only its own part into your preferences, and it turns red while that part differs from the saved default.
+The same menu holds **{{ op('tks.preview_settings').bl_label }}** and the [**Split View**](context_properties.md#split-view) check box.
+
+### :material-eye-outline: Icon Sets { #tree-icons }
+
+An icon set is a name, an icon and a list of tree icons. One set is on at a time, or none. Switch to **Lighting**, and the rows show the icons you light with.
+
+Pick the set in the drop-down in the tree title. Each entry shows how many icons it has. **No Set** turns sets off.
+
+You can show the sets as buttons instead. Click the lit button to turn its set off. When the buttons do not fit, the drop-down comes back by itself.
+
+??? info "The ready-made sets"
+    | Set | Icons | In the title |
+    |-----|-------|--------------|
+    | **Animation** | Tag, Action, Camera | Yes |
+    | **Look Dev** | Variant, World, Camera | Yes |
+    | **Lighting** | Compositor, World, Camera | Yes |
+    | **Render** | Still, Camera, Automation Rule, Render | Yes |
+    | **Layout** | Still, Action, Camera | No |
+    | **Review** | Tag, Variant, Action, Camera | No |
+    | **Stills** | Still, Variant, Camera, Render | No |
+    | **Compositing** | Compositor, Automation Rule, Render | No |
+    | **Prompts** | Still, Camera, Prompts | No |
+    | **Turntable** | Action, Camera, Render | No |
+
+    Open a set's eye in the [list of sets](../preferences/ui.md#tree) to put it in the title. There you also change sets and add your own.
+
+### :material-eye-plus-outline: All and Used { #show-all }
+
+Two switches stand left of the sets. **All** shows every icon. **Used** (check mark) brings out the icons that hold a value on a row.
+
+Both work together with the set. Each has its own list, so you decide which icons it may show.
+
+???+ info "What a wide row shows"
+    | All | Used | Set | The row shows |
+    |-----|------|-----|---------------|
+    | On | On | On | The **All** icons, the set, and the used icons |
+    | On | Off | On | The **All** icons and the set |
+    | On | On | Off | The **All** icons and the used icons |
+    | On | Off | Off | The **All** icons |
+    | Off | On | On | The set, with other used icons left of it |
+    | Off | Off | On | The set |
+    | Off | On | Off | The used icons |
+    | Off | Off | Off | Only **⋯** |
+
+    **Render** has no value to use. With **Used** on, it keeps a fixed place if the **Used** list holds it.
+
+### :material-arrow-collapse-horizontal: Narrow Panels { #row-steps }
+
+The tree shows the widest step that fits the panel. Names keep their room first, and the whole list takes the same step.
+
+With all three on, the rows get narrower like this:
+
+1. The **All** icons, the set and the used icons.
+2. The set in fixed places, with used icons left of it.
+3. Only the set.
+4. The set loses one icon at a time, from the right.
+5. Only **⋯**.
+
+A step is there only while its switch is on. Without a set, the last step with icons loses them one at a time. **⋯** is always the last step.
+
+A switch looks dim when it is on but a narrower step decides what you see. You can still click it.
+
+??? info "What is remembered"
+    Sets and switches belong to you, never to the .blend file. A file from someone else opens with your own.
+
+    The switches are remembered on each computer. With **Autosave Preferences** off, they go back to the saved state each time a file opens. See [Preference Files](../preferences/data.md).
+
+??? info "If you update from an older version"
+    - You start with **All**, **Used** and **Animation** on.
+    - Icons you had hidden stay hidden. They are off in **All** and **Used**, and left out of the ready-made sets. A set with no icon left has its eye closed.
+    - **Restore Ready-Made Sets** brings the full sets back. To show an icon in **All** or **Used** again, click it in that row of the list.
+    - Your pinned icons and your collapse mode are not taken over. Set them up once as a set.
 
 ### :material-palette-outline: List Design { #list-design }
 
-The **{{ op('tks.list_design_settings').bl_label }}** popover is in the row menu of every tree and split list. Its settings apply to all of them at once. The same settings sit in *Preferences > Interface > Lists*; see [List Design](../preferences/ui.md#list-design).
-
-??? info "What List Design holds"
-    | Box | Setting | Description |
-    |-----|---------|-------------|
-    | **All Lists** | **Tree Line** | Draws the thin tree lines. |
-    | **All Lists** | **Line Strength** | How strong the plain lines and the divider read, from 0 to 100 %, 100 % at first. Greyed while both lines and divider are off. |
-    | **Takes and Variant Tree** | **Tag Color** | Paints a tag's colour as a line on the row. |
-    | **Takes and Variant Tree** | **Tag Strip Width** | Thin, Medium or Wide for the tag line and the shared-action mark. Greyed while **Tag Color** is off. |
-    | **Takes and Variant Tree** | **View Layer Icon** | **Box** or **Socket** for the active View Layer. **Color** tints the Socket only. |
-
-### :material-eye-outline: Tree Icons { #tree-icons }
-
-The **{{ op('tks.icon_visibility_settings').bl_label }}** popover is where you control what each Takes tree row shows. The same settings sit in *Preferences > Interface > Tree Icons*; see [Tree Icons](../preferences/ui.md#tree).
-
-??? info "What Tree Icons holds"
-    | Box | Description |
-    |-----|-------------|
-    | **Icons** | Per-icon show/hide toggles: Tag, Variant, Action, Compositor, World, Camera, Output Rule, Render. **Divider** draws a thin line between the names and the icons of every row. **Spacing** sets the space between the icons. **Order** sets which icon comes first. |
-    | **Pin Outside Collapse** | Force certain icons to always show, skipping the overflow **⋯**. |
-    | **Collapse** | **Mode**: Auto (folds when the panel is narrow, with a minimum width), Pinned (only pinned icons show), Show All (nothing folds), or Compact. Compact shows on each row only the icons that hold a value there, side by side; pinned icons keep a fixed place, and **⋯** lists the rest. **Fold When Narrow** and **Show All Button** are here too. |
-    | **Marks** | **Mark Shared Actions**: how View Layers that share an action are marked. |
-
-**Spacing** has three steps: Tight, Normal and Wide. Tight is the default and looks as before. More space makes the icon strip wider, so the names get shorter. At Normal or Wide a narrow list folds its icons sooner. In Auto mode, raise **Min Width** to keep the icons showing longer.
-
-**Order** moves the icons around. Pick an icon in the drop-down, then click the left or right arrow to move it one place. Both arrows and the reset button are **{{ op('tks.tree_column_move').bl_label }}** buttons. The reset button asks for a confirmation, then puts the built-in order back. Every tree row follows the order, in the Pinned and Compact modes too, and so does the **⋯** popup. **Render** always stays last. The icon pie keeps its own layout and does not follow the order. **Save as Default** keeps the order for new files.
-
-**Fold When Narrow** is on by default. When a list is too narrow for its rows, every icon folds into **⋯**, so names and tree lines keep their size. It overrules the Collapse mode.
-
-### :material-eye-plus-outline: Show All { #show-all }
-
-The **Show All** button sits beside the tree. It shows every icon column at once, so you can set values right in the rows. The Collapse mode you chose stays as it was.
-
-1. Switch **Show All Button** on in **Collapse**. It is off at first.
-2. Click **Show All**. Every icon column you have not switched off shows.
-3. Click it again to go back to your Collapse mode.
-
-While **Show All** is on, rows never fold in narrow lists, whatever **Fold When Narrow** says. Switching the button off ends Show All. The button does not show while the Collapse mode is Show All, since nothing folds then.
+Tree lines, the divider, tag colours and the View Layer icon are set on the **Tree** page. They apply to every tree and split list at once. See [the look of the lists](../preferences/ui.md#list-design).
 
 ??? info "What Previews holds"
     Master toggle, viewport-snapshot button, render button, refresh, size,
     background colour, transparent background. See
     [View Layer Preview](../features/vl_preview.md).
 
-**Collection Visibility** and **Isolate** are not in either popover — they are things you do to a *row*, so they live in the row menu itself. See [Show One Camera at a Time](../workflows/show_one_camera.md).
+**Collection Visibility** and **Isolate** are not settings — they are things you do to a *row*, so they live in the row menu itself. See [Show One Camera at a Time](../workflows/show_one_camera.md).
 
 ## :material-alert-outline: Warnings
 
@@ -366,16 +401,18 @@ Every switch that changes what this panel shows.
     | --- | --- |
     | **Line Limit** (Debug Console) | Maximum number of log entries to display |
     | **Line Limit** (Undo Monitor) | Maximum number of undo steps to display |
+    | **All** | Show every icon of the All list when the panel is wide enough |
+    | **Used** | Show the icons that hold a value on a row |
+    | **Icon Set** | The set that is on in the tree title |
+    | **Show Sets As** | Drop-down or buttons for the sets in the title |
     | **Divider** | Draw a thin line between the names and the icons of every row |
     | **Spacing** | Tight, Normal or Wide space between the icons. Tight in new files |
     | **Order** | The order of the icons in every tree row. Render always stays last |
-    | **Fold When Narrow** | Fold every tree icon into the ⋯ button when a list is too narrow for its rows |
     | **Line Strength** | How strong the plain tree lines and the divider read, in percent |
     | **Refresh Interval** | Seconds between auto-refresh reads |
     | **Show Cache Version Warning** | Show details about the cache version mismatch between this file and the running add-on |
     | **Show Category** (Process Monitor) | Show category column |
     | **Show Category** (Debug Console) | Show category column (e.g. CORE) |
-    | **Show All Button** | Show the Show All button beside the tree |
     | **Show Detail** | Show the reason or the state behind each step |
     | **Show Exec Time** | Show execution time column |
     | **Show Heartbeat** | Show heartbeat age column |

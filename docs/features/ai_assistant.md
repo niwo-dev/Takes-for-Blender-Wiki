@@ -56,7 +56,9 @@ You can also give it standing instructions. See [Prompts](prompts.md).
     | `api.delete_group(...)` | Delete a Scene or View Layer Group. Its members move to *Ungrouped*. The default group cannot be deleted. |
     | `api.create_world(...)` / `api.create_camera(...)` | Make a new World or camera for a level. |
     | `api.list_presets(...)` / `api.assign_preset(...)` / `api.apply_preset(...)` | List saved presets, put one on a take, view layer, group, scene or Global (or clear it), or apply one once. Saving and deleting have their own verbs. |
-    | `api.get_tree_display(...)` / `api.set_tree_display(...)` | Read or set how the tree's icons look: the Collapse mode (Auto, Pinned, Show All or Compact), which icon columns show and which are pinned, Fold When Narrow, the icon spacing (Tight, Normal or Wide), Auto mode's Min Width, and the order of the icons. It also covers the List Design settings (Tree Line, Line Strength, Tag Color, Tag Strip Width, View Layer Icon and its color), the divider, and Show All with its button. Show All needs a compact mode and the button on; it is off after File > Open. |
+    | `api.get_tree_display(...)` / `api.set_tree_display(...)` | Read or set how the tree's icons look: the switches **All** and **Used**, the icon set that is on, sets as drop-down or buttons, the icon spacing and order, the divider, the tree lines, tag colours and the View Layer icon. These are saved preferences, so there is no undo step. The answer says how to put the old values back. |
+    | `api.list_icon_sets()` / `api.edit_icon_set(...)` / `api.remove_icon_set(...)` | List your icon sets, change or add one, or remove one. Saved for you, with no undo step. |
+    | `api.restore_icon_sets(confirm=True)` | Put the ready-made sets back. Your own sets stay. Refuses without the confirmation. |
     | `api.takes_editor_areas()` / `api.open_takes_editor()` / `api.set_takes_placement(...)` | List the Takes editors, open one in a new window (like Window > New Takes Window), and choose where Takes shows: sidebar, own editor or both, with the start tab of each place. |
     | `api.set_editor_tab(...)` | Open a tab in one Takes editor. With several editors open, name the one you mean. |
     | `api.get_prompt(...)` / `api.set_prompt(...)` / `api.prompts_in_force(...)` | Ask which saved prompt is in force for a take, and assign one to any level of the tree. |
@@ -70,12 +72,12 @@ You can also give it standing instructions. See [Prompts](prompts.md).
 
 ## :material-shield-check: What keeps it safe
 
-Every change an assistant makes becomes one labelled undo step. A single undo in Blender takes it back.
+Every change an assistant makes to your scene becomes one labelled undo step. A single undo in Blender takes it back. Preferences, such as icon sets, have no undo step.
 
 Bad values, risky deletions and a busy engine are refused with an explanation, never stored quietly.
 
 ??? info "The four guardrails"
-    **One call, one undo step.** Every mutating verb pushes a single labelled step
+    **One call, one undo step.** Every verb that changes your scene pushes a single labelled step
     (`AI: Set camera`). A verb that changed nothing pushes none.
 
     **Destructive actions refuse until they are meant.** `api.delete_take(...)` without
