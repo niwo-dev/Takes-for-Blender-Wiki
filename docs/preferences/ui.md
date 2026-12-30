@@ -109,6 +109,7 @@ The list holds one row per set. **All** and **Used** are always the first two ro
     | **{{ pref('tree_icon_sets_as').label }}** | **Drop-down** (default) or **Buttons** in the tree title. |
     | **{{ op('tks.tree_icon_set_restore').bl_label }}** | Puts the ready-made sets back as they came, after asking. Ctrl+Z does not take this back. Your own sets, the order and the switches stay. |
 
+    <!-- An icon in a row runs {{ op('tks.tree_icon_set_column').bl_label }}, the **All** and **Used** buttons in the tree title run {{ op('tks.tree_icon_mode').bl_label }}; no button shows these labels. -->
     **All** and **Used** cannot be removed, moved or renamed.
 
 ??? info "Where sets and switches are saved"
@@ -119,6 +120,8 @@ The list holds one row per set. **All** and **Used** are always the first two ro
 ### :material-arrow-left-right: Icon Row { #tree-icon-row }
 
 How the icons sit in each row.
+
+<!-- The arrows and the reset button of Order run {{ op('tks.tree_column_move').bl_label }}; they show no label. -->
 
 | Setting | Default | Description |
 |---------|---------|-------------|
