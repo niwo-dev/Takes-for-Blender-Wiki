@@ -185,6 +185,8 @@ Pick the set in the drop-down in the tree title. Each entry shows how many icons
 
 You can show the sets as buttons instead. Click the lit button to turn its set off. When the buttons do not fit, the drop-down comes back by itself.
 
+In a narrow panel the drop-down gets smaller. In the end it shows only its icon and arrow, so you can still read the title.
+
 ??? info "The ready-made sets"
     | Set | Icons | In the title |
     |-----|-------|--------------|
@@ -225,16 +227,14 @@ Both work together with the set. Each has its own list, so you decide which icon
 
 The tree shows the widest step that fits the panel, and the whole list takes the same step.
 
-With **All** on, every icon stays until the panel is very narrow. The names and the tree levels get narrower first. Then only **⋯** is left.
+Each step keeps all its icons until the panel is very narrow. The names and the tree levels get narrower first. Then the list takes the next step:
 
-With **All** off, the names keep their room, and the rows get narrower like this:
-
-1. The set in fixed places, with used icons left of it.
-2. Only the set.
-3. The set loses one icon at a time, from the right.
+1. Every icon of **All**.
+2. The set in fixed places, with used icons left of it.
+3. Only the set. Without a set, the used icons.
 4. Only **⋯**.
 
-A step is there only while its switch is on. Without a set, the last step with icons loses them one at a time. **⋯** is always the last step.
+A step is there only while its switch is on. **⋯** is always the last step. A set never loses single icons: all of them go behind **⋯** together.
 
 A switch looks dim when it is on but a narrower step decides what you see. You can still click it.
 
