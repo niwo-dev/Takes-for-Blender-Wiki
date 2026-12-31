@@ -195,7 +195,7 @@ the add-on enabled in the add-on list, the new Takes tab in the sidebar.
 | 2 | `interface_navigation-panel_header.png` | Header controls close up |
 | 3 | `interface_navigation-panel_row-icons.png` | One row with its icon strip, readable |
 | 4 | `interface_navigation-panel_warnings.png` | Warning badges row with one panel open |
-| 5 | `interface_navigation-panel_display.png` | The Icon Visibility / display popover |
+| 5 | `interface_navigation-panel_display.png` | Tree title with All, Used and the icon set drop-down |
 
 ### interface/inspector_panel.md
 

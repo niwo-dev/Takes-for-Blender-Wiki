@@ -12,7 +12,9 @@
     ],
     "addon_prefs": {
       "bl_ext.user_default.takes_for_blender": {
-        "first_open_file_answer": "KEEP"
+        "first_open_file_answer": "KEEP",
+        "tab_start_sidebar": "CONTEXT",
+        "ask_report_answered": true
       }
     },
     "env": {
@@ -707,9 +709,26 @@
     {
       "name": "interface_navigation-panel_display",
       "page": "interface/navigation_panel.md",
-      "desc": "The Icon Visibility / display popover",
-      "recipe": [],
-      "crop": null,
+      "desc": "Tree title with All, Used and the icon set drop-down",
+      "recipe": [
+        "open_sidebar",
+        "tab:Takes",
+        "sidebar:700",
+        "wait:1.0",
+        "op:tks.create_take(scene_name=Scene,vl_name=ViewLayer)",
+        "op:tks.create_take(scene_name=Scene,vl_name=ViewLayer)",
+        "op:tks.create_take(scene_name=Scene,vl_name=ViewLayer)",
+        "wait:1.0"
+      ],
+      "crop": {
+        "kind": "window_rect",
+        "rect": [
+          624,
+          685,
+          688,
+          485
+        ]
+      },
       "watch": [],
       "stamp": {}
     },

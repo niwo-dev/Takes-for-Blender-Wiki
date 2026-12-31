@@ -6,9 +6,9 @@
     "recipe_hash": "18948ba06f6bf275"
   },
   "getting-started_first-batch-render_second-layer": {
-    "addon_version": "0.1.0",
-    "blender_version": "5.2.0 LTS",
-    "date": "2026-08-22",
+    "addon_version": "0.9.0",
+    "blender_version": "5.3.0",
+    "date": "2026-12-31",
     "recipe_hash": "bf15413a3f97e5dc"
   },
   "getting-started_first-batch-render_third-angle": {
@@ -30,9 +30,9 @@
     "recipe_hash": "e1f1c15d863e8c3e"
   },
   "getting-started_first-take_first-take-row": {
-    "addon_version": "0.1.0",
-    "blender_version": "5.2.0 LTS",
-    "date": "2026-08-22",
+    "addon_version": "0.9.0",
+    "blender_version": "5.3.0",
+    "date": "2026-12-31",
     "recipe_hash": "ba9e5141c565d4c5"
   },
   "getting-started_first-take_new-angle": {
@@ -42,15 +42,15 @@
     "recipe_hash": "7a8057e751b58699"
   },
   "getting-started_first-take_takes-panel": {
-    "addon_version": "0.1.0",
-    "blender_version": "5.2.0 LTS",
-    "date": "2026-08-22",
+    "addon_version": "0.9.0",
+    "blender_version": "5.3.0",
+    "date": "2026-12-31",
     "recipe_hash": "c8ad02a513c06bff"
   },
   "getting-started_first-take_two-takes": {
-    "addon_version": "0.1.0",
-    "blender_version": "5.2.0 LTS",
-    "date": "2026-08-22",
+    "addon_version": "0.9.0",
+    "blender_version": "5.3.0",
+    "date": "2026-12-31",
     "recipe_hash": "69559da445c6f99a"
   },
   "getting-started_installation_addon-enabled": {
@@ -70,6 +70,12 @@
     "blender_version": "5.2.0 LTS",
     "date": "2026-08-23",
     "recipe_hash": "39c3802f4bb6a8f5"
+  },
+  "interface_navigation-panel_display": {
+    "addon_version": "0.9.0",
+    "blender_version": "5.3.0",
+    "date": "2026-12-31",
+    "recipe_hash": "082b238f1b7f2ddf"
   },
   "workflows_switch-takes_tree": {
     "addon_version": "0.1.0",

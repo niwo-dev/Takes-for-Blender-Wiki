@@ -16,7 +16,7 @@ In Blender, choose **File → New → General**. You get the default cube, camer
 
 ## 2. Open the Takes tab
 
-Press ++n++ in the 3D Viewport and click the **Takes** tab. The tree shows your scene and its View Layer.
+Press ++n++ in the 3D Viewport and click the **Takes** tab. The sidebar starts on **Inspector**. Open that menu at the top right and pick **Context**. The tree shows your scene and its View Layer.
 
 ![sidebar open on the Takes tab, tree visible](../assets/shots/getting-started_first-take_takes-panel.png)
 

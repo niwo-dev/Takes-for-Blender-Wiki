@@ -183,6 +183,8 @@ An icon set is a name, an icon and a list of tree icons. One set is on at a time
 
 Pick the set in the drop-down in the tree title. Each entry shows how many icons it has. **No Set** turns sets off.
 
+![tree title with the All and Used switches and the icon set drop-down](../assets/shots/interface_navigation-panel_display.png)
+
 You can show the sets as buttons instead. Click the lit button to turn its set off. When the buttons do not fit, the drop-down comes back by itself.
 
 In a narrow panel the drop-down gets smaller. In the end it shows only its icon and arrow, so you can still read the title.
