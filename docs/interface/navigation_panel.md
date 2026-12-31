@@ -306,7 +306,7 @@ A family is open in one place at a time: the 3D View sidebar, one Takes editor o
 
 A file from an older version is upgraded when you open it. Your groups and takes stay as they are. Scenes and view layers get a fixed ID, so a rename or an undo can no longer mix them up.
 
-The **File Upgrade** warning in **System** shows what was updated. Save the file to keep the change. Until then, the file on disk stays as it was.
+The **File Upgrade** warning in **System** shows what was updated. Save the file to keep the change. Until then, the file on disk stays as it was. **{{ op('tks.upgrade_result_ok').bl_label }}** closes the message. It also closes after 30 seconds on screen, or when you save.
 
 If the file still waits, the card reads **File from an older version**. Press **{{ op('tks.upgrade_file').bl_label }}**. This happens after an undo, or when a part of the upgrade failed. One ++ctrl+z++ takes the upgrade back.
 
