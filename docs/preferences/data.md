@@ -62,7 +62,9 @@ So Takes keeps a safety copy on disk, refreshed as you work. If the storage goes
 
 ## :material-palette-swatch: Presets
 
-**Master Default** sets the tier that *new* presets are saved to. Each of the nine preset types can override it with the chain button on its row.
+{{ ui_mark(1) }} **Master Default** sets the tier that *new* presets are saved to. Each of the nine preset types can override it with the {{ ui_mark(2) }} chain button on its row.
+
+{{ ui_view('prefs-data-presets', 700, marks=['Master Default', ('tks.toggle_preset_override', 'Render'), 'Default Presets']) }}
 
 | Tier | Where it writes |
 |------|-----------------|
@@ -71,7 +73,7 @@ So Takes keeps a safety copy on disk, refreshed as you work. If the storage goes
 | **Shared** | The Shared Presets Folder above. |
 | **Local** | The Local Presets Folder above. |
 
-The nine types: Render, Output, File Output, View Layer, Color Management, Camera, World, Material, Bookmark.
+The nine types: Render, Output, File Output, View Layer, Color Management, Camera, World, Material, Bookmark. The {{ ui_mark(3) }} **Default Presets** section [has its own text below](#default-presets).
 
 ??? info "The storage buttons"
     **{{ op('tks.toggle_preset_override').bl_label }}** gives one preset type its own tier. **{{ op('tks.reset_preset_field').bl_label }}** sends it back to the Master Default, **{{ op('tks.reset_all_preset_fields').bl_label }}** does that for all nine.
