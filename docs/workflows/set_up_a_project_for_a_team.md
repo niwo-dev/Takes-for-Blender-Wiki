@@ -28,10 +28,12 @@ You now have a project anyone can open with the same setup.
 
 Project presets travel with one file. **Shared** presets are for a studio standard across many files.
 
-1. Open *Preferences ▸ Data ▸ Storage*.
-2. Point **Shared Presets Folder** at a folder everyone can reach.
-3. Leave **Lock Shared Folder** on.
+1. {{ ui_mark(1) }} Open *Preferences ▸ Data ▸ Storage*.
+2. {{ ui_mark(2) }} Point **Shared Presets Folder** at a folder everyone can reach.
+3. {{ ui_mark(3) }} Leave **Lock Shared Folder** on.
 4. Set **Master Default** under *Presets* to the tier new presets should go to.
+
+{{ ui_view('prefs-data-storage-neutral', 700, marks=['Storage', 'presets_shared_dir', 'tks.toggle_shared_presets_lock']) }}
 
 ??? info "The four tiers, and why Shared is locked"
     | Tier | Lives | Use it for |

@@ -10,11 +10,13 @@ icon: material/database
 
 Two folders you can point anywhere — a personal one and a team one.
 
+{{ ui_view('prefs-data-storage-neutral', 700, marks=['presets_local_dir', 'presets_shared_dir', 'tks.toggle_shared_presets_lock']) }}
+
 | Setting | What it does |
 |---------|--------------|
-| **Local Presets Folder** | Your personal preset directory. |
-| **Shared Presets Folder** | The team preset directory. |
-| **Lock Shared Folder** | On by default. Stops the add-on writing into the shared folder. |
+| {{ ui_mark(1) }} **Local Presets Folder** | Your personal preset directory. |
+| {{ ui_mark(2) }} **Shared Presets Folder** | The team preset directory. |
+| {{ ui_mark(3) }} **Lock Shared Folder** | On by default. Stops the add-on writing into the shared folder. |
 
 ### :material-folder-search: Asset Locations { #asset-locations }
 

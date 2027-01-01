@@ -15,7 +15,11 @@ Open **External Files** from the panel menu in the Takes header (see [Header Con
 
 ## :material-refresh: Read the Files { #read-the-files }
 
-The tab reads nothing until you ask. Until then it says **Not checked yet** and shows **{{ op('tks.external_files_refresh').bl_label }}**. Press it again after you change paths outside Takes. The other actions ask for it when their rows are out of date.
+The tab reads nothing until you ask. Until then it says **Not checked yet** and shows **{{ op('tks.external_files_refresh').bl_label }}**.
+
+{{ ui_howto('external-files-read') }}
+
+Press it again after you change paths outside Takes. The other actions ask for it when their rows are out of date.
 
 ## :material-file-tree: The Files List { #files-list }
 
@@ -47,7 +51,9 @@ The **Used by** box shows who uses the files you pick: materials with the object
 
 ## :material-magnify: Search and Fix { #search-and-fix }
 
-**{{ op('tks.missing_files_fix').bl_label }}** (the magnifier beside the list) looks for the missing files and points them at what it finds. It acts on the ticked missing files, else on all shown missing files. Ctrl+Z takes the new paths back.
+**{{ op('tks.missing_files_fix').bl_label }}** (the magnifier beside the list{{ ui_mark(1) }}) looks for the missing files and points them at what it finds. It acts on the ticked missing files{{ ui_mark(2) }}, else on all shown missing files{{ ui_mark(3) }}. Ctrl+Z takes the new paths back.
+
+{{ ui_view('external-files-ticked', 560, marks=['VIEWZOOM', ('tks_selected', 'oak_albedo.png'), '3/4']) }}
 
 ??? info "Where it looks, and what it leaves alone"
     1. The folder you picked for this search, with the folder button.
@@ -77,9 +83,9 @@ The **Used by** box shows who uses the files you pick: materials with the object
 
 ## :material-text-box-check: Result { #result }
 
-After a search or a collect, a **Result** section opens under the lists. Its title counts what happened. It lists the changed files with their new folder, the libraries found, and notes such as files left out. **{{ op('tks.external_files_copy').bl_label }}** copies the whole result to the clipboard.
+After a search or a collect, a **Result** section opens under the lists. Its title counts what happened{{ ui_mark(1) }}. It lists the changed files with their new folder{{ ui_mark(2) }}, the libraries found, and notes such as files left out. **{{ op('tks.external_files_copy').bl_label }}**{{ ui_mark(3) }} copies the whole result to the clipboard.
 
-{{ ui_view('external-files-fixed', 560) }}
+{{ ui_view('external-files-searched', 560, marks=['Last search: 2 fixed, 2 still missing', 'oak_albedo.png', 'tks.external_files_copy']) }}
 
 ## :material-menu: The Files Menu { #files-menu }
 
