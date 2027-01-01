@@ -40,7 +40,7 @@ You edit the top level in the [Globals](globals.md) panel. The other five all li
 ### :material-plus-circle: Add a View Layer
 1. Click the **Scene** row in the tree, then **+**.
 2. Choose **View Layer → New**.
-3. The new View Layer inherits from the active View Layer.
+3. The new View Layer starts without overrides. It takes its values from the levels above it.
 
 {{ ui_howto('first-batch-layer') }}
 
