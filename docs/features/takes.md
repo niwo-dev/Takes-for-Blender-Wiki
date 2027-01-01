@@ -38,14 +38,18 @@ You edit the top level in the [Globals](globals.md) panel. The other five all li
 ## :material-plus-circle: Building the Tree
 
 ### :material-plus-circle: Add a View Layer
-1. Click **+** in the tree sidebar.
-2. Choose **Add View Layer**.
+1. Click the **Scene** row in the tree, then **+**.
+2. Choose **View Layer → New**.
 3. The new View Layer inherits from the active View Layer.
+
+{{ ui_howto('first-batch-layer') }}
 
 ### :material-folder-multiple: Group View Layers
 1. Select a View Layer in the tree.
-2. Press ++ctrl+g++ to create a View Layer Group containing it.
-3. Drag other View Layers into the group.
+2. Click **+** → **View Layer Group**, or press ++ctrl+g++. The new group holds that layer.
+3. Move other View Layers into the group with **{{ op('tks.global_retarget').bl_label }}** (++ctrl+t++).
+
+{{ ui_howto('layers-group') }}
 
 ### :material-movie-open: Takes
 Select a View Layer, then click **+** → **Add Take** to save a review iteration of it.

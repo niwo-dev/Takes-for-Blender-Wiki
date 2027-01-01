@@ -7,10 +7,12 @@ icon: material/movie-open-check
 When you want to compare review rounds of the same shot, or go back to an earlier one.
 
 1. Open the **Takes** tab in the 3D Viewport sidebar (++n++).
-2. Click the dot at the left of a View Layer row to make that layer active.
+2. Click the marker at the left of a View Layer row. That layer becomes active.
 3. Click the expand chevron on the row to show its takes.
-4. Click a take row to activate it. The viewport updates at once.
-5. Click the same row again to switch the take off.
+4. Click the box at the left of a take row. The viewport updates at once.
+5. Click the same box again to switch the take off.
+
+{{ ui_howto('switch-takes') }}
 
 You now have that take live. Its camera, world, action, compositor and presets apply on top of the View Layer.
 

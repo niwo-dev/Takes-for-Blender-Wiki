@@ -215,9 +215,9 @@ In a narrow panel the drop-down gets smaller. In the end it shows only its icon 
 
 ### :material-eye-plus-outline: All and Used { #show-all }
 
-Two switches stand left of the sets. **All** shows every icon. **Used** (check mark) brings out the icons that hold a value on a row.
+Two switches stand left of the sets. **All**{{ ui_mark(1) }} shows every icon. **Used**{{ ui_mark(2) }} (check mark) brings out the icons that hold a value on a row. Both work together with the set{{ ui_mark(3) }}. Each has its own list, so you decide which icons it may show.
 
-Both work together with the set. Each has its own list, so you decide which icons it may show.
+{{ ui_view('context-auto-example', 600, marks=['FULLSCREEN_ENTER', 'CHECKMARK', 'Animation']) }}
 
 ???+ info "What a wide row shows"
     | All | Used | Set | The row shows |
@@ -279,6 +279,8 @@ Warnings are sorted into six families. The button's menu lists each family with 
 1. Click the red button and point at a family.
 2. Pick a warning. Each one shows its count.
 3. Its box opens below the row, with its list and fix buttons.
+
+{{ ui_howto('warnings-open') }}
 
 Click the **✕** in the box's title to close it. Picking another warning replaces the box.
 

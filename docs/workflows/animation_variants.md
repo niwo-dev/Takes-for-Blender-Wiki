@@ -13,13 +13,17 @@ Animation variations in one file: when every animation needs its own View Layer 
 Create one View Layer per animation state:
 
 1. Open the Takes Tree.
-2. Click **+** → **Add View Layer** for each animation.
+2. For each animation, click the **Scene** row, then **+** → **View Layer → New**.
 3. Name them descriptively: "Spin", "Tilt", "Explode".
+
+{{ ui_howto('first-batch-layer') }}
 
 ### 2. Group Them
 1. Select the first View Layer.
-2. Press ++ctrl+g++ to create a group called "Animations".
-3. Move the other View Layers into this group.
+2. Click **+** → **View Layer Group**, or press ++ctrl+g++. Rename the group "Animations" with ++f2++.
+3. Move the other View Layers into this group with **{{ op('tks.global_retarget').bl_label }}** (++ctrl+t++).
+
+{{ ui_howto('layers-group') }}
 
 ### 3. Assign Cameras
 Each animation usually needs its own angle:
@@ -27,6 +31,8 @@ Each animation usually needs its own angle:
 1. Click the camera icon on a View Layer row.
 2. Pick the camera for that animation.
 3. Repeat for the other View Layers.
+
+{{ ui_howto('layers-camera') }}
 
 ## :material-animation: Animating
 
@@ -44,6 +50,8 @@ Each animation usually needs its own angle:
 1. Enable **{{ op('tks.multiselect').bl_label }}** in the tree's statistics row. It puts a checkbox on every row.
 2. Tick all animation View Layers.
 3. Click the Render button.
+
+{{ ui_howto('layers-render') }}
 
 Smart Output names each file after its View Layer.
 
