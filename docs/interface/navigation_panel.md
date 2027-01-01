@@ -10,11 +10,13 @@ This is your main control center. It holds the Takes Tree, the cascade override 
 
 ## :material-page-layout-header: Header Controls
 
-The header has two rows. The top row carries the shared mode toggles, the warning icons, and quick buttons.
+One row sits at the top. Its left side holds the modes. Its right side holds warnings and panels.
 
-The bottom row is the panel switcher. Click a tab to show that panel and hide the others.
+The three-dots drop-down lists the modes that are not buttons{{ ui_mark(1) }}. A button switches its mode on or off{{ ui_mark(2) }}. A red button appears when something needs your attention{{ ui_mark(3) }}. The panel drop-down names your panel; pick another one there{{ ui_mark(4) }}.
 
-??? info "Top row — left side: the mode toggles"
+{{ ui_view('top-strip-fresh-warnings', marks=['TKS_MT_EditorModes', 'tks.value_lock_toggle', 'TKS_MT_EditorWarnings', 'Context']) }}
+
+??? info "The mode buttons"
     | Control | Description |
     |---------|-------------|
     | **Rest Mode** (ghost) | Temporarily shows every View Layer's rest baseline — see [Rest State](../features/rest_state.md). Click it to switch it on or off. ++shift++ + click opens the Rest Action picker. The ghost is a line with no Rest Action, solid with one, and red when that action is missing. The button dims until you pick one. Takes turns with Value Lock. |
@@ -22,50 +24,48 @@ The bottom row is the panel switcher. Click a tab to show that panel and hide th
     | **Value Lock** (padlock) | Protects the scene's unkeyed values while you work — see [Value Lock](../features/value_lock.md). Mutually exclusive with Autokey. |
     | **Autokey** | Toggles Blender's auto-keying across all scenes at once. Blender 5.2 ships *Only Insert Available* enabled, which makes auto-keying silently skip channels that were never keyed — the state every fresh take starts in. Takes offers to manage that preference for you: enabling Autokey turns it off, disabling Autokey restores it. You are asked once — see [Autokey Is Being Blocked](#autokey-is-being-blocked). |
     | **Timeline Mode** | Chooses what the timeline drives. Click it to switch it on or off. ++shift++ + click picks the mode. ++alt++ + click opens the settings behind it. **Frame Sync** keeps every take on the same frame. **Scene Follow** lets the window move with your mouse between a sequencer and a viewport — see [Sequencer](../features/sequencer.md). **Viewport Preview** plays the shot under the playhead in the 3D viewport — see [Viewport Preview](../features/sequencer.md#viewport-preview). Only Frame Sync is greyed out while Still Mode is on: the two pull the playhead in opposite directions. |
-    | **Variant Live** (sync arrows) | Shows the [variant](../features/variant_switch.md) state you are editing live in the viewport. Switching it off restores what the take assigns. ++alt++ + click arms it *and* opens the Variants list. It sits here because it is a **mode**, beside the mode it excludes: arming Live switches Autokey off, and arming Autokey switches Live off. Greyed out when the file has no products. |
+    | **Variant Live** (sync arrows) | Shows the [variant](../features/variant_switch.md) state you are editing live in the viewport. Switching it off restores what the take assigns. ++alt++ + click arms it *and* opens the Variants list. It is a **mode**, listed beside the mode it excludes: arming Live switches Autokey off, and arming Autokey switches Live off. Greyed out when the file has no products. |
     | **Diff State** (bounding box) | Colours objects by the state they are in — keyed, or drifted from their rest baseline. Click it to switch it on or off. ++shift++ + click picks the state: **Take State**, **Drift State** or **All** — see [Diff State](../features/diff_state.md). It only looks at the scene, so nothing else ever holds it off. |
 
-    A mode switched back on comes back in the kind you last picked. Change that, or hide any of these buttons, under *Preferences ▸ Interface ▸ Overlay ▸ Mode Row*. A hidden mode stays in the [Mode Pie](../features/pie_menus.md#mode-pie).
+    A mode switched back on comes back in the kind you last picked. Change that, or pick which modes are buttons, under *Preferences ▸ Interface ▸ Overlay ▸ Mode Row*. A mode that is on also shows as a button. Every mode is in the [Mode Pie](../features/pie_menus.md#mode-pie) too.
 
-??? info "Top row — right side: warnings, save, help, gear"
+??? info "The right side: warnings, help and settings"
     | Control | Description |
     |---------|-------------|
-    | **Warning icons** | One small red icon per warning family that has something to show: **Presets**, **Cascade**, **Cameras**, **Variants**, **Objects**, **System**. Hover one to see which warnings are inside and how many. Click it to open that family's panel below the header — see [Warnings](#warnings). |
-    | **Save** | Appears in red when there are unsaved preference changes. Click it to save. |
-    | **Help** | Opens the documentation (this wiki). |
-    | **Settings (gear)** | Click — opens the addon's preferences. **Alt+Click** — toggles the hidden diagnostic panel ([Process Monitor / Debug Console / View Layer Switch Profiler](../features/process_monitor.md)). Its sidebar carries **Restart Processes**, and each view adds its own: **{{ op('tks.dm_copy').bl_label }}** in the Debug Console, and **{{ op('tks.undo_monitor_record').bl_label }}**, **{{ op('tks.undo_monitor_copy').bl_label }}** and **{{ op('tks.um_log_files').bl_label }}** in the Undo Monitor. See [Debug](../preferences/debug.md). |
+    | **Warning button** (red) | Shows while a warning family has something to show: **Presets**, **Cascade**, **Cameras**, **Variants**, **Objects**, **System**. Its menu lists those families with their counts. See [Warnings](#warnings). |
+    | **Unsaved preference changes** | Raise a warning under **System**. Its **{{ op('tks.save_preferences').bl_label }}** button saves them. |
+    | **Help** | In the panel drop-down. **Documentation** opens this wiki. |
+    | **Settings** | In the panel drop-down. Opens the add-on's preferences. |
+    | **Monitoring** | In the panel drop-down, once **{{ pref('show_monitoring').label }}** is on: [Process Monitor, Debug Console, VL Switch Profiler, Undo Monitor](../features/process_monitor.md). **Restart Processes** sits beside the Process Monitor's list. The Debug Console adds **{{ op('tks.dm_copy').bl_label }}**. The Undo Monitor adds **{{ op('tks.undo_monitor_record').bl_label }}**, **{{ op('tks.undo_monitor_copy').bl_label }}** and **{{ op('tks.um_log_files').bl_label }}**. See [Debug](../preferences/debug.md). |
 
-??? info "Bottom row — the four panel tabs"
-    <!-- Tab labels are pulled from the addon's manifest so they auto-update if a
+??? info "What each panel holds"
+    <!-- Panel labels are pulled from the addon's manifest so they auto-update if a
          panel's bl_label changes. -->
 
-    | Tab | Shows |
-    |-----|-------|
-    | **{{ panel('TKS_PT_Globals').bl_label }}** (world icon, no text label) | Project-wide settings, presets, rules, tags, Variant Switch — see [Globals Panel](../features/globals.md). |
+    | Panel | Shows |
+    |-------|-------|
+    | **{{ panel('TKS_PT_Globals').bl_label }}** | Project-wide settings, presets, rules, tags, Variant Switch — see [Globals Panel](../features/globals.md). |
     | **{{ panel('TKS_PT_Context').bl_label }}** | The Takes Tree and per–View Layer cascade. |
-    | **{{ panel('TKS_PT_Inspector').bl_label }}** | Watchlist of managed and pinned objects with their animated parts and actions, each part showing its keyframable values (see [Part Values](inspector_panel.md#channels-mode)), plus the Slotted Actions page. |
+    | **{{ panel('TKS_PT_Inspector').bl_label }}** | Watchlist of managed and pinned objects with their animated parts and actions, each part showing its keyframable values (see [Part Values](inspector_panel.md#channels-mode)), plus the Animation and Actions & Slots views. |
     | **{{ panel('TKS_PT_BatchRender').bl_label }}** | Render queue and modal/background controls. |
-
-    A **link toggle** (🔗 / 🔓) sits between Context and Inspector. With it on, clicking
-    either reveals both at once. With it off, the switcher returns to one-at-a-time mode.
 
 Choose **Window ▸ New Takes Window** to open the Takes panels in a window of their own. It shares the main window's view layer, so picking a take there switches the main viewport. The menu item appears only when **Takes Panels** in [Preferences ▸ Interface](../preferences/ui.md#panels) is **Own Editor** or **Both**.
 
 ??? info "The Takes editor header: the panel menu"
     <!-- Every panel row of this menu runs {{ op('tks.show_editor_panel').bl_label }}; the rows carry the panel names, so no page text shows that label. -->
-    A Takes editor or Takes window has a menu button at the right edge of its header. It shows the icon of the panel you are on, and its name when the editor is wide enough. Click it to open the panel menu. A click on a panel shows that panel in this editor only.
+    The same row is the header of a Takes editor or Takes window. The panel drop-down sits at its right end. It shows your panel's icon, and its name when there is room. A click on a panel shows it; in a Takes editor, only that editor changes.
 
     | Entry | What a click does |
     |-------|-------------------|
     | **Context**, **Inspector**, **Batch Render**, **External Files** | Shows that panel. **External Files** lists the files this file uses from outside — see [External Files](../features/external_files.md). |
     | **Globals** | Opens a sub-menu: **Presets**, **Variant**, **Rules**, **Tags**, **Prompts**. A click shows the Globals panel on that part. |
     | **Monitoring** | Opens a sub-menu: **Process Monitor**, **Debug Console**, **VL Switch Profiler**, **Undo Monitor**. A click shows that monitor — see [Process Monitor](../features/process_monitor.md). |
-    | **Help** | Opens the documentation. |
+    | **Help** | Opens a sub-menu: **Documentation**, **Report a Problem…**. |
     | **Settings** | Opens the add-on's preferences. |
 
     The row of the panel you are on looks pressed. The menu ends with the add-on's version in grey.
 
-    On the **Context** panel, a red warning button sits left of the menu button while a warning family has something to show. Its menu lists one row per family with its count. A click opens that family's box in the Context panel; a click on the open family closes it. See [Warnings](#warnings).
+    In a Takes editor, the modes and the red warning button show on the **Context** panel only. See [Warnings](#warnings).
 
 ## :material-file-tree: The Takes Tree
 
@@ -85,6 +85,10 @@ The sixth, **Global**, is an implicit root you edit from the [Globals](../featur
 ### :material-format-list-bulleted: Row Elements
 
 Every View Layer row carries a strip of cascade override icons. They show at a glance which properties are overridden at that level. You choose which ones show with [icon sets](#tree-icons).
+
+Here the **Animation** set is on, picked in the tree title{{ ui_mark(1) }}. Each row shows its tag{{ ui_mark(2) }}, its action{{ ui_mark(3) }} and its camera{{ ui_mark(4) }}. The other icons sit behind the **⋯** button{{ ui_mark(5) }}.
+
+{{ ui_view('context-auto-example', 600, marks=['Animation', ('tks.assign_tag_popover', 'Beauty'), ('tks.vl_action_popover', 'Beauty'), ('tks.vl_camera_popover', 'Beauty'), ('tks.cascade_overflow_popover', 'Beauty')]) }}
 
 ??? info "The ten row icons"
     - **Tag** — Assigned color tag
@@ -181,6 +185,10 @@ The same menu holds **{{ op('tks.preview_settings').bl_label }}** and the [**Spl
 
 An icon set is a name, an icon and a list of tree icons. One set is on at a time, or none. Switch to **Lighting**, and the rows show the icons you light with.
 
+The **Tree** page of the preferences lists the sets, one per row{{ ui_mark(1) }}. The bright icons in a row are its tree icons. An open eye puts a set in the tree title{{ ui_mark(2) }}. **{{ pref('tree_icon_sets_as').label }}** picks a drop-down or buttons there{{ ui_mark(3) }}.
+
+{{ ui_view('prefs-ui-tree', 700, marks=[('Animation', 'Tree'), ('hidden', 'Animation'), 'Drop-down']) }}
+
 Pick the set in the drop-down in the tree title. Each entry shows how many icons it has. **No Set** turns sets off.
 
 ![tree title with the All and Used switches and the icon set drop-down](../assets/shots/interface_navigation-panel_display.png)
@@ -264,20 +272,20 @@ Tree lines, the divider, tag colours and the View Layer icon are set on the **Tr
 
 ## :material-alert-outline: Warnings
 
-Warning icons appear in the header only when the addon finds a problem. A clean file shows none.
+A red warning button appears only when the add-on finds a problem. A clean file shows none.
 
-Warnings are sorted into six families. Each family with a problem shows one small red icon. Hover it to see what is inside.
+Warnings are sorted into six families. The button's menu lists each family with a problem, and its count.
 
-1. Click a family icon. Its panel opens below the header, with the family's name as its title.
-2. At the title's right, each warning of the family has a small button with its count. A warning with nothing to fix is greyed out.
-3. Click a warning's button. Its list and its fix buttons show below.
+1. Click the red button and point at a family.
+2. Pick a warning. Each one shows its count.
+3. Its box opens below the row, with its list and fix buttons.
 
-Click the family icon again to close the panel. Opening another family closes the first one.
+Click the **✕** in the box's title to close it. Picking another warning replaces the box.
 
 A family is open in one place at a time: the 3D View sidebar, one Takes editor or one Takes window. Open it somewhere else and it moves there. While the panels are locked, and for a wrong naming token, it shows in every place.
 
 !!! warning "Panels greyed out?"
-    While Takes is waiting on a restore question, the whole panel locks — badges and mode buttons included. Answer the restore block and it unlocks. See [Snapshots & Recovery](../preferences/data.md#snapshots).
+    While Takes is waiting on a restore question, the whole panel locks — warning and mode buttons included. Answer the restore block and it unlocks. See [Snapshots & Recovery](../preferences/data.md#snapshots).
 
 ??? info "Every family and the warnings inside it"
     | Family | Warning | Trigger | What it surfaces |
@@ -288,7 +296,7 @@ A family is open in one place at a time: the 3D View sidebar, one Takes editor o
     | **Cascade** | Rest Drift | The Rest Action is drifting from the current values for one or more managed objects. | Rest-drift list with per-property snap controls. |
     | **Cascade** | Slot Names | A slot rename is pending — a slot's name no longer matches its template. | Slot-mismatch list with rename actions. |
     | **System** | Preview Renames | One or more View Layer preview thumbnails have a pending rename after a Scene / VL rename. | Pending-preview-rename list with apply / dismiss controls. |
-    | **Cascade** | Cascade Drift | Cascade resolution drifted — a stored cascade value no longer matches the resolver's current output. | Cascade-drift list with re-sync actions. The same panel also carries the **Camera needed** and **World needed** rows: nothing is assigned anywhere in the tree and the scene has no fallback, so each row offers a **▾** picker and a **+** create button that write straight to your adopt tier — see [Camera or World Needed](../features/cascade.md#needed-rows). |
+    | **Cascade** | Cascade Drift | Cascade resolution drifted — a stored cascade value no longer matches the resolver's current output. | Cascade-drift list with re-sync actions. The same panel also carries the **Camera needed** and **World needed** rows: nothing is assigned anywhere in the tree and the scene has no fallback, so each row offers a **▾** menu, the camera row also a **+** button, that write straight to your adopt tier — see [Camera or World Needed](../features/cascade.md#needed-rows). |
     | **Cascade** | Broken Assignments | A cascade assignment points at a datablock that no longer exists — deleted, or renamed outside the addon. | Broken-assignment list grouped by data type, with per-entry clear, a replace-via-picker button, and **Clear All** — see [Broken Assignments](../features/cascade.md#broken-assignments). |
     | **Cameras** | Camera Links | A Global- or Scene-Group-tier camera isn't linked into every scene that tier covers, so takes in those scenes are skipped. | Per-camera list of unreachable scenes with **Link** buttons and a link-into-all footer — see [Cross-Scene Camera Linking](../features/cascade.md#cross-scene-camera-linking). |
     | **Variants** | Variant Conflicts | A [Variant Switch](../features/variant_switch.md) would collapse two materials of one pool onto a single object, or two products drive the same object. | Conflict list naming the products, pools and objects involved, plus a rescan. |
@@ -355,7 +363,7 @@ It asks one question. **Keep It All** leaves everything as it is. **Decide One b
 
 ### Autokey Is Being Blocked
 
-This warning is a member of the **System** family. Open the System panel to see it.
+This warning is a member of the **System** family. Pick it under **System** in the red button's menu.
 
 It means Autokey is on, but Blender would silently swallow your keyframes anyway. Pick **Let the Takes Add-on Manage** to hand the setting to the Takes add-on. The warning stays until Autokey keys again or you switch Autokey off.
 

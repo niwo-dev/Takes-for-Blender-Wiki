@@ -24,6 +24,10 @@ Switch between the addon's side-panel views without taking your hand off the mou
 
 Press ++ctrl+shift+c++ in the 3D Viewport. This pie is on by default.
 
+Flick left for **Tree View**{{ ui_mark(1) }} and right for **Watchlist**{{ ui_mark(2) }}. Flick up for **Rules**{{ ui_mark(3) }} and down for **Animation**{{ ui_mark(4) }}.
+
+{{ ui_view('pie-navigation-one-take', marks=['Tree View', 'Watchlist', 'Rules', 'Animation']) }}
+
 ??? info "Default layout"
     Each cell shows the direction and the action assigned to it. The cursor icon
     in the centre is where the pie opens.
@@ -32,7 +36,7 @@ Press ++ctrl+shift+c++ in the 3D Viewport. This pie is on by default.
     |:-:|:-:|:-:|
     | **NW**<br>Variants     | **N**<br>Rules        | **NE**<br>Tags      |
     | **W**<br>Tree View     | :material-cursor-default-click:{ .lg .middle } | **E**<br>Watchlist  |
-    | **SW**<br>Batch Render | **S**<br>Slotted Mode | **SE**<br>Channels  |
+    | **SW**<br>Batch Render | **S**<br>Animation    | **SE**<br>Channels  |
 
 ### :material-format-list-bulleted: Navigation Pie — Slot Actions
 
@@ -43,7 +47,7 @@ Every slot can hold any one of nine actions.
     |--------|-----------------|
     | **Tree View** | Context panel (Takes Tree). |
     | **Watchlist** | Inspector, Watchlist page. |
-    | **Slotted Mode** | Inspector, Slotted Actions page. |
+    | **Animation** | Inspector, Animation view. |
     | **Rules** | Globals → Rules mode. |
     | **Variants** | Globals → Variants (Variant Switch). |
     | **Tags** | Globals → Tags mode. |
@@ -53,7 +57,9 @@ Every slot can hold any one of nine actions.
 
 ## :material-image-multiple: F12 Render Pie
 
-Pick **what** to render — this layer, this scene, every scene, only the failed ones — and the pie starts that batch.
+Pick **what** to render — this layer{{ ui_mark(1) }}, this scene{{ ui_mark(2) }}, every scene{{ ui_mark(3) }}, only the failed ones{{ ui_mark(4) }} — and the pie starts that batch.
+
+{{ ui_view('pie-render-scope-one-take', marks=['Active Layer Only', 'Selected Layers · This Scene', 'Selected Layers · All Scenes', 'Retry Failed']) }}
 
 It takes over ++f12++, so it ships off. Switch on **Enable F12 Render Pie** in *Workflow > Pie & Misc*.
 
@@ -111,7 +117,11 @@ Ten actions, grouped in the dropdowns as **Selected Layers**, **All Layers** and
 
 ## :material-toggle-switch: Mode Pie {: #mode-pie }
 
-++shift+alt+q++ brings the Navigation Panel's mode toggles to your cursor: Rest State, Still Mode, Value Lock, Autokey, Timeline, Variant Live and Diff State.
+++shift+alt+q++ brings the Navigation Panel's mode toggles to your cursor. They are Rest State, Still Mode{{ ui_mark(1) }}, Value Lock{{ ui_mark(2) }}, Autokey{{ ui_mark(3) }}, Timeline, Variant Live and Diff State{{ ui_mark(4) }}.
+
+The pie shows the Timeline slot as **Frame Sync**{{ ui_mark(5) }}. It offers **Animation**{{ ui_mark(6) }} beside Still Mode. A mode you cannot switch right now leaves its slot empty.
+
+{{ ui_view('pie-modes-one-take', marks=['Still Mode', 'Value Lock', 'Autokey', 'Diff State', 'Frame Sync', 'Animation']) }}
 
 It ships off. Switch on **Enable Mode Pie** in *Workflow > Pie & Misc* to reveal its eight dropdowns.
 
@@ -154,6 +164,10 @@ It ships off. Switch on **Enable Mode Pie** in *Workflow > Pie & Misc* to reveal
 
 ++ctrl+shift+f++ opens a cascade property of one tree row, without hunting for its icon.
 
+Flick up for **Variant**{{ ui_mark(1) }} and right for **World**{{ ui_mark(2) }}. Flick down for **Action**{{ ui_mark(3) }} and left for **Camera**{{ ui_mark(4) }}.
+
+{{ ui_view('pie-tree-icons-one-take', marks=['Variant', 'World', 'Action', 'Camera']) }}
+
 Every slice opens that property's full editor — rules and presets included. It ships off. Switch on **Enable Tree Icon Pie** in *Workflow > Pie & Misc*.
 
 ??? info "What the slices hold, and which row they act on"
@@ -182,7 +196,9 @@ Both ship off. Switch on **Enable Keyframe Pie** and **Enable Clear Pie** in *Wo
 
 ### :material-format-list-bulleted: Keyframe Pie (I) — Slot Actions
 
-Default layout: **N** Set as Rest Default, **E** Insert Keyframe (Native), **S** Snap Active to Rest, **W** Snap All to Rest. The four corner slots ship empty.
+Default layout: **N** Set as Rest Default{{ ui_mark(1) }}, **E** Insert Keyframe (Native){{ ui_mark(2) }}, **S** Snap Active to Rest{{ ui_mark(3) }}, **W** Snap All to Rest{{ ui_mark(4) }}. The four corner slots ship empty.
+
+{{ ui_view('pie-keyframe-one-take', marks=['Set as Rest Default', 'Insert Keyframe (Native)', 'Snap Active to Rest', 'Snap All to Rest']) }}
 
 ??? info "Every action you can assign"
     | Action | What it does |
@@ -196,7 +212,9 @@ Default layout: **N** Set as Rest Default, **E** Insert Keyframe (Native), **S**
 
 ### :material-format-list-bulleted: Clear Pie (Alt+I) — Slot Actions
 
-Default layout: **N** Clear Current Keyframe, **E** Unset Rest Key (Channel), **S** Unset Entire Rest Slot, **W** Clear All Keyframes (Object), **NW** Clear All Rest Keys (VL).
+Default layout: **N** Clear Current Keyframe{{ ui_mark(1) }}, **E** Unset Rest Key (Channel){{ ui_mark(2) }}, **S** Unset Entire Rest Slot{{ ui_mark(3) }}, **W** Clear All Keyframes (Object){{ ui_mark(4) }}, **NW** Clear All Rest Keys (View Layer){{ ui_mark(5) }}.
+
+{{ ui_view('pie-keyframe-clear-one-take', marks=['Clear Current Keyframe', 'Unset Rest Key (Channel)', 'Unset Entire Rest Slot', 'Clear All Keyframes (Object)', 'Clear All Rest Keys (View Layer)']) }}
 
 ??? info "Every action you can assign"
     | Action | What it does |
@@ -205,7 +223,7 @@ Default layout: **N** Clear Current Keyframe, **E** Unset Rest Key (Channel), **
     | **Unset Rest Key (Channel)** | Remove the active property's channel from the Rest State action. |
     | **Unset Entire Rest Slot** | Remove the active object's slot from the Rest State action. |
     | **Clear All Keyframes (Object)** | Clear all keyframes on the active object. |
-    | **Clear All Rest Keys (VL)** | Clear all rest keys for objects in the current View Layer. |
+    | **Clear All Rest Keys (View Layer)** | Clear all rest keys for objects in the current View Layer. |
     | **Open Still** / **Open Animation** | Open the matching Clear sub-pie (offered only while that sub-pie is enabled). |
     | **None** | Empty slot. |
 

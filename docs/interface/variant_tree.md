@@ -8,7 +8,7 @@ icon: material/file-tree
 
 The Variant Tree manages product variants — colour options, finishes or states of one product.
 
-It is one of five modes in the Globals panel. Switch to it with the header's **Variants** button.
+It is one of five modes in the Globals panel. Switch to it with the menu at the top right of the Takes tab: **Globals**, then **Variant**.
 
 ## :material-source-branch: Hierarchy
 
@@ -59,12 +59,14 @@ Each Part links to one collection. Every object inside it, and inside its childr
 
 The buttons beside the tree edit whatever row you have selected.
 
+{{ ui_view('variants-chair', 460, marks=['tks.vsw_tree_smart_add', 'tks.vsw_tree_delete', 'TRIA_UP', ('tks.vsw_tree_toggle', 'Chair')]) }}
+
 | Button | What it does |
 |--------|--------------|
-| **+** | Adds the same kind as the selected row: a State on a State, a Part on a Part, Materials on Materials or a Material. On a Product, or with nothing selected, it opens the **Add Variant Item** menu. |
-| **−** | Deletes the selected row. |
-| **▲ / ▼** | Moves the selected row up or down among its siblings. |
-| **chevron** | Folds a row open or shut. |
+| {{ ui_mark(1) }} **+** | Adds the same kind as the selected row: a State on a State, a Part on a Part, Materials on Materials or a Material. On a Product, or with nothing selected, it opens the **Add Variant Item** menu. |
+| {{ ui_mark(2) }} **−** | Deletes the selected row. |
+| {{ ui_mark(3) }} **▲ / ▼** | Moves the selected row up or down among its siblings. |
+| {{ ui_mark(4) }} **chevron** | Folds a row open or shut. |
 
 The **Add Variant Item** menu names each choice outright: **Add Product**, **Add State**, **Add Part**, and **Add Materials**.
 

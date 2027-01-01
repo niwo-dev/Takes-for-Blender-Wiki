@@ -88,6 +88,10 @@ Name templates for everything the addon creates — actions, slots, takes, varia
 
 They use [Smart Output tokens](../features/smart_output.md). Every field has a **Build Syntax** button that opens the token builder.
 
+The page groups the templates: **Actions**{{ ui_mark(1) }}, slots{{ ui_mark(2) }}, **Takes**{{ ui_mark(3) }}, **Variants**{{ ui_mark(4) }} and **Presets**{{ ui_mark(5) }}.
+
+{{ ui_view('prefs-workflow-syntax', 700, marks=[('Actions', 'Syntax'), 'Slots - Global', 'Takes', 'Variants', 'Presets']) }}
+
 ??? info "Editing a template is safe"
     Templates are always editable. Links are identity-based, so changing a
     template cannot break existing slot links. The separator character itself
@@ -188,11 +192,13 @@ Names for takes, variants and saved presets.
 
 The token registry. Your [Custom Tokens](../features/custom_tokens.md) live here.
 
+{{ ui_view('prefs-workflow-token', 700, marks=['Select', 'Custom Tokens', 'Built-in Tokens (reference)']) }}
+
 | Area | Holds |
 |------|-------|
-| **Preset row** | Saved sets of your tokens. |
-| **Custom Tokens** | Your own tokens, in categories. |
-| **Built-in Tokens (reference)** | Every shipped token, read-only. |
+| {{ ui_mark(1) }} **Preset row** | Saved sets of your tokens. |
+| {{ ui_mark(2) }} **Custom Tokens** | Your own tokens, in categories. |
+| {{ ui_mark(3) }} **Built-in Tokens (reference)** | Every shipped token, read-only. |
 
 ??? info "Working in the registry"
     Presets store your custom tokens across the Project, Local, Shared and Add-on

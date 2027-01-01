@@ -16,6 +16,10 @@ When you want one click to render every View Layer, each with its own camera, wo
 ## :material-folder-cog: Setup Smart Output
 
 ### 1. Define Output Pattern
+The Output panel has a **Folder** field{{ ui_mark(1) }} and a **File Name** field{{ ui_mark(2) }}. Below the field, it previews the real name{{ ui_mark(3) }}. The picture shows a shorter pattern than the one you set here.
+
+{{ ui_view('output-lesson', 560, marks=['//renders/', '[scene][sep][view_layer][sep][take][sep]####.[file_format]', 'Scene_ViewLayer_001_Take_001_0001.png']) }}
+
 1. Go to **Properties > Output**.
 2. Enable **Smart Output**.
 3. Set the Folder:
@@ -43,6 +47,8 @@ When you want one click to render every View Layer, each with its own camera, wo
 3. Set **Render Mode** to *In Blender — you wait*.
 4. Pick a scope row, for example *Selected Layers → This Scene*.
 
+{{ ui_howto('first-batch-render') }}
+
 Blender works through the queue in tree order and saves each result to its Smart Output path. Diff State switches off while it runs, and the states that were on come back afterwards.
 
 ??? info "What the queue does for each View Layer"
@@ -57,6 +63,8 @@ Blender works through the queue in tree order and saves each result to its Smart
 1. Open the same render menu.
 2. Switch **Render Mode** to *In Background — keep working*.
 3. Pick a scope row.
+
+{{ ui_howto('render-menu-background') }}
 
 Blender stays interactive while the renders run. Tree thumbnails update as each View Layer finishes.
 
@@ -98,7 +106,7 @@ With the patterns above, you get one folder per scene and View Layer.
     Sound Folder at your own `.wav` files.
 
 ??? tip "Preview Before Render"
-    ++alt++-click the render toggle at the far right of a View Layer's row in the
+    ++alt++-click the render toggle just left of the **⋮** in a View Layer's row in the
     Takes Tree — the camera icon that enables or disables the layer for
     rendering. It shows that layer's last rendered output without re-rendering.
 

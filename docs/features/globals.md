@@ -12,15 +12,17 @@ The **Globals** panel is the project-wide control centre. It holds the preset li
 
 ## :material-shape: Modes
 
-The header has a row of mode buttons. Each switches the panel body to a different view:
+The menu button at the right of the top row lists the modes under **Globals**. Each switches the panel body to a different view:
+
+{{ ui_view('editor-globals-menu-one-take', marks=['Presets', 'Variant', 'Rules', 'Tags', 'Prompts']) }}
 
 | Mode | Icon | Shows |
 |------|------|-------|
-| **Presets** | preset | Overview of 8 preset categories. |
-| **Variant** | UV-sync | The [Variant Switch](variant_switch.md) tree. |
-| **Rules** | gear (system) | Automation [rules](rules.md). |
-| **Tags** | colour mod | The full [tag](tags.md) library. |
-| **Prompts** | text | The assistant's saved [prompts](prompts.md). |
+| {{ ui_mark(1) }} **Presets** | preset | Overview of 8 preset categories. |
+| {{ ui_mark(2) }} **Variant** | UV-sync | The [Variant Switch](variant_switch.md) tree. |
+| {{ ui_mark(3) }} **Rules** | gear (system) | Automation [rules](rules.md). |
+| {{ ui_mark(4) }} **Tags** | colour mod | The full [tag](tags.md) library. |
+| {{ ui_mark(5) }} **Prompts** | text | The assistant's saved [prompts](prompts.md). |
 
 ??? question "Looking for the Rest Action?"
     It is not in this panel. The **Rest Action** picker sits in the header of the
@@ -29,11 +31,13 @@ The header has a row of mode buttons. Each switches the panel body to a differen
 
 ## :material-palette-swatch: Presets Mode
 
-Eight preset rows, each with its current assignment, dirty indicator and revert button:
+Eight preset rows, each with its current assignment{{ ui_mark(1) }}, dirty indicator{{ ui_mark(2) }} and revert button{{ ui_mark(3) }}:
 
 Render • Output • File Output • View Layer • Color Management • Camera • World • Material
 
-Click any preset to open its picker. Click the **X** at the end of a row to clear it. See [Render Presets](render_presets.md).
+Click any preset to open its picker. Click the **X**{{ ui_mark(4) }} at the end of a row to clear it. See [Render Presets](render_presets.md).
+
+{{ ui_view('globals-presets-assigned', 460, marks=[('Preview', 'Render'), ('tks.update_render_preset', 'Output'), ('tks.revert_to_preset', 'File Output'), ('tks.select_preset', 'View Layer')]) }}
 
 ??? note "Where's Bookmark?"
     The ninth preset category, **Bookmark**, is deliberately not part of this

@@ -25,12 +25,14 @@ Press ++n++ in the sequencer and open the **Takes** tab.
 
 It names the take this frame stands for, and — when they differ — the one you are actually looking at.
 
+{{ ui_view('sequencer-takes-came-from', 300, marks=['Scene Follow', 'Renders', 'Came from: Shot · ViewLayer']) }}
+
 | Row | Meaning |
 |-----|---------|
-| **Timeline** | The same mode button the [navigation header](../interface/navigation_panel.md) carries, so you can reach it without leaving the sequencer. Click it to switch the timeline on or off, ++shift++ + click it to pick a mode, ++alt++ + click it for the settings behind them. |
-| **Renders** | The take the strip under the playhead represents: what this frame will render as. |
+| {{ ui_mark(1) }} **Timeline** | The same mode button the [navigation header](../interface/navigation_panel.md) carries, so you can reach it without leaving the sequencer. Click it to switch the timeline on or off, ++shift++ + click it to pick a mode, ++alt++ + click it for the settings behind them. |
+| {{ ui_mark(2) }} **Renders** | The take the strip under the playhead represents: what this frame will render as. |
 | **Showing** | The take applied right now. It appears only when it differs from **Renders**. |
-| **Came from** | Returns you to the scene and view layer you were taken from — see [Going back](#going-back). |
+| {{ ui_mark(3) }} **Came from** | Returns you to the scene and view layer you were taken from — see [Going back](#going-back). |
 
 ??? info "When there is nothing to follow"
     The panel says so: *"Playhead following is off"*, *"No scene strip under the

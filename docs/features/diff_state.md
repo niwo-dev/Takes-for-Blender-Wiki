@@ -36,13 +36,15 @@ under [Preferences](#preferences).
 Click the **Diff State** button to switch it on or off. ++shift++ + click
 opens a small menu: one row per state, then a line, then **Show All States**.
 
+{{ ui_view('diff-state-menu-one-take', marks=['Drift State', 'Take State', 'Parent State', 'Rest State', 'Show All States']) }}
+
 | Choice | What the viewport shows |
 |---|---|
-| **Take State** | Only objects this take keys |
-| **Parent State** | Only objects a tier above keys |
-| **Rest State** | Only objects with keys in the Rest action |
-| **Drift State** | Only objects that drifted from the Rest State |
-| **Show All States** | All four states at once, Rest State included |
+| {{ ui_mark(1) }} **Drift State** | Only objects that drifted from the Rest State |
+| {{ ui_mark(2) }} **Take State** | Only objects this take keys |
+| {{ ui_mark(3) }} **Parent State** | Only objects a tier above keys |
+| {{ ui_mark(4) }} **Rest State** | Only objects with keys in the Rest action |
+| {{ ui_mark(5) }} **Show All States** | All four states at once, Rest State included |
 
 The rows are exclusive: picking one is the whole decision, and the others
 switch off. Switched back on, the mode comes back in the choice you last had.

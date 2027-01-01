@@ -252,11 +252,17 @@ A warning in the Navigation panel lists every broken reference, and repairs them
 
 This is the other half of a broken assignment: nothing is assigned *anywhere*, and the scene has no camera or world to fall back on.
 
-The Navigation panel says so and gives you two chips to fix it on the spot.
+The Navigation panel says so, in a warning row. Its **▾** menu fixes it on the spot. The camera row also has a **+** button.
 
-**▾** — *Assign Camera* / *Assign World* — opens a search popup and writes your pick to the adopt tier.
+**Reapply Inherited Camera**{{ ui_mark(1) }} puts back the camera it had. It is greyed when there is none.
 
-**+** — *New Camera* / *New World* — creates one, assigns it, and, for a camera, aligns it to your current view.
+**Select Existing Camera…**{{ ui_mark(2) }} opens a search popup, *Assign Camera*. Your pick goes to the adopt tier.
+
+**New Camera**{{ ui_mark(3) }} creates one, assigns it, and aligns it to your current view. **+** does the same.
+
+{{ ui_view('camera-needed-menu-one-take', marks=['Reapply Inherited Camera', 'Select Existing Camera...', 'New Camera']) }}
+
+The world row's menu offers the same three for worlds: **Reapply Inherited World**, **Select Existing World…** and **New World**.
 
 ??? info "Which tier the chips write to"
     Not fixed. It follows the **Adopt To** setting for cameras and worlds under
@@ -288,4 +294,8 @@ Changed the camera or world in Blender's own UI? The drift row then also offers 
 
 On a narrow panel the row icons collapse behind one **overflow** dot.
 
-Click it to open the editor for a property. ++alt++-click clears **everything** for that property at that tier — the value, its rule, and its preset slot together.
+Click it to open the editor for a property. The title names the row you clicked{{ ui_mark(1) }}. The list holds the properties, and a bright one is set at this tier{{ ui_mark(2) }}. The picked property's editor stands on the right{{ ui_mark(3) }}.
+
+++alt++-click an icon in the list{{ ui_mark(4) }} to clear **everything** for that property at that tier — the value, its rule, and its preset slot together.
+
+{{ ui_view('overflow-popover-example', marks=['View Layer: Detail', 'Action', "Camera Override for 'Detail'", ('tks.overflow_icon_click', 'World')]) }}

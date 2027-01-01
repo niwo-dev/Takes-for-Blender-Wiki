@@ -33,11 +33,13 @@ The row holds the storage menu, storage icon, name, **+**, pencil, Text Editor b
 
 These buttons sit in the Prompts list of the Globals tab, and in the prompt fields of a level's popover.
 
+{{ ui_view('globals-prompts-saved', 460, marks=[('tks.prompt_toggle_expand', 'General'), ('tks.prompt_edit_text', 'Product Shot'), ('tks.prompt_delete', 'Prompt:')]) }}
+
 | Button | Where | What it does |
 |--------|-------|--------------|
-| **{{ op('tks.prompt_toggle_expand').bl_label }}** (chevron, down or right arrow) | Kind header in the list | Opens or closes that kind. ++shift++, ++ctrl++ or ++alt++ + click does every kind. |
-| **{{ op('tks.prompt_edit_text').bl_label }}** (Text Editor icon) | Row box, list row, right-click menu | Opens the prompt text in a Text Editor window. |
-| **X** (**{{ op('tks.prompt_delete').bl_label }}**) | Row box | Deletes the selected prompt after a confirmation. |
+| {{ ui_mark(1) }} **{{ op('tks.prompt_toggle_expand').bl_label }}** (chevron, down or right arrow) | Kind header in the list | Opens or closes that kind. ++shift++, ++ctrl++ or ++alt++ + click does every kind. |
+| {{ ui_mark(2) }} **{{ op('tks.prompt_edit_text').bl_label }}** (Text Editor icon) | Row box, list row, right-click menu | Opens the prompt text in a Text Editor window. |
+| {{ ui_mark(3) }} **X** (**{{ op('tks.prompt_delete').bl_label }}**) | Row box | Deletes the selected prompt after a confirmation. |
 | **-** (minus) | Sidebar next to the list | Same as **X**, for the selected prompt. |
 | **Move to** (**{{ op('tks.prompt_move').bl_label }}**) | Right-click menu of a prompt row | Lists **Addon**, **Project**, **Shared** and **Local**. Click one to move the file there. A place you have not set up is greyed out. |
 | Prompt name, or **-** when empty (**{{ op('tks.prompt_search').bl_label }}**) | Prompt fields of a level's popover | Click it to search the saved prompts of that kind and pick one. |

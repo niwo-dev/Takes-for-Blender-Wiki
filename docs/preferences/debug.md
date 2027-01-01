@@ -8,9 +8,11 @@ icon: material/bug
 
 ## :material-lifebuoy: Support { #support }
 
-The **Support** sub-tab opens first. Press **Report a Problem…** to send us what happened, step by step. **Help** → **Report a Problem…** in Blender's top bar does the same.
+The **Support** sub-tab opens first. Press **Report a Problem…** {{ ui_mark(1) }} to send us what happened, step by step. **Help** → **Report a Problem…** in Blender's top bar does the same.
 
-A box above the button lists the steps of the report. While a report is open, a box under the button says where it opened.
+A box above the button lists the steps of the report{{ ui_mark(2) }}. While a report is open, a box under the button says where it opened.
+
+{{ ui_view('prefs-debug-support', 700, marks=['Report a Problem…', 'Something not working? Send a report to the developer.', 'Ask to Report Problems', '30']) }}
 
 Nothing is sent until you press Send in your mail program. Reports go only to support@niwo.eu.
 
@@ -24,8 +26,8 @@ The problem notice in the System warnings has a shorter way: **Send…**. It ope
 | Setting | What it does |
 |---------|--------------|
 | **Report a Problem…** | Opens the problem report: three questions, the topic, a recording of the problem, a look for crash logs, the files, then the email. |
-| **{{ pref('ask_report_on_trouble').label }}** | Shows a problem notice in the System warnings when Takes noticed a crash, a Blender that did not close normally, or errors of its own. It asks once. The notice never opens a report by itself. |
-| **{{ pref('sent_reports_keep_days').label }}** | How many days a copy of a sent report stays in **Sent Reports**. The default is 30, from 1 to 365. At most 20 reports are kept. |
+| {{ ui_mark(3) }} **{{ pref('ask_report_on_trouble').label }}** | Shows a problem notice in the System warnings when Takes noticed a crash, a Blender that did not close normally, or errors of its own. It asks once. The notice never opens a report by itself. |
+| {{ ui_mark(4) }} **{{ pref('sent_reports_keep_days').label }}** | How many days a copy of a sent report stays in **Sent Reports**. The default is 30, from 1 to 365. At most 20 reports are kept. |
 
 While you check the files, each one has a tick box beside its name. Untick a file to leave it out of the report. When the problem notice asks you once, **Turn On** shows it from then on and **No Thanks** leaves it off. **{{ pref('ask_report_on_trouble').label }}** changes that later.
 
@@ -115,7 +117,7 @@ Expand a topic's chevron to reach its subtopics. **All Topics** and **All Subtop
 
 ## :material-text-box-search: Debug-Log Monitor
 
-The **Debug Console** button in the navigation panel's monitor switcher ([Process Monitor](../features/process_monitor.md)) shows a live monitor. It reads the log into a scrollable list, so you can watch events without leaving Blender.
+**Debug Console**, under **Monitoring** in the panel drop-down ([Process Monitor](../features/process_monitor.md)), shows a live monitor. It reads the log into a scrollable list, so you can watch events without leaving Blender.
 
 | Button | What it does |
 | -------- | -------------- |
@@ -148,8 +150,8 @@ Each strategy row carries an **[i]** icon. Hover it and the tooltip, **{{ op('tk
 
 ??? info "Undo Monitor"
     The Undo Monitor lists one undo press as a tape of steps, so a press can
-    be read instead of guessed at. Open it with the last button of the navigation
-    panel's monitor switcher ([Process Monitor](../features/process_monitor.md)).
+    be read instead of guessed at. Pick it under **Monitoring** in the panel
+    drop-down ([Process Monitor](../features/process_monitor.md)).
 
     | Button | What it does |
     |---|---|

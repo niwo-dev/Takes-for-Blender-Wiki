@@ -10,10 +10,11 @@
  *    opens that section in a pop-up over the dimmed, blurred page, and so does
  *    a click on the title text of any h2-h6. It shows a copy of the section;
  *    the copy cannot carry some things (a diagram lives in a closed shadow
- *    root, a frame or video does not survive cloning), so those real elements
- *    move into the pop-up for as long as it is open and a same-sized
- *    placeholder keeps their place on the page. Everything else stays put. Esc,
- *    a click outside or the close button end it, and the elements go home.
+ *    root, a frame or video does not survive cloning, a player loses its
+ *    listeners), so those real elements move into the pop-up for as long as it
+ *    is open and a same-sized placeholder keeps their place on the page.
+ *    Everything else stays put. Esc, a click outside or the close button end
+ *    it, and the elements go home.
  *    In-page jumps and instant navigation to another page never open it.
  *  - A soft accent band over the section, then faded out by itself. It starts
  *    the moment the pop-up closes (or at once for a jump, which has no pop-up).
@@ -60,7 +61,8 @@
     "pre:not(.highlight pre), " +
     "iframe, video, audio, " +   // loaded content: a copy would reload or lose its state
     "canvas, " +                 // drawn pixels are not part of the markup
-    "object, embed";             // plug-in content, same as a frame
+    "object, embed, " +          // plug-in content, same as a frame
+    "[data-tks-move]";           // a script's listeners live on the one node
   var HOLD = "tks-focus-hold";      // the placeholder that keeps a moved element's place
   var CLOSE_ICON =
     '<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20">' +

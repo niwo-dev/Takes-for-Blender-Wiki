@@ -11,12 +11,167 @@ reference live addon values:
 
 Lookups raise a `MacroError` when an identifier isn't in the manifest, which
 makes drift a hard build failure.
+
+`{{ ui_view(...) }}` puts a copy of the add-on's UI into a page, from a file
+below `docs/assets/ui/`: a still picture, or with `marks=[...]` a tour that
+leaves a number on each named part. `{{ ui_mark(n) }}` puts that number into
+the text. `{{ ui_howto(name) }}` puts an animated how-to there, from the same
+folder. A missing file fails the build too. A number belongs to the marked copy
+of its section, the part from one heading to the next; a section whose numbers
+do not match its marked copy fails the build.
 """
 
+import hashlib
 import json
+import re
+from bisect import bisect_right
 from pathlib import Path
 
+from mkdocs.utils import get_relative_url
+
 MANIFEST_PATH = Path("docs/_data/ui_manifest.json")
+UI_DIR = Path("docs/assets/ui")
+
+# the number in the text; the numbers on a copy carry a second class
+TEXT_MARK = '<span class="ui-mark" tabindex="0" data-ui-mark="'
+FENCE = re.compile(r"\s*(`{3,}|~{3,})")
+# indented too: a heading inside an admonition is one in the page
+HEADING = re.compile(r"\s*#{1,6}\s+(.*?)\s*(?:\{[^}]*\})?\s*$")
+
+
+def ui_view_file(name, width=None, opened=None, *, marks=None):
+    """The file of a UI copy. The export that writes the copies calls this too,
+    so the naming rule stands here only."""
+    parts = [name]
+    if width:
+        parts.append(f"w{width}")
+    if opened:
+        parts.append(f"open-{opened}")
+    if marks is not None:
+        parts.append("marks-" + _short_hash(json.dumps(marks)))
+    return UI_DIR / (".".join(parts) + ".html")
+
+
+def ui_howto_file(name):
+    """The file of the how-to `name`; the export calls this too."""
+    return UI_DIR / f"{name}.howto.html"
+
+
+def _short_hash(text):
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:8]
+
+
+def _missing_copy(path):
+    return (f"UI copy: {path.as_posix()} is missing. Make it in the WikiShot "
+            f"repo: python dev/scripts/build_wiki_view.py --wiki <this wiki's "
+            f"folder>")
+
+
+def _version(path):
+    """A hash in the address of a file, so that a browser takes a new one."""
+    # of the text, not the bytes: a checkout may change the line ends
+    return _short_hash(path.read_text(encoding="utf-8"))
+
+
+def _asset(env, name):
+    """The address of a file beside the copies as the current page reaches it."""
+    path = UI_DIR / name
+    if not path.is_file():
+        raise FileNotFoundError(_missing_copy(path))
+    href = get_relative_url(path.relative_to("docs").as_posix(), env.page.url)
+    return f"{href}?v={_version(path)}"
+
+
+def ui_start_link(stylesheet):
+    """The tag the start page loads the file `stylesheet` with. That page is at
+    the site root and the built wiki below `wiki/`."""
+    href = Path("wiki", UI_DIR.relative_to("docs"), stylesheet.name).as_posix()
+    return f'<link rel="stylesheet" href="{href}?v={_version(stylesheet)}">'
+
+
+def _ui_page(env):
+    """What the page being rendered has asked of the UI macros so far."""
+    state = getattr(env, "ui_state", None)
+    if state is None or state["page"] is not env.page:
+        state = env.ui_state = {"page": env.page, "linked": False,
+                                "played": False, "marked": []}
+    return state
+
+
+def _copy(env, path, moves):
+    """The copy in the file `path` with what the page still lacks of it: the
+    stylesheet and, for one that `moves`, the player."""
+    if not path.is_file():
+        raise FileNotFoundError(_missing_copy(path))
+    out = path.read_text(encoding="utf-8").strip()
+    page = _ui_page(env)
+    if not page["linked"]:
+        page["linked"] = True
+        href = _asset(env, "kit.css")
+        out = f'<link rel="stylesheet" href="{href}">{out}'
+    if moves and not page["played"]:
+        page["played"] = True
+        # after the copy, which the script looks for when it runs
+        out += f'<script src="{_asset(env, "player.js")}"></script>'
+    return out
+
+
+def _headings(markdown):
+    """``(start, title)`` of every section of a page; the first is the text
+    before the first heading."""
+    out, at, fence = [(0, "")], 0, None
+    for line in markdown.splitlines(keepends=True):
+        found = FENCE.match(line)
+        if fence:
+            if found and found[1].startswith(fence):
+                fence = None
+        elif found:
+            fence = found[1]
+        elif heading := HEADING.match(line):
+            out.append((at, heading[1]))
+        at += len(line)
+    return out
+
+
+def _wrong(numbers, copies):
+    """What is wrong with a section of these numbers in the text and these
+    marked copies, each given by its count of parts; None when they match."""
+    if len(copies) > 1:
+        return "only one marked copy to a section"
+    if not copies:
+        return "ui_mark but no marked copy (ui_view with marks)"
+    parts = set(range(1, copies[0] + 1))
+    if numbers - parts:
+        return (f"ui_mark({min(numbers - parts)}), but the marked copy has "
+                f"{copies[0]} parts")
+    if parts - numbers:
+        return f"no ui_mark for part {min(parts - numbers)} of the copy"
+    return None
+
+
+def on_post_page_macros(env):
+    """Fail the build when the numbers in a section's text and on its marked
+    copy do not match; only here has the whole page been rendered."""
+    markdown = env.markdown
+    headings = _headings(markdown)
+    starts = [start for start, _ in headings]
+
+    def section(at):
+        return bisect_right(starts, at) - 1
+
+    numbers, copies, at = {}, {}, 0
+    # the copies stand in the page in the order their macros ran
+    for out, parts in _ui_page(env)["marked"]:
+        at = markdown.index(out, at)
+        copies.setdefault(section(at), []).append(parts)
+        at += len(out)
+    for found in re.finditer(re.escape(TEXT_MARK) + r"(\d+)", markdown):
+        numbers.setdefault(section(found.start()), set()).add(int(found[1]))
+    for k in sorted(numbers.keys() | copies.keys()):
+        wrong = _wrong(numbers.get(k, set()), copies.get(k, []))
+        if wrong:
+            raise ValueError(
+                f"{env.page.url}, section '{headings[k][1]}': {wrong}")
 
 
 def define_env(env):
@@ -121,6 +276,29 @@ def define_env(env):
             seen.add(chord)
             parts.append(f"++{chord}++")
         return separator.join(parts)
+
+    @env.macro
+    def ui_view(name, width=None, opened=None, *, marks=None):
+        """A copy of the UI: the data set or area `name`, its panel `width`
+        pixels wide, with the menu of the data set `opened` open; `marks`
+        names the parts of a tour. On one line, so Markdown leaves it whole."""
+        path = ui_view_file(name, width, opened, marks=marks)
+        out = _copy(env, path, marks is not None)
+        if marks is not None:
+            _ui_page(env)["marked"].append((out, len(marks)))
+        return out
+
+    @env.macro
+    def ui_howto(name):
+        """The animated how-to `name`; it plays when it comes into view. On
+        one line, so Markdown leaves it whole."""
+        return _copy(env, ui_howto_file(name), True)
+
+    @env.macro
+    def ui_mark(number):
+        """The number of a part of its section's marked copy, for the text."""
+        return (f'<span class="tks-replica is-inline" data-search-exclude>'
+                f'{TEXT_MARK}{number}">{number}</span></span>')
 
     @env.macro
     def addon():

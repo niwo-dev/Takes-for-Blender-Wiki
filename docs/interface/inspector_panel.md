@@ -10,15 +10,20 @@ The Inspector lists the objects the cascade manages, with their actions, slots a
 
 ## :material-toggle-switch: Watchlist and Slotted Actions { #watchlist-vs-channels }
 
-The Inspector has two pages. **Watchlist** shows managed objects with their animated parts. **Slotted Actions** shows the action and slot of the scene, the world and the active object.
+The Watchlist stays on top and shows managed objects{{ ui_mark(1) }}. The buttons under it pick a view{{ ui_mark(2) }}: **Channels**, **Animation** or **Actions & Slots**. **Animation** shows the action and slot of the active object{{ ui_mark(3) }}, the scene{{ ui_mark(4) }} and the world{{ ui_mark(5) }}.
 
-??? info "What each page gives you"
-    Most of this page covers the Watchlist. Pick a page with the two icon buttons in the header.
+{{ ui_view('inspector-animation', 600, marks=['Watchlist', 'tks_inspector_content', 'Active Object: Cube', 'Scene: Scene', 'World: World']) }}
 
-    | Page | What it shows |
+??? info "What each view gives you"
+    Most of this page covers the Watchlist. Pick a view with the three buttons under it.
+
+    | View | What it shows |
     |------|---------------|
-    | **Watchlist** (default) | Managed and pinned objects, each with its animated parts as child rows. A part shows its keyframable values under the list, with a bookmark preset box and **Channel Tools** — see [Part Values](#channels-mode). The Swap List sits here too — see [Swap List](#swap-list). |
-    | **Slotted Actions** | The Scene, World and Active Object sections, each with its action and slot rows. |
+    | **Channels** (default) | A selected part's keyframable values, with a bookmark preset box and **Channel Tools** — see [Part Values](#channels-mode). The Swap List sits here too — see [Swap List](#swap-list). |
+    | **Animation** | The Active Object, Scene and World sections, each with its action and slot rows. |
+    | **Actions & Slots** | The Actions and Slots lists — see [Actions & Slots](#actions-slots). |
+
+    Above all three, the Watchlist lists managed and pinned objects, each with its animated parts as child rows.
 
 The switch time badge on the action row gives the full time of the last view layer switch, with the add-on's share in brackets, such as "365ms (190ms)". It reads the same with the step row open or closed. In a narrow row it shows the full time alone.
 
@@ -48,11 +53,13 @@ A **pinned** object keeps its own action instead. Click the **pin icon** on a ro
 
 The watchlist shows every object relevant to the current View Layer.
 
-Click a name to select it in the viewport. Click a part row to see its values under the list. Click an icon on a folded row to manage that datablock.
+Click a name{{ ui_mark(1) }} to select it in the viewport. Click a part row{{ ui_mark(3) }} to see its values under the list. Click an icon on a folded row to manage that datablock.
 
-The arrow at the left of an object row folds it open or closed. **{{ op('tks.inspector_tree_fold').bl_label }}** is that arrow. Open, the row lists its animated parts with their key counts. Closed, it shows their icons. ++shift++ + click folds every row the same way.
+The arrow at the left of an object row{{ ui_mark(2) }} folds it open or closed. **{{ op('tks.inspector_tree_fold').bl_label }}** is that arrow. Open, the row lists its animated parts with their key counts. Closed, it shows their icons. ++shift++ + click folds every row the same way.
 
-The row menu beside the list is greyed out until you select a row. The same goes for the menus of the Actions and Slots lists.
+The row menu beside the list{{ ui_mark(4) }} is greyed out until you select a row. The same goes for the menus of the Actions and Slots lists.
+
+{{ ui_view('inspector-part', 600, marks=[('Cube', 'Watchlist'), 'tks.inspector_tree_fold', ('Object', '4 / 4'), 'TKS_MT_inspector_tree_row_menu']) }}
 
 ??? info "The columns"
     | Column | Description |
@@ -78,9 +85,11 @@ A **bright** icon has an action, a **dimmed** one has none. Click an icon to ope
 
 ## :material-play-box-multiple: Actions & Slots
 
-Select an object to see its actions and slots in the lower section.
+Select an object, then pick **Actions & Slots** under the Watchlist{{ ui_mark(1) }}.
 
-The **Actions** list holds every action referencing it. The **Slots** list holds the slots inside the active action. Double-click a name to rename it.
+The **Actions** list holds every action referencing it{{ ui_mark(2) }}. The **Slots** list holds the slots inside the active action{{ ui_mark(3) }}. Double-click a name to rename it.
+
+{{ ui_view('inspector-lists', 600, marks=['tks_inspector_content', ('CubeAction', 'Actions'), ('Cube', 'Slots (CubeAction)')]) }}
 
 ### :material-plus-box: Creating & Removing Actions
 
@@ -312,7 +321,7 @@ Each override takes the place of its linked object in your collections, and the 
 
 Select a part row in the Watchlist (see [Watchlist and Slotted Actions](#watchlist-vs-channels)) and the Inspector becomes a keyframing surface. It lists every animatable **property** of that part.
 
-In the [navigation pie](../features/pie_menus.md#navigation-pie-slot-actions), the **Watchlist** and **Channels** slots open the Watchlist page and **Slotted Mode** opens Slotted Actions.
+In the [navigation pie](../features/pie_menus.md#navigation-pie-slot-actions), the **Watchlist** and **Channels** slots open the **Channels** view and **Animation** opens the **Animation** view.
 
 ### :material-format-list-text: What the view is made of
 
@@ -338,6 +347,10 @@ Top to bottom: the bookmark preset box, one tool row, then the property groups. 
 ### :material-tools: Channel Tools { #channel-tools }
 
 Press the wrench and screwdriver button in the tool row. A pop-over opens and stays open while you work in it.
+
+In it you step the frame{{ ui_mark(1) }} and show only keyed channels{{ ui_mark(2) }}. You keep bookmarks listed{{ ui_mark(3) }}, add a material swap{{ ui_mark(4) }} and delete keys{{ ui_mark(5) }}.
+
+{{ ui_view('channel-tools-pop-channels-tools', marks=['1', 'Only Keyed on This Frame', 'Show Bookmarks Without Keys', 'Add Material Swap', 'Delete Keys']) }}
 
 ??? info "What the pop-over holds"
     | Control | What it does |

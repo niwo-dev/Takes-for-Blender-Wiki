@@ -67,7 +67,9 @@ A default preset is the one a file starts with when it has not picked one of its
 
 Everything day-to-day happens on the preset row itself.
 
-Click the field to search and assign. The **X** clears it. The **pencil** renames or moves it.
+Click the field{{ ui_mark(1) }} to search and assign. The **X**{{ ui_mark(2) }} clears it. The **pencil**{{ ui_mark(3) }} renames or moves it.
+
+{{ ui_view('render-presets-saved', 460, marks=['Preview', 'tks.select_preset', 'tks.edit_render_preset']) }}
 
 ??? info "Every button on the preset row"
     | Task | How |

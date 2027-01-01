@@ -16,27 +16,29 @@ In Blender, choose **File → New → General**. You get the default cube, camer
 
 ## 2. Open the Takes tab
 
-Press ++n++ in the 3D Viewport and click the **Takes** tab. The sidebar starts on **Inspector**. Open that menu at the top right and pick **Context**. The tree shows your scene and its View Layer.
+Press ++n++ in the 3D Viewport and click the **Takes** tab. The sidebar starts on **Inspector**. Open that menu at the top right and pick **Context**.
 
-![sidebar open on the Takes tab, tree visible](../assets/shots/getting-started_first-take_takes-panel.png)
+The tree shows your scene{{ ui_mark(1) }} and its View Layer{{ ui_mark(2) }}. The **+** button{{ ui_mark(3) }} adds new things. The camera icon{{ ui_mark(4) }} gives that row a camera.
+
+{{ ui_view('context-auto-fresh-tree', 600, marks=['Scene', 'ViewLayer', 'TKS_MT_FullAddMenu', ('tks.vl_camera_popover', 'ViewLayer')]) }}
 
 ## 3. Add your first take
 
-Click the **ViewLayer** row, then the **+** button beside the tree. **Take_001** appears under the layer, already live.
+Click the **ViewLayer** row, then the **+** button beside the tree. Choose **{{ menu('TKS_MT_AddTakeSubmenu').bl_label }} → Empty Take**. **Take_001** appears under the layer, already live.
 
-![tree with Take_001 under ViewLayer, highlighted as active](../assets/shots/getting-started_first-take_first-take-row.png)
+{{ ui_howto('first-take-add') }}
 
 ## 4. Give it the default camera
 
-Click the camera icon on the take's row and pick **Camera** from the menu.
+Click the camera icon on the **Take_001** row and pick **Camera** from the menu. The icon turns bright: the take now has its own camera.
 
-<div class="tks-shot" data-shot="getting-started_first-take_camera-menu">camera menu on the take row, Camera entry</div>
+{{ ui_howto('first-take-camera') }}
 
 ## 5. Add a second take
 
-Click **+** again. **Take_002** appears and is now the live take.
+Click **+** again, then choose **{{ menu('TKS_MT_AddTakeSubmenu').bl_label }} → Empty Take**. **Take_002** appears and is now the live take.
 
-![tree with two takes, Take_002 active](../assets/shots/getting-started_first-take_two-takes.png)
+{{ ui_howto('first-take-second') }}
 
 ## 6. Frame a new angle
 
@@ -46,15 +48,15 @@ Orbit the viewport with the middle mouse button until you see the cube from a di
 
 ## 7. Create a camera for this angle
 
-Click the camera icon on the **ViewLayer** row and choose **New Camera**. The view snaps into the new camera — **Take_002** has no camera of its own, so it uses the layer's.
+Click the camera icon on the **ViewLayer** row and choose **New Camera**. The icon turns bright, and the view snaps into the new camera. **Take_002** has no camera of its own, so it uses the layer's.
 
-<div class="tks-shot" data-shot="getting-started_first-take_new-camera">New Camera entry in the layer's camera menu</div>
+{{ ui_howto('first-take-new-camera') }}
 
 ## 8. Flip between your takes
 
-Click **Take_001** — the viewport jumps to the first framing. Click **Take_002** — back to the new one.
+Click the box left of **Take_001** — the viewport jumps to the first framing. Click the box left of **Take_002** — back to the new one.
 
-<div class="tks-shot" data-shot="getting-started_first-take_flip-compare">side-by-side of the two framings while flipping takes</div>
+{{ ui_howto('first-take-flip') }}
 
 ## Done
 

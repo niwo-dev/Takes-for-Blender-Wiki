@@ -10,26 +10,24 @@ Open it when the viewport stutters, a switch feels slow, or a problem report nee
 
 ## :material-map-marker: Where to Find It
 
-The panel is hidden by default. ++alt++-click the **gear** icon in the Navigation panel header to show it.
+Monitoring is hidden by default. Switch on **{{ pref('show_monitoring').label }}** under **Preferences → Takes for Blender → Interface → Panels**.
 
-A plain click on the gear opens addon preferences instead. ++alt++-click it again to hide the panel.
+Then open the panel drop-down, point at **Monitoring** and pick a view. Switch the setting off to hide it again.
 
-Its header carries a four-button switcher for choosing which view you see.
+**Settings** in the same drop-down opens the add-on preferences.
 
 ??? info "The four views"
     | View | Icon | Shows |
     |------|------|-------|
     | **Process Monitor** | F-curve | The live process tree — this page. |
     | **Debug Console** | Console | Recent log lines, filtered by *Preferences > Developer > Topics*. |
-    | **View Layer Switch Profiler** | Time | Per-step timing for the most recent View Layer switch. |
+    | **VL Switch Profiler** | Time | Per-step timing for the most recent View Layer switch. |
     | **Undo Monitor** | Recover | Every step the add-on takes around a Ctrl+Z, in order. See [Undo-Redo](../preferences/debug.md#undo-redo). |
 
     The **View Layer Switch Profiler** splits Blender's own recalculation after the switch into **Per Object** and **Per Modifier** groups, with a row for the layer build and count rows for the objects updated. A **Re-warm** group reports the last background re-warm: the layers warmed, the time per layer, and how the run ended.
 
-    The gear shows the **Process Monitor** and **Debug Console** — they are the same
-    panel in two modes. The **View Layer Switch Profiler** and the **Undo Monitor** are
-    separate panels, reached from the switcher. The switcher is mirrored in their
-    headers, so you can hop between all four once any one of them is open.
+    One **Monitoring** panel draws all four views. Pick another one in the panel
+    drop-down, and it replaces the open view.
 
     **Which one you want.** Viewport stuttering during scrub: the Process Monitor.
     A slow View Layer switch: the Profiler. A log by hand: turn on
@@ -71,7 +69,9 @@ Use it to silence a whole subsystem without restarting Blender. Switch it back o
 
 Every click flips live state — no restart needed.
 
-Click a single row for one process, a group's master switch for the whole bucket, or a chevron to fold a group.
+Click a single row{{ ui_mark(1) }} for one process, a group's master switch{{ ui_mark(2) }} for the whole bucket, or a chevron{{ ui_mark(3) }} to fold a group.
+
+{{ ui_view('monitoring-process', 600, marks=['Adoption Card Stand-Down', ('tks.pm_toggle_feature', 'Core'), ('tks.pm_toggle_group_expand', 'Core'), 'tks.clear_pycache']) }}
 
 ??? tip "Modifier clicks"
     | Shortcut | Action |
@@ -85,7 +85,7 @@ Click a single row for one process, a group's master switch for the whole bucket
 
     Full list on [Keyboard Shortcuts](../interface/hotkeys.md).
 
-**{{ op('tks.clear_monitor_filters').bl_label }}** switches a monitor's bucket filter and search off. The sidebar next to the list has a trash button, **{{ op('tks.clear_pycache').bl_label }}**, that deletes the add-on's cached bytecode folders.
+**{{ op('tks.clear_monitor_filters').bl_label }}** switches a monitor's bucket filter and search off. The sidebar next to the list has a trash button{{ ui_mark(4) }}, **{{ op('tks.clear_pycache').bl_label }}**, that deletes the add-on's cached bytecode folders.
 
 ??? tip "Bisecting viewport lag"
     Switch groups off one at a time, scrub the timeline after each, and watch the
@@ -112,7 +112,11 @@ It brings every dead process back in one pass and tells you how many it revived.
 
 The **Undo Monitor** writes down everything the add-on does around one Ctrl+Z, in order, so you can read a press instead of guessing at it.
 
-Open it with the last button of the monitor switcher, press **{{ op('tks.undo_monitor_record').bl_label }}**, then do the undo you want to look at. The header counts the steps on the tape.
+Pick **Undo Monitor** under **Monitoring** in the panel drop-down. Press **{{ op('tks.undo_monitor_record').bl_label }}**, then do the undo you want to look at. The header counts the steps on the tape{{ ui_mark(1) }}.
+
+Beside the list stand **{{ op('tks.um_settings_popover').bl_label }}**{{ ui_mark(2) }}, the record button{{ ui_mark(3) }}, the copy button{{ ui_mark(4) }} and the tape file button{{ ui_mark(5) }}.
+
+{{ ui_view('monitoring-undo', 600, marks=['Undo Monitor  (0 steps)', 'tks.um_settings_popover', 'tks.undo_monitor_record', 'tks.undo_monitor_copy', 'tks.um_log_files']) }}
 
 ??? info "The step kinds"
     Each row has an icon for its kind. Click the icon, or a button in the bar above the list, to show only that kind. Click it again to show everything.

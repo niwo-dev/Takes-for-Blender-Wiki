@@ -67,7 +67,9 @@ Every box also carries a **✕** that hides its whole category everywhere at onc
 
 Row heights for the add-on's lists, from 5 to 30 rows.
 
-**Default Rows** is the master. It applies to every list you have not given its own height.
+**Default Rows** is the master{{ ui_mark(1) }}. It applies to every list you have not given its own height. The lists sit in groups below it, such as **Context**{{ ui_mark(2) }} for the takes tree and **System**{{ ui_mark(3) }} for the monitors.
+
+{{ ui_view('prefs-ui-lists', 700, marks=['10', 'Context', 'System']) }}
 
 Each list can follow the global row height or carry its own: **{{ op('tks.toggle_list_override').bl_label }}** switches that on, **{{ op('tks.reset_list_field').bl_label }}** returns one list to the global value and **{{ op('tks.reset_all_list_fields').bl_label }}** all of them.
 
@@ -101,20 +103,22 @@ The icon sets, and the look of the takes tree and of every list. For what the sw
 
 ### :material-format-list-bulleted: Icon Sets { #tree-icon-sets }
 
-The list holds one row per set. **All** and **Used** are always the first two rows. A bright icon in a row is in that list; click it to change that.
+The list holds one row per set. **All** and **Used** are always the first two rows{{ ui_mark(1) }}. A bright icon in a row is in that list; click it to change that.
+
+{{ ui_view('prefs-ui-tree', 700, marks=[('Used', 'Tree'), ('hidden', 'Animation'), 'tks.tree_icon_set_add', 'tks.tree_icon_set_remove', 'TKS_MT_tree_icon_modes', 'Drop-down']) }}
 
 ???+ info "What you can do in the list"
     | Control | What it does |
     |---------|--------------|
     | Icons in a row | Puts a tree icon into the list or takes it out. |
-    | Eye | A closed eye takes a set out of the tree title, and turns it off if it was on. On **All** and **Used** it hides only the button. |
-    | **+** | Adds a set as a copy of the selected one. |
-    | **−** | Removes the selected set, after asking. Ctrl+Z does not bring it back. |
-    | **⌄** menu | Switches **All** and **Used** on or off, and holds **{{ op('tks.tree_icon_set_restore').bl_label }}**. |
+    | {{ ui_mark(2) }} Eye | A closed eye takes a set out of the tree title, and turns it off if it was on. On **All** and **Used** it hides only the button. |
+    | {{ ui_mark(3) }} **+** | Adds a set as a copy of the selected one. |
+    | {{ ui_mark(4) }} **−** | Removes the selected set, after asking. Ctrl+Z does not bring it back. |
+    | {{ ui_mark(5) }} **⌄** menu | Switches **All** and **Used** on or off, and holds **{{ op('tks.tree_icon_set_restore').bl_label }}**. |
     | Arrows | Move the selected set up or down. This is the order in the title. |
     | **Name** | The name of the set. Empty keeps the name of a ready-made set. |
     | **{{ op('tks.tree_icon_set_pick_icon').bl_label }}** | The icon of the set. |
-    | **{{ pref('tree_icon_sets_as').label }}** | **Drop-down** (default) or **Buttons** in the tree title. |
+    | {{ ui_mark(6) }} **{{ pref('tree_icon_sets_as').label }}** | **Drop-down** (default) or **Buttons** in the tree title. |
     | **{{ op('tks.tree_icon_set_restore').bl_label }}** | Puts the ready-made sets back as they came, after asking. Ctrl+Z does not take this back. Your own sets, the order and the switches stay. |
 
     <!-- An icon in a row runs {{ op('tks.tree_icon_set_column').bl_label }}, the **All** and **Used** buttons in the tree title run {{ op('tks.tree_icon_mode').bl_label }}; no button shows these labels. -->

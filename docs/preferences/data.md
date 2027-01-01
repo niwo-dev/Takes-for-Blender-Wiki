@@ -36,7 +36,7 @@ So Takes keeps a safety copy on disk, refreshed as you work. If the storage goes
 
 | Setting | What it does |
 |---------|--------------|
-| **Confirm Before Restoring** | Off by default, so recovery just happens. Turn it on to approve each restore yourself. |
+| **Confirm Restore** | Off by default, so recovery just happens. Turn it on to approve each restore yourself. |
 | **Snapshots** | Read-only path to the copies. The folder button beside it runs **{{ op('tks.open_snapshots_folder').bl_label }}**. |
 
 !!! warning "Keep at least one World in the file"
@@ -46,7 +46,7 @@ So Takes keeps a safety copy on disk, refreshed as you work. If the storage goes
 
 ??? info "When Takes asks you first"
     Sometimes it cannot decide alone — the conservative single-take case, or when
-    **Confirm Before Restoring** is on. Then a block appears at the top of the
+    **Confirm Restore** is on. Then a block appears at the top of the
     Navigation panel with two buttons. Until you answer, the tree on screen is a
     rebuild, so **organising takes before restoring means your changes get replaced**.
 
@@ -60,7 +60,7 @@ So Takes keeps a safety copy on disk, refreshed as you work. If the storage goes
 
 ## :material-palette-swatch: Presets
 
-**Master Default** sets the tier that *new* presets are saved to. Each of the nine preset types can override it.
+**Master Default** sets the tier that *new* presets are saved to. Each of the nine preset types can override it with the chain button on its row.
 
 | Tier | Where it writes |
 |------|-----------------|

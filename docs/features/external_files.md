@@ -19,7 +19,9 @@ The tab reads nothing until you ask. Until then it says **Not checked yet** and 
 
 ## :material-file-tree: The Files List { #files-list }
 
-The list groups files by folder, with a count and a found or missing mark on each folder. A missing file shows why: **not found**, **unreachable** or **not loaded**. The arrow at the left of a folder runs **{{ op('tks.external_files_fold').bl_label }}**. ++shift++ + click opens or closes every folder at once.
+The list groups files by folder{{ ui_mark(1) }}, with a count and a found or missing mark on each folder{{ ui_mark(2) }}. A missing file shows why: **not found**, **unreachable**{{ ui_mark(3) }} or **not loaded**. The arrow at the left of a folder{{ ui_mark(4) }} runs **{{ op('tks.external_files_fold').bl_label }}**. ++shift++ + click opens or closes every folder at once.
+
+{{ ui_view('external-files-tab', 560, marks=['//audio', ('2', '//textures/wood'), ('unreachable', 'oak_albedo.png'), ('tks.external_files_fold', 'Z:/Projects/Kitchen_Promo_2027/02_assets/tex')]) }}
 
 ??? info "The stats row and filters"
     - The row above the list counts **Missing files** and **Found files**, then one count per kind: **Images**, **Movies**, **Sounds**, **Fonts**, **Volumes**, **Caches**, **Libraries**, **Other**. A kind with no files is left out.
@@ -30,6 +32,8 @@ The list groups files by folder, with a count and a found or missing mark on eac
 ## :material-checkbox-marked-outline: Tick Files { #tick-files }
 
 The **☐** icon in the stats row turns on a tick box at the left of every file row. It needs at least two rows. **Search and Fix**, **Path Style** and **Collect** work on the ticked files, else on every file the list shows. A tick on a row that a filter hides is left out, and the message says how many.
+
+{{ ui_howto('external-files-tick') }}
 
 ## :material-account-group: Used by { #used-by }
 
@@ -55,7 +59,9 @@ The **Used by** box shows who uses the files you pick: materials with the object
 
 ## :material-routes: Path Style { #path-style }
 
-**{{ op('tks.external_files_path_style').bl_label }}** stores the paths of the files as relative (starting with //) or as full paths. Pick **Make Relative** or **Make Absolute** in the Files menu. Save the file first. Ctrl+Z takes it back.
+**{{ op('tks.external_files_path_style').bl_label }}** stores the paths of the files as relative (starting with //){{ ui_mark(1) }} or as full paths{{ ui_mark(2) }}. Pick **Make Relative** or **Make Absolute** in the Files menu{{ ui_mark(3) }}. Save the file first. Ctrl+Z takes it back.
+
+{{ ui_view('external-files-tab', 560, marks=['//textures/wood', 'Z:/Projects/Kitchen_Promo_2027/02_assets/tex', 'TKS_MT_ExternalFilesMenu']) }}
 
 ??? info "What stays as it is"
     Found and missing files change. Libraries, linked data and files on another drive stay as they are, and the message counts them. A render or a collect that runs stops it.
@@ -73,6 +79,10 @@ The **Used by** box shows who uses the files you pick: materials with the object
 
 After a search or a collect, a **Result** section opens under the lists. Its title counts what happened. It lists the changed files with their new folder, the libraries found, and notes such as files left out. **{{ op('tks.external_files_copy').bl_label }}** copies the whole result to the clipboard.
 
+{{ ui_view('external-files-fixed', 560) }}
+
 ## :material-menu: The Files Menu { #files-menu }
 
 The menu button above the list's side column holds **Search in a Folder…**, **Copy Result**, **Make Relative**, **Make Absolute**, **Collect into Project Folder…** and, while a collect runs, **Stop Collect**. **Asset Locations…** opens the folders list in the preferences.
+
+{{ ui_howto('external-files-menu') }}

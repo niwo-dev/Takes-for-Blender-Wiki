@@ -100,6 +100,22 @@ generators, CI. Page wording and content edits are not logged in either file.
    Commits `257fdb3e`, `16008476`, `3b0a6804`, `0b6d89fe`, `be080762`
    (before rebase).
 
+4. 🔴 **Pages can show drawn copies of the add-on's panels, in light and dark mode, with numbers that belong to the text and short click animations.**
+   Three macros in `macros.py`: `ui_view(set, width, marks=[…])` places a still
+   copy, `ui_mark(n)` prints the matching number in a sentence, `ui_howto(name)`
+   places a click animation. The copies are generated HTML files in
+   `docs/assets/ui/`, with their own `kit.css` and font, and a reader cannot
+   click the controls in them. A missing file fails the build with the page's
+   name. `player.js` runs the tours and the animations; its back, play and next
+   buttons come with each player.
+
+   `docs/javascripts/manual-target-mark.js` moves a player (`data-tks-move`)
+   into the section pop-up instead of copying it, because a copy loses its
+   listeners.
+
+   `dev/test_ui_macros.py`: 16 passed. `dev/wiki_gate.py` passes against the
+   add-on's main of 2027-01-01.
+
 ### Fixed
 
 1. 🟢 **The section pop-up shows no sideways scroll bar, and its close button sits clear of the scroll bar.**

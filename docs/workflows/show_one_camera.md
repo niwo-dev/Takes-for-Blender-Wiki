@@ -11,6 +11,8 @@ When a scene holds several cameras and you only want to see the one this take us
 3. In the camera block of the menu, open the **Isolate** row and pick a mode.
 4. Switch takes.
 
+{{ ui_howto('isolate-single-camera') }}
+
 You now have one camera on screen and the rest out of the way.
 
 ## The three modes

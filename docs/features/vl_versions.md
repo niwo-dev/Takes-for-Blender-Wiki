@@ -30,11 +30,13 @@ Add a take when you keep iterating on the *same* shot. Add a View Layer when the
 ## :material-plus-circle: Creating a Take
 
 1. Select a View Layer in the Takes Tree.
-2. Click **+** → **Add Take**, or press ++ctrl+n++.
+2. Click **+**, then choose **{{ menu('TKS_MT_AddTakeSubmenu').bl_label }} → Empty Take**, or press ++ctrl+n++.
 3. Override only what you need — the take inherits the rest, and never changes the View Layer itself.
 
+{{ ui_howto('first-take-add') }}
+
 ??? tip "How new takes get their names"
-    Your **take naming template** names them: **Preferences → Naming → Takes**,
+    Your **take naming template** names them: **Preferences → Workflow → Syntax → Takes**,
     with `Take_001`-style numbering by default.
 
 ## :material-refresh: The Review Loop

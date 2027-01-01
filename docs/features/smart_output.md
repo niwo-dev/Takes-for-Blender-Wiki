@@ -17,11 +17,15 @@ You write the pattern once. Every render fills in the current scene, take, camer
 
 Smart Output replaces the standard output path in that panel.
 
+{{ ui_howto('smart-output-enable') }}
+
 ## :material-tune: Output Panel Controls
 
-The **Standard** and **Compositor** buttons choose where renders go. Turn on the link icon to use both.
+The **Standard**{{ ui_mark(1) }} and **Compositor**{{ ui_mark(2) }} buttons choose where renders go. Turn on the link icon{{ ui_mark(3) }} to use both.
 
-Each pattern field carries a ▾ dropdown with its actions, plus a folder button for browsing.
+Each pattern field carries a ▾ dropdown{{ ui_mark(4) }} with its actions. The folder field also has a folder button{{ ui_mark(5) }} for browsing.
+
+{{ ui_view('output-lesson', 560, marks=['Standard', 'Compositor', 'tks_output_linked', 'TKS_PT_dir_pattern_actions', 'tks.browse_directory']) }}
 
 ??? info "Every control in the row"
     | Control | What it does |
@@ -224,7 +228,9 @@ These few cover most jobs:
 
 **Build Syntax** assembles a pattern by clicking instead of typing. Open it from the ▾ dropdown beside any token field.
 
-The pattern appears twice: as an editable field on top, and as movable chips below. A searchable token table fills the rest: token groups on the left, and each token with its result and description.
+The pattern appears twice: as an editable field on top{{ ui_mark(1) }}, and as movable chips below{{ ui_mark(2) }}. A searchable token table fills the rest: token groups on the left{{ ui_mark(3) }}, and each token with its result and description{{ ui_mark(4) }}.
+
+{{ ui_view('token-builder', marks=['//renders/[scene]', '[scene]', 'Object', '[world]']) }}
 
 Your edits stay in a draft. Nothing reaches the real field until you click the red **Apply** flag.
 

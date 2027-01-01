@@ -36,9 +36,11 @@ Pick **Render Mode** at the bottom of the [render menu](#the-render-menu).
 
 ### :material-menu-down: The Render Menu
 
-The queue sidebar carries one render button (:material-export:). It opens a menu of scopes — *what* to render — under **Selected Layers**, **All Layers** and **Other**.
+The queue sidebar carries one render button (:material-export:). It opens a menu of scopes — *what* to render — under **Selected Layers**{{ ui_mark(1) }}, **All Layers**{{ ui_mark(2) }} and **Other**{{ ui_mark(3) }}.
 
-Every scope row runs in the selected mode. While a render runs, the button becomes its cancel button.
+Every scope row runs in the selected mode{{ ui_mark(4) }}. While a render runs, the button becomes its cancel button.
+
+{{ ui_view('render-menu-one-take', marks=['SELECTED LAYERS', 'ALL LAYERS', 'OTHER', 'RENDER MODE']) }}
 
 ??? info "Every scope row"
     | Category | Row | What it renders |
@@ -61,7 +63,11 @@ Every scope row runs in the selected mode. While a render runs, the button becom
 
 ## :material-format-list-checkbox: Render Queue
 
-The queue lists every View Layer with a status: **Pending**, **Rendering**, **Post**, **Saving**, **Done**, **Failed** or **Cancelled**.
+The header counts the finished layers and estimates the time{{ ui_mark(1) }}. The bar below fills as the batch runs{{ ui_mark(2) }}. The counts{{ ui_mark(3) }} show how many layers have each status.
+
+The queue lists every View Layer with a status{{ ui_mark(4) }}: **Pending**, **Rendering**, **Post**, **Saving**, **Done**, **Failed** or **Cancelled**. Its time estimate{{ ui_mark(5) }} stands beside it.
+
+{{ ui_view('batch-render-queue', 600, marks=['0/4 Layers  |  ETA: — + 4 unknown', '0.00 %', ('4', '|'), ('Pending', 'Scene  /  ViewLayer'), ('—', 'Scene  /  ViewLayer')]) }}
 
 Above the list it reports how many view layers it will **skip for a missing camera**. Fix those from the [Camera needed](cascade.md#needed-rows) row first.
 
@@ -87,7 +93,7 @@ Above the list it reports how many view layers it will **skip for a missing came
 
 ### :material-view-column: Queue Columns
 
-Click the **gear icon** in the queue header to choose which info columns show beside each row.
+Click the arrow button beside the list to open **{{ op('tks.render_queue_settings').bl_label }}**. There you choose which info columns show beside each row.
 
 Each row shows the view layer's **Output Name**: the file name its tokens resolve to. On a faulty path it turns red and keeps the unfilled name.
 
@@ -101,15 +107,17 @@ Each row shows the view layer's **Output Name**: the file name its tokens resolv
 
 ### :material-briefcase-outline: Render Jobs
 
-The **Render Jobs** popover tracks render jobs on disk. Press {{ keys('tks.render_jobs_popover') }} to open it. It opens at your mouse pointer, so it appears where you clicked. **Rescan Disk** re-checks for frames that arrived from elsewhere — a render farm, another machine, a resumed batch.
+The **Render Jobs** popover tracks render jobs on disk. Press {{ keys('tks.render_jobs_popover') }} to open it. It opens at your mouse pointer, so it appears where you clicked. **Rescan Disk**{{ ui_mark(1) }} re-checks for frames that arrived from elsewhere — a render farm, another machine, a resumed batch.
 
-Each row has a **View Layer** column, and the folder icon sits before the resolved **Output Name**. A layer with a faulty output path reads **Invalid Path** in red, and a click opens [Output Path Faults](../interface/navigation_panel.md#output-path-faults).
+{{ ui_view('render-jobs-queue', marks=['tks.render_jobs_rescan', ('FILE_FOLDER', 'ViewLayer'), ('Scene_ViewLayer_0001', 'ViewLayer'), ('—', 'Render Jobs'), '— + 4 unknown', ('RENDER_ANIMATION', 'ViewLayer'), 'tks.show_external_files']) }}
 
-Beside the total bar it always shows the time spent and the time left. Before a batch, hover the time left to read its likely range. Each job's type is an icon; hover it to read the type. When no view layer is enabled for rendering, a boxed note says so.
+Each row has a **View Layer** column, and the folder icon{{ ui_mark(2) }} sits before the resolved **Output Name**{{ ui_mark(3) }}. A layer with a faulty output path reads **Invalid Path** in red, and a click opens [Output Path Faults](../interface/navigation_panel.md#output-path-faults).
+
+Beside the total bar it always shows the time spent{{ ui_mark(4) }} and the time left{{ ui_mark(5) }}. Before a batch, hover the time left to read its likely range. Each job's type is an icon{{ ui_mark(6) }}; hover it to read the type. When no view layer is enabled for rendering, a boxed note says so.
 
 A job that wrote a log shows a text icon in its row. It runs **{{ op('tks.render_job_open_log').bl_label }}** and opens the log file of that job: the settings it rendered with, how it ended and, for a failure, the reason. The **Job Log** setting in [Preferences ▸ Workflow](../preferences/workflow.md) picks which jobs write one: **Off**, **Failed Jobs** (the default) or **All Jobs**. A job whose output path is faulty says so instead of opening a log. When no log exists yet, Takes says that.
 
-The broken-chain button in the header opens [External Files](external_files.md), to find files this project is missing.
+The broken-chain button{{ ui_mark(7) }} in the header opens [External Files](external_files.md), to find files this project is missing.
 
 ??? info "Group by Scene"
     The **Group by Scene** button in the header switches the list. On, the scenes sit on the left and the jobs of the chosen scene on the right. Off, every job of every scene is in one list. **Start View** in Preferences → Workflow → **Render Jobs Popover** picks how the popover opens: **Per Scene** or **All Scenes**.
@@ -289,7 +297,9 @@ Click it to scan the output folder and set **Version** one past the highest foun
 
 **Version** and **Sub-version** are the counters your version tokens resolve. Bumping **Version** resets **Sub-version** to zero.
 
-Add a **Note** to record what changed, browse past ones in **Version History**, and **Lock Version as Final** to protect one.
+Add a **Note**{{ ui_mark(1) }} to record what changed, browse past ones{{ ui_mark(2) }} in **Version History**, and **Lock Version as Final**{{ ui_mark(3) }} to protect one.
+
+{{ ui_view('version-history-notes', marks=['Noise fixed, final grade', 'v1', ('locked', 'v2')]) }}
 
 ??? info "The whole version block"
     - **Version / Sub-version** — compose them freely, for example

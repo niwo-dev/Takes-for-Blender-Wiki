@@ -10,7 +10,7 @@ A tag on a *rule* also does work for you. One tag then applies a whole set of pr
 
 ## :material-map-marker: Where to Find It
 
-Open the **Globals** tab in the Takes side panel. Click the **Tags** mode icon at the top right.
+Open the menu at the top right of the Takes tab. Pick **Tags** under **Globals**.
 
 ## :material-tag-multiple: Categories
 
@@ -33,9 +33,11 @@ Every tag lives in one category. Five categories drive automation rules. The oth
 
 ## :material-view-grid-outline: Panel Anatomy
 
-The panel is a tree of all your tags, grouped by category.
+The panel is a tree of all your tags, grouped by category{{ ui_mark(1) }}.
 
-Use **+** and **−** to add or remove a tag, and **↑ / ↓** to reorder one. The **Filter** box narrows the list by name.
+Use **+**{{ ui_mark(2) }} and **−**{{ ui_mark(3) }} to add or remove a tag, and **↑ / ↓**{{ ui_mark(4) }} to reorder one. The **Filter** box narrows the list by name.
+
+{{ ui_view('globals-tags-filled', 460, marks=['Scene', 'TKS_MT_TagAddMenu', 'tks.delete_tag_item', 'TRIA_UP']) }}
 
 ??? info "The rest of the panel"
     - **Multiselect** (☐) turns on bulk editing, so one action hits every picked tag.
