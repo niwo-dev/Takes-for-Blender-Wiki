@@ -16,10 +16,10 @@ It is one of five modes in the Globals panel. Switch to it with the menu at the 
 graph TD
     P[Product] --> S1[State A]
     P --> S2[State B]
-    S1 --> PA[Part: Body]
-    S1 --> PB[Part: Cap]
-    S2 --> PC[Part: Body]
-    S2 --> PD[Part: Cap]
+    S1 --> PA[Materials: Body]
+    S1 --> PB[Materials: Cap]
+    S2 --> PC[Materials: Body]
+    S2 --> PD[Materials: Cap]
     PA --> M1[Material Pool]
     PB --> M2[Material Pool]
 ```
@@ -32,28 +32,33 @@ State
 
 Part
 :   A component linked to a collection ("Body", "Cap").
-    Each part has a material pool with indexed slots.
+    Each State sets its visibility.
+
+Materials
+:   A row linked to a collection. It has a material pool with indexed slots.
 
 ## :material-cursor-default-click: Usage
 
 The tree swaps materials for you, so one product can ship in many finishes without duplicate objects.
 
-Build the skeleton first: add a Product, then a Part per component, and link each Part to its collection.
+Build the skeleton first: add a Product, then a Materials row per component, and link each row to its collection.
 
 Then add a State per finish and fill the material pools.
 
 ### :material-swap-horizontal: Switching Variants
-Click the **diamond icon** on any inactive state to preview that variant. The active state shows as a filled circle.
+Click the **box icon** on any inactive state to preview that variant. The active state shows as a filled box.
 
 ### :material-palette: Material Pool
-Each Part carries a pool of materials it can swap between.
+Each Materials row{{ ui_mark(1) }} carries a pool of materials it can swap between.
 
-1. Assign a material to the first empty slot. A new slot appears automatically.
-2. Set the **pool index** to pick the active material.
+1. {{ ui_mark(2) }} Assign a material to the first empty slot. A new slot appears automatically.
+2. {{ ui_mark(3) }} Set the **pool index** to pick the active material.
 3. Switch states — each state pulls the material at its own index.
 
+{{ ui_view('variants-bottle-pool', 460, marks=['Body', 'Material', ('1', 'Body')]) }}
+
 ### :material-folder-multiple: Collection Assignment
-Each Part links to one collection. Every object inside it, and inside its children, gets the swap.
+Each Materials row links to one collection. Every object inside it, and inside its children, gets the swap.
 
 ## :material-cursor-pointer: Row Controls
 

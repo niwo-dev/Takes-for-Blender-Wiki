@@ -6,7 +6,7 @@ icon: material/tag-search
 
 When the tree gets noisy and you want one slice of it — on screen or in a render.
 
-1. Open the **Globals** tab and click the **Tags** mode icon to reach the **Tag Library**.
+1. In the panel menu, choose **Globals → Tags** to reach the **Tag Library**.
 2. Pick a category, click **+** → **Tag**, then give it a name and a colour.
 3. Click the tag icon on the Scene or View Layer row and pick your tag.
 4. Click the funnel icon in the tree sidebar to open **{{ op('tks.tag_filter_popover').bl_label }}**, then click that tag.

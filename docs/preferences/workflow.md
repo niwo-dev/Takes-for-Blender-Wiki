@@ -242,8 +242,8 @@ Jump between Takes panels from ++ctrl+shift+c++.
 Master toggle **Enable Navigation Pie**, on by default.
 
 ??? info "Slot choices"
-    Eight dropdowns, each accepting *None*, *Tree View*, *Watchlist*, *Slotted
-    Mode*, *Rules*, *Variants*, *Tags*, *Batch Render* or *Channels*. Defaults
+    Eight dropdowns, each accepting *None*, *Tree View*, *Watchlist*,
+    *Animation*, *Rules*, *Variants*, *Tags*, *Batch Render* or *Channels*. Defaults
     are on the [Pie Menus](../features/pie_menus.md#navigation-pie) page.
 
 ### :material-image-multiple: F12 Render Pie

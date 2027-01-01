@@ -22,7 +22,7 @@ Keys shared by several lists are focus-aware: only the active list reacts.
 | ++ctrl+shift+f++ | **Tree Icon Pie** — the cascade properties of one row. Off by default. |
 
 ??? info "Default slots, and how to change them"
-    West **Tree View**, East **Watchlist**, South **Slotted Mode**, North **Rules**,
+    West **Tree View**, East **Watchlist**, South **Animation**, North **Rules**,
     NW **Variants**, NE **Tags**, SW **Batch Render**, SE **Channels**.
 
     Reassign any slot in *Preferences > Workflow > Pie & Misc*. The optional pies

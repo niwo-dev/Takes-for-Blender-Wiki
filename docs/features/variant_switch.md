@@ -17,10 +17,11 @@ Four words cover the whole system.
 |---------|------------|
 | **Product** | The whole thing you are showing, such as "Watch". |
 | **Part** | One component of it, such as "Strap". Each Part is linked to a collection. |
-| **material pool** | The list of materials that Part can wear. |
+| **Materials** | A row with its own collection and material pool. |
+| **material pool** | The list of materials that a Materials row can wear. |
 | **State** | A named look, such as "Gold". Click one to preview it. |
 
-A State remembers one pool entry per Part. Picking a State applies all of them at once.
+A State remembers one pool entry per Materials row. Picking a State applies all of them at once.
 
 ??? note "State and Variant are the same thing"
     The Variant Tree calls each entry a **State** — the
@@ -34,16 +35,18 @@ A State remembers one pool entry per Part. Picking a State applies all of them a
 
 ## :material-cursor-default-click: Usage
 
-1. Open the **Variant Switch** panel.
-2. Click **+**, or press ++ctrl+n++, to add a Product.
-3. Expand the new Part and drop a material into its empty pool slot.
+1. Open the **Globals** panel. In the panel menu, choose **Globals → Variant**.
+2. Click **+** and choose **Add Product**, or press ++ctrl+n++.
+3. Expand the Materials row and drop a material into its empty pool slot.
 4. Add a State for each finish you need, such as "Gold".
+
+{{ ui_howto('variants-product') }}
 
 The tree's **+**, **−** and **▲ / ▼** buttons add, delete and reorder rows. The **Add Variant Item** menu holds **Add Product**, **Add State**, **Add Part** and **Add Materials** — see [Variant Tree](../interface/variant_tree.md#row-controls).
 
 ??? info "What you get, and what happens as you fill the pool"
     A new Product arrives ready to use: one Part named **base part**, one starter
-    State named **default**, and one empty pool slot.
+    State named **default**, and one Materials row with an empty pool slot.
 
     Assign a material to the last empty slot and a fresh empty slot appears below
     it, so the pool grows as you work. The material field is Blender's own, so
@@ -51,9 +54,9 @@ The tree's **+**, **−** and **▲ / ▼** buttons add, delete and reorder rows
 
 ### :material-eye: Previewing Variants
 
-Click the **diamond** icon on any inactive State to pick that State for editing.
+Click the **box** icon on any inactive State to pick that State for editing.
 
-The State that is currently active shows a filled circle instead.
+The State that is currently active shows a filled box instead.
 
 The viewport only follows your picks while **Live** is on. With Live off, the take keeps showing its own assigned look.
 
@@ -68,14 +71,14 @@ While Live is on, Takes turns **autokey off** and gives it back when you switch 
 | On a Product row | What it means |
 | ------------------ | --------------- |
 | **LIVE** label | This is the Product the viewport is following. |
-| Dimmed diamond | Another Product. Click it to hand Live over to that one. |
+| Dimmed box | Another Product. Click it to hand Live over to that one. |
 | **Link** icon with a number | How many places in the Takes tree use this Product. No number means nothing uses it, so there is nothing to snap back to. |
 
 ### :material-folder-outline: Linking a Part to a Collection
 
 Each Part has a **collection button**. Click it to choose which collection's objects this Part controls.
 
-That collection is what the Part's materials are swapped on. ++alt++-click the button to clear the link.
+Each State shows or hides that collection. Materials rows swap materials on their own collection. ++alt++-click the button to clear the link.
 
 ??? info "Picking the collection"
     The Product's own collection must be set first — a Part's collection is chosen
@@ -83,16 +86,16 @@ That collection is what the Part's materials are swapped on. ++alt++-click the b
 
 ## :material-shape: Pool-based Variant Model
 
-There is no mode selector to learn. Every Part owns its own ordered pool of materials.
+There is no mode selector to learn. Every Materials row owns its own ordered pool of materials.
 
-Each Variant stores one pool position per Part, and switching applies those positions to every Part it covers.
+Each Variant stores one pool position per Materials row. Switching applies those positions to every row.
 
 ??? info "How pools behave"
-    - A new Variant starts on the first material in every Part's pool.
+    - A new Variant starts on the first material in every pool.
     - Assigning a material into the last empty slot creates the next one.
     - Removing all materials shrinks the pool again, and existing Variants are
       pulled back to a position that still exists.
-    - Pools may be different lengths on different Parts of the same Product.
+    - Pools may be different lengths on different Materials rows of the same Product.
 
 ## :material-content-duplicate: Duplicating a Product
 
@@ -117,7 +120,7 @@ Takes warns you *before* that happens, through the **Variants** [warning icon](.
     | Button | Where it sits | What it does |
     | -------- | --------------- | -------------- |
     | **{{ op('tks.vsw_conflicts_rescan').bl_label }}** | Top right of the whole warning. | Re-scans every pool and Product. Use it after changing material slots outside the addon. |
-    | **{{ op('tks.vsw_reveal_pool').bl_label }}** | On each **Collapse** entry. | Selects the offending pool in the Variants tree, so you land on the exact Part that needs fixing. |
+    | **{{ op('tks.vsw_reveal_pool').bl_label }}** | On each **Collapse** entry. | Selects the offending pool in the Variants tree, so you land on the exact pool that needs fixing. |
 
     **Shared object** entries carry no button. Fix those by taking the object out of one of the two Products.
 

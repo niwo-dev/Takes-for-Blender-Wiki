@@ -16,29 +16,37 @@ You have a water bottle that ships in three finishes: Matte Black, Brushed Alumi
 ## :material-cog-outline: Setup
 
 ### 1. Create the Product
-1. Open the **Globals** panel and switch it to the **Variant** mode with the mode buttons in the Variants header.
+1. Open the **Globals** panel. In the panel menu, choose **Globals → Variant**.
 2. Click **+** and choose **Add Product**. The new Product comes with one Part, one Materials row and one State.
 3. Double-click the Product name, or press ++f2++, and type "Bottle".
 4. Click the collection button on the Product row and pick the collection that holds the bottle. The pickers further down then offer only collections inside it.
 
+{{ ui_howto('variants-product') }}
+
 ### 2. Add the Materials
 Each Materials row owns one pool of materials and one target collection. The swap happens on the objects in that collection.
 
-1. Rename the starter Materials row "Body" and click its collection button to pick the body collection.
-2. Select that row and click **+** to add a second Materials row. Name it "Cap" and give it the cap collection.
-3. Add a third one called "Label" with the label collection.
+1. {{ ui_mark(1) }} Rename the starter Materials row "Body" and click its collection button to pick the body collection.
+2. {{ ui_mark(2) }} Select that row and click **+** to add a second Materials row. Name it "Cap" and give it the cap collection.
+3. {{ ui_mark(3) }} Add a third one called "Label" with the label collection.
+
+{{ ui_view('variants-bottle', 460, marks=[('tks.vsw_mat_collection_popover', 'Body'), 'tks.vsw_tree_smart_add', 'Label']) }}
 
 ### 3. Fill the Pools
-1. Expand "Body" to see its pool. The number in front of each slot is its pool index, counted from 0.
-2. Drop the matte black material into slot 0. A new empty slot appears below it.
-3. Drop the aluminum material into slot 1, then the rose gold material into slot 2.
+1. {{ ui_mark(1) }} Expand "Body" to see its pool. The number in front of each slot is its pool index, counted from 0.
+2. {{ ui_mark(2) }} Drop the matte black material into slot 0. A new empty slot appears below it.
+3. {{ ui_mark(3) }} Drop the aluminum material into slot 1, then the rose gold material into slot 2.
 4. Repeat for Cap and Label with their own materials.
 
+{{ ui_view('variants-bottle-pool', 460, marks=[('tks.vsw_tree_toggle', 'Body'), 'Black_Matte', 'Alu_Brushed']) }}
+
 ### 4. Create States
-1. Rename the starter State "default" to "Matte Black".
-2. Select the State row and click **+** to add a State. Name it "Aluminum", then add "Rose Gold" the same way.
-3. Click the diamond icon at the start of the "Matte Black" State to edit it. On each Materials row, set the pool index field to 0.
-4. Pick "Aluminum" the same way and set every pool index to 1, then "Rose Gold" with 2.
+1. {{ ui_mark(1) }} Rename the starter State "default" to "Matte Black".
+2. {{ ui_mark(2) }} Select the State row and click **+** to add a State. Name it "Aluminum", then add "Rose Gold" the same way.
+3. {{ ui_mark(3) }} Click the box icon at the start of the "Matte Black" State to edit it. On each Materials row, set the pool index field to 0.
+4. {{ ui_mark(4) }} Pick "Aluminum" the same way and set every pool index to 1, then "Rose Gold" with 2.
+
+{{ ui_view('variants-bottle', 460, marks=['Matte Black', 'tks.vsw_tree_smart_add', ('tks.vsw_set_edit_state', 'Matte Black'), ('1', 'Body')]) }}
 
 ??? info "What the Parts are for"
     The **Parts** group is not needed for a pure material change. A Part holds a
@@ -47,7 +55,7 @@ Each Materials row owns one pool of materials and one target collection. The swa
 
 ## :material-eye: Previewing
 
-Switch on **Variant Live** in the Navigation panel header. Then click the diamond icon at the start of any State to see that variant in the viewport.
+Switch on **Variant Live** in the Navigation panel header. Then click the box icon at the start of any State to see that variant in the viewport.
 
 ## :material-image-multiple: Rendering All Variants
 
@@ -62,8 +70,8 @@ Switch on **Variant Live** in the Navigation panel header. Then click the diamon
 4. Batch Render all View Layers in one go.
 
 ??? info "Finding the variant cascade icon"
-    It is the same UV-sync icon as the **Variant** mode button in the Globals
-    header, sitting with the other cascade icons on the tree row.
+    It is the same UV-sync icon as in the **Variants** header of the Globals
+    panel. It sits with the other cascade icons on the tree row.
     ++alt++-click it to clear that tier's variant. ++shift+alt++ also clears
     every tier below.
 
