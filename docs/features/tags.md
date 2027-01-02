@@ -35,11 +35,17 @@ Every tag lives in one category. Five categories drive automation rules. The oth
 
 ## :material-view-grid-outline: Panel Anatomy
 
-The panel is a tree of your label tags, grouped by category{{ ui_mark(1) }}.
+The panel is a tree of your label tags, grouped by category.
 
-Use **+**{{ ui_mark(2) }} and **−**{{ ui_mark(3) }} to add or remove a tag, and **↑ / ↓**{{ ui_mark(4) }} to reorder one. The **Filter** box narrows the list by name.
+The buttons beside the tree add, remove and reorder tags. The **Filter** box narrows the list by name.
 
 {{ ui_view('globals-tags-filled', 460, marks=['Scene', 'TKS_MT_TagAddMenu', 'tks.delete_tag_item', 'TRIA_UP']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Scene** is a category; its tags are listed under it.
+    2. **+** adds a tag or a group.
+    3. **−** removes the active tag or group.
+    4. **↑ / ↓** moves a tag up or down to reorder it.
 
 ??? info "The rest of the panel"
     - **Multiselect** (☐) turns on bulk editing, so one action hits every picked tag.
@@ -61,9 +67,13 @@ Use **+**{{ ui_mark(2) }} and **−**{{ ui_mark(3) }} to add or remove a tag, an
 
 {{ ui_howto('tags-create') }}
 
-A new tag starts grey and is called **New Tag**. Double-click the name{{ ui_mark(1) }} to change it. Click the swatch{{ ui_mark(2) }} to pick a colour.
+A new tag starts grey and is called **New Tag**. Give it a name and a colour.
 
 {{ ui_view('globals-tags-named', 460, marks=['Interior', 'color']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **The name**: double-click it to change it.
+    2. **The swatch**: click it to pick a colour.
 
 The colour paints a strip on the tree row. Under [*Preferences ▸ Interface ▸ Tree*](../preferences/ui.md#list-design), **Tag Color** switches it off and **Tag Strip Width** sets its width.
 

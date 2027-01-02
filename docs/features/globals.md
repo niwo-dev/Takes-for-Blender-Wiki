@@ -16,6 +16,13 @@ The menu button at the right of the top row lists the modes under **Globals**. E
 
 {{ ui_view('editor-globals-menu-one-take', marks=['Presets', 'Variant', 'Rules', 'Tags', 'Prompts']) }}
 
+??? ui-notes "What the numbers mean"
+    1. **Presets** gives an overview of 8 preset categories.
+    2. **Variant** shows the Variant Switch tree.
+    3. **Rules** shows the automation rules.
+    4. **Tags** shows the full tag library.
+    5. **Prompts** shows the assistant's saved prompts.
+
 | Mode | Icon | Shows |
 |------|------|-------|
 | {{ ui_mark(1) }} **Presets** | preset | Overview of 8 preset categories. |
@@ -32,13 +39,19 @@ The menu button at the right of the top row lists the modes under **Globals**. E
 
 ## :material-palette-swatch: Presets Mode
 
-Eight preset rows, each showing its preset{{ ui_mark(1) }}. When settings differ from it, a red save button{{ ui_mark(2) }} opens a menu to save the changes. The revert button{{ ui_mark(3) }} undoes them.
+Eight preset rows, each showing its preset:
 
 Render • Output • File Output • View Layer • Color Management • Camera • World • Material
 
-Click any preset to open its picker. Click the **X**{{ ui_mark(4) }} at the end of a row to clear it. See [Render Presets](render_presets.md).
+Click any preset to open its picker. See [Render Presets](render_presets.md).
 
-{{ ui_view('globals-presets-assigned', 460, marks=[('Preview', 'Render'), ('tks.update_render_preset', 'Output'), ('tks.revert_to_preset', 'File Output'), ('tks.select_preset', 'View Layer')]) }}
+{{ ui_view('globals-presets-assigned', 460, marks=[('Preview', 'Render'), ('tks.save_preset_menu', 'Output'), ('tks.revert_to_preset', 'File Output'), ('tks.select_preset', 'View Layer')]) }}
+
+??? ui-notes "What the numbers mean"
+    1. **The preset** is the one this row shows.
+    2. **The red save button** shows when settings differ. Its menu saves the changes.
+    3. **The revert button** undoes the settings you changed.
+    4. **The X** at the end of a row clears its preset.
 
 ??? note "Where's Bookmark?"
     The ninth preset category, **Bookmark**, is deliberately not part of this

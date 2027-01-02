@@ -10,9 +10,16 @@ The Inspector lists the objects the cascade manages, with their actions, slots a
 
 ## :material-toggle-switch: Watchlist and Slotted Actions { #watchlist-vs-channels }
 
-The Watchlist stays on top and shows managed objects{{ ui_mark(1) }}. The buttons under it pick a view{{ ui_mark(2) }}: **Channels**, **Animation** or **Actions & Slots**. **Animation** shows the action and slot of the active object{{ ui_mark(3) }}, the scene{{ ui_mark(4) }} and the world{{ ui_mark(5) }}.
+The Watchlist stays on top. In this picture, the **Animation** view is open under it.
 
 {{ ui_view('inspector-animation', 600, marks=['Watchlist', 'tks_inspector_content', 'Active Object: Cube', 'Scene: Scene', 'World: World']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Watchlist** shows the managed objects.
+    2. **The view buttons** pick **Channels**, **Animation** or **Actions & Slots**.
+    3. **Active Object** shows the action and slot of the active object.
+    4. **Scene** shows the action and slot of the scene.
+    5. **World** shows the action and slot of the world.
 
 ??? info "What each view gives you"
     Most of this page covers the Watchlist. Pick a view with the three buttons under it.
@@ -53,13 +60,17 @@ A **pinned** object keeps its own action instead. To pin one, click the dot at t
 
 The watchlist shows every object relevant to the current View Layer.
 
-Click a name{{ ui_mark(1) }} to select it in the viewport. Click a part row{{ ui_mark(3) }} to see its values under the list. Click an icon on a folded row to manage that datablock.
+An object row folds open or closed. Open, it lists its animated parts with their key counts. Closed, it shows their icons. Click an icon on a folded row to manage that datablock.
 
-The arrow at the left of an object row{{ ui_mark(2) }} folds it open or closed. **{{ op('tks.inspector_tree_fold').bl_label }}** is that arrow. Open, the row lists its animated parts with their key counts. Closed, it shows their icons. ++shift++ + click folds every row the same way.
-
-The row menu beside the list{{ ui_mark(4) }} is greyed out until you select a row. The same goes for the menus of the Actions and Slots lists.
+The menus of the Actions and Slots lists are also greyed out until you select a row.
 
 {{ ui_view('inspector-part', 600, marks=[('Cube', 'Watchlist'), 'tks.inspector_tree_fold', ('Object', '4 / 4'), 'TKS_MT_inspector_tree_row_menu']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **The object name** selects that object in the viewport when you click it.
+    2. **{{ op('tks.inspector_tree_fold').bl_label }}** is the arrow that folds a row. ++shift++ + click folds every row.
+    3. **A part row** shows its values under the list when you click it.
+    4. **The row menu** beside the list is greyed out until you select a row.
 
 ??? info "The columns"
     | Column | Description |
@@ -85,11 +96,14 @@ A **bright** icon has an action, a **dimmed** one has none. Click an icon to ope
 
 ## :material-play-box-multiple: Actions & Slots
 
-Pick **Actions & Slots** under the Watchlist{{ ui_mark(1) }}.
-
-The **Actions** list holds every Action in the file{{ ui_mark(2) }}. The **Slots** list holds the slots inside the active action{{ ui_mark(3) }}. Double-click a name to rename it.
+Pick **Actions & Slots** under the Watchlist. Double-click a name to rename it.
 
 {{ ui_view('inspector-lists', 600, marks=['tks_inspector_content', ('CubeAction', 'Actions'), ('Cube', 'Slots (CubeAction)')]) }}
+
+??? ui-notes "What the numbers mean"
+    1. **The view buttons** under the Watchlist switch to **Actions & Slots**.
+    2. **Actions** lists every Action in the file.
+    3. **Slots** lists the slots inside the active action.
 
 ### :material-plus-box: Creating & Removing Actions
 
@@ -355,9 +369,14 @@ Top to bottom: the bookmark preset box, one tool row, then the property groups. 
 
 Press the wrench and screwdriver button in the tool row. A pop-over opens and stays open while you work in it.
 
-In it you step the frame{{ ui_mark(1) }} and show only keyed channels{{ ui_mark(2) }}. You keep bookmarks listed{{ ui_mark(3) }}, add a material swap{{ ui_mark(4) }} and delete keys{{ ui_mark(5) }}.
-
 {{ ui_view('channel-tools-pop-channels-tools', marks=['1', 'Only Keyed on This Frame', 'Show Bookmarks Without Keys', 'Add Material Swap', 'Delete Keys']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Frame** steps the current frame, with previous and next keyframe arrows.
+    2. **Only Keyed on This Frame** shows only channels keyed on your frame.
+    3. **Show Bookmarks Without Keys** keeps bookmarked properties listed while they have no keys.
+    4. **Add Material Swap** starts a material swap for the selected object.
+    5. **{{ op('tks.delete_all_inspector_keys').bl_label }}** deletes keys. Modifier keys widen its reach.
 
 ??? info "What the pop-over holds"
     | Control | What it does |

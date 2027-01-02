@@ -7,7 +7,7 @@ icon: material/rename-box
 When you are tired of retyping render paths for every shot, take and revision.
 
 1. Open the **Output** panel in Blender's Properties editor.
-2. Check that the **Smart Output** toggle is on (it is by default).
+2. Check that **Use Patterns** is on in the **Smart Output** row (it is by default).
 3. Click the ▾ dropdown beside **File Name** and choose **Build Syntax**.
 4. The builder starts with the current name. For a new pattern, click its ▾, then **Clear All**.
 5. Click tokens in the token table to assemble a pattern, like `[scene][sep][take][sep]####.[file_format]`.

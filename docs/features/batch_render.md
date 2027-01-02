@@ -35,11 +35,17 @@ Pick **Render Mode** at the bottom of the [render menu](#the-render-menu).
 
 ### :material-menu-down: The Render Menu
 
-The queue sidebar carries one render button (:material-export:). It opens a menu of scopes — *what* to render — under **Selected Layers**{{ ui_mark(1) }}, **All Layers**{{ ui_mark(2) }} and **Other**{{ ui_mark(3) }}.
+The queue sidebar carries one render button (:material-export:). It opens a menu of scopes — *what* to render — under **Selected Layers**, **All Layers** and **Other**.
 
-Every scope row runs in the selected mode{{ ui_mark(4) }}, except two. **Active Layer Only** always renders in Blender. **Calibrate Render Times** always runs in the background. While a render runs, the render button is greyed out. An **X** appears below it to cancel.
+Every scope row runs in the selected mode, except two. **Active Layer Only** always renders in Blender. **Calibrate Render Times** always runs in the background. While a render runs, the render button is greyed out. An **X** appears below it to cancel.
 
 {{ ui_view('render-menu-one-take', marks=['SELECTED LAYERS', 'ALL LAYERS', 'OTHER', 'RENDER MODE']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Selected Layers** renders View Layers whose render toggle is on.
+    2. **All Layers** renders View Layers whatever their render toggle says.
+    3. **Other** holds the active layer, resume, retry and calibrate rows.
+    4. **Render Mode** decides whether you wait or keep working.
 
 ??? info "Every scope row"
     | Category | Row | What it renders |
@@ -62,11 +68,16 @@ Every scope row runs in the selected mode{{ ui_mark(4) }}, except two. **Active 
 
 ## :material-format-list-checkbox: Render Queue
 
-The header counts the finished layers and estimates the time{{ ui_mark(1) }}. The bar below fills as the batch runs{{ ui_mark(2) }}. The counts{{ ui_mark(3) }} show how many layers have each status.
-
-The queue lists every View Layer with a status{{ ui_mark(4) }}: **Pending**, **Rendering**, **Post**, **Saving**, **Done**, **Failed** or **Cancelled**. Its time estimate{{ ui_mark(5) }} stands beside it.
+The queue lists every View Layer with a status: **Pending**, **Rendering**, **Post**, **Saving**, **Done**, **Failed** or **Cancelled**. Its time estimate stands beside it.
 
 {{ ui_view('batch-render-batch-queue-default', 600, marks=['0/4 Layers  |  ETA: — + 4 unknown', '0.00 %', ('4', '|'), ('Pending', 'Scene  /  ViewLayer'), ('—', 'Scene  /  ViewLayer')]) }}
+
+??? ui-notes "What the numbers mean"
+    1. **The header** counts the finished layers and estimates the time.
+    2. **The bar** fills as the batch runs.
+    3. **The counts** show how many layers have each status.
+    4. **The status** says where this View Layer stands in the queue.
+    5. **The time estimate** for this View Layer stands beside its status.
 
 Above the list it reports how many view layers it will **skip for a missing camera**. Fix those from the [Camera needed](cascade.md#needed-rows) row first.
 
@@ -106,17 +117,26 @@ Each row shows the view layer's **Output Name**: the file name its tokens resolv
 
 ### :material-briefcase-outline: Render Jobs
 
-The **Render Jobs** popover tracks render jobs on disk. Press {{ keys('tks.render_jobs_popover') }} to open it. It opens at your mouse pointer, so it appears where you clicked. **Rescan Disk**{{ ui_mark(1) }} re-checks for frames that arrived from elsewhere — a render farm, another machine, a resumed batch.
+The **Render Jobs** popover tracks render jobs on disk. Press {{ keys('tks.render_jobs_popover') }} to open it. It opens at your mouse pointer, so it appears where you clicked.
 
 {{ ui_view('render-jobs-queue', marks=['tks.render_jobs_rescan', ('FILE_FOLDER', 'ViewLayer'), ('Scene_ViewLayer_0001', 'ViewLayer'), ('—', 'Render Jobs'), '— + 4 unknown', ('RENDER_ANIMATION', 'ViewLayer'), 'tks.show_external_files']) }}
 
-Each row has a **View Layer** column, and the folder icon{{ ui_mark(2) }} sits before the resolved **Output Name**{{ ui_mark(3) }}. A layer with a faulty output path reads **Invalid Path** in red, and a click opens [Output Path Faults](../interface/navigation_panel.md#output-path-faults).
+??? ui-notes "What the numbers mean"
+    1. **Rescan Disk** finds frames from a render farm, another machine or a resumed batch.
+    2. **The folder icon** shows the output folder of this layer when you hover it.
+    3. **Output Name** is the resolved file name of this layer.
+    4. **Time spent** always stands beside the total bar.
+    5. **Time left** always stands there too. Before a batch, hover it for the likely range.
+    6. **The type icon** shows the type of each job. Hover it to read it.
+    7. **The broken-chain button** opens External Files to find missing files.
 
-Beside the total bar it always shows the time spent{{ ui_mark(4) }} and the time left{{ ui_mark(5) }}. Before a batch, hover the time left to read its likely range. Each job's type is an icon{{ ui_mark(6) }}; hover it to read the type. When no view layer is enabled for rendering, a boxed note says so.
+Each row has a **View Layer** column. A layer with a faulty output path reads **Invalid Path** in red, and a click opens [Output Path Faults](../interface/navigation_panel.md#output-path-faults).
+
+When no view layer is enabled for rendering, a boxed note says so.
 
 A job that wrote a log shows a text icon in its row. It runs **{{ op('tks.render_job_open_log').bl_label }}** and opens the log file of that job: the settings it rendered with, how it ended and, for a failure, the reason. The **Job Log** setting in [Preferences ▸ Workflow](../preferences/workflow.md) picks which jobs write one: **Off**, **Failed Jobs** (the default) or **All Jobs**. A job whose output path is faulty says so instead of opening a log. When no log exists yet, Takes says that.
 
-The broken-chain button{{ ui_mark(7) }} in the header opens [External Files](external_files.md), to find files this project is missing.
+The broken-chain button in the header opens [External Files](external_files.md), to find files this project is missing.
 
 ??? info "Group by Scene"
     The **Group by Scene** button in the header switches the list. On, the scenes sit on the left and the jobs of the chosen scene on the right. Off, every job of every scene is in one list. **Start View** in Preferences → Workflow → **Render Jobs Popover** picks how the popover opens: **Per Scene** or **All Scenes**.
@@ -273,7 +293,7 @@ The **Folder** and **File Name** rows carry the same ▾ dropdown as the Propert
 
 ### :material-file-refresh: Detect Version From Disk
 
-With **Render Versioning** and **Smart Output** on, a **Version** field shows with a refresh button (:material-file-refresh:). Your path reads it through the `[rev]` token.
+With **Render Versioning** and **Smart Output** on, the Output panel has a closed **Version** part. Open it to see the **Version** field and its refresh button (:material-file-refresh:). Your path reads it through the `[rev]` token.
 
 Click it to scan the output folder and set **Version** one past the highest found. Your next batch continues the sequence instead of overwriting older renders.
 
@@ -292,11 +312,16 @@ Click it to scan the output folder and set **Version** one past the highest foun
 
 ### :material-counter: Versions, Sub-versions & Notes
 
-**Version** and **Sub-version** are the counters your version tokens resolve. Bumping **Version** resets **Sub-version** to zero.
+**Version** and **Sub-version** are the counters your version tokens resolve. The title of the **Version** part shows both numbers, such as **1.0**. Bumping **Version** resets **Sub-version** to zero.
 
-Add a **Note**{{ ui_mark(1) }} to record what changed, browse past ones{{ ui_mark(2) }} in **Version History**, and **Lock Version as Final**{{ ui_mark(3) }} to protect one.
+Add a **Note** to record what changed, browse past ones in **Version History**, and **Lock Version as Final** to protect one.
 
 {{ ui_view('version-history-notes', marks=['Noise fixed, final grade', 'v1', ('locked', 'v2')]) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Note** is a short line about what changed.
+    2. **v1** is an older entry. **Version History** lists every noted version, newest first.
+    3. **Lock Version as Final** protects one version from being reused.
 
 ??? info "The whole version block"
     - **Version / Sub-version** — compose them freely, for example
@@ -336,5 +361,5 @@ Every setting this feature adds.
 ??? info "Every batch-render setting"
     | Setting | What it does |
     | --- | --- |
-    | **Link Outputs** | Keep Standard and Compositor outputs linked (both active together) |
-    | **Stamp Note** | Resolve Smart Syntax tokens into the render metadata Note at render time, then restore your template afterwards (the source below is never overwritten). Enable Metadata > Note to display it on the render |
+    | **Save** | Which files a render writes: the image, the File Output nodes, or both. See [Output Panel Controls](smart_output.md#output-panel-controls) |
+    | **Use Tokens** | In the **Metadata > Note** panel of the Output tab. Your template with tokens becomes the note of each render. Blender's own note text comes back afterwards, and your template is never overwritten. Turn on the **Note** checkbox in the panel's title to show it on the render |

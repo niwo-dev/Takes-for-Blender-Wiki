@@ -35,6 +35,11 @@ Project presets travel with one file. **Shared** presets are for a studio standa
 
 {{ ui_view('prefs-data-storage-neutral', 700, until='presets_local_dir', marks=['Storage', 'presets_shared_dir', 'tks.toggle_shared_presets_lock']) }}
 
+??? ui-notes "What the numbers mean"
+    1. **Storage** is the part to open under *Preferences ▸ Data*.
+    2. **Shared** points at a folder everyone can reach.
+    3. **Lock Shared Folder** stays on, so the add-on cannot write there.
+
 ??? info "The four tiers, and why Shared is locked"
     | Tier | Lives | Use it for |
     |---|---|---|

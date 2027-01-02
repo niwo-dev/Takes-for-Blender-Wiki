@@ -69,11 +69,14 @@ A default preset is the one a file starts with when it has not picked one of its
 
 ## :material-magnify: Managing Presets
 
-Everything day-to-day happens on the preset row itself.
-
-Click the field{{ ui_mark(1) }} to search and pick a preset. The **X**{{ ui_mark(2) }} clears it. The **pencil**{{ ui_mark(3) }} renames or moves it.
+Everything day-to-day happens on the preset row itself: pick a preset, clear it or rename it.
 
 {{ ui_view('render-presets-saved', 460, marks=['Preview', 'tks.select_preset', 'tks.edit_render_preset']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **The preset field**: click it to search and pick a preset.
+    2. **X** clears the preset from the row.
+    3. **The pencil** renames the preset or moves it.
 
 On the Properties editor rows, except **File Output**, a pick only loads the settings. A later switch can replace them. To assign a preset to the scene, use the rows in **Globals > Presets**.
 

@@ -259,13 +259,14 @@ The Navigation panel says so, in a warning row. Its **▾** menu fixes it on the
 
 The world row is off by default. To see it, switch on **{{ pref('world_needed_warning').label }}** under *Preferences ▸ Workflow ▸ Automations ▸ World*, with [Show Advanced](../preferences/index.md#show-advanced) on.
 
-**Reapply Inherited Camera**{{ ui_mark(1) }} puts back the camera it had. It is greyed when there is none.
-
-**Select Existing Camera…**{{ ui_mark(2) }} opens a search popup, *Assign Camera*. Your pick goes to the adopt tier.
-
-**New Camera**{{ ui_mark(3) }} creates one, assigns it, and aligns it to your current view. **+** does the same.
+The camera row's menu has three ways to fix a missing camera.
 
 {{ ui_view('camera-needed-menu-one-take', marks=['Reapply Inherited Camera', 'Select Existing Camera...', 'New Camera']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Reapply Inherited Camera** puts back the camera it had. Greyed when there is none.
+    2. **Select Existing Camera…** opens the *Assign Camera* search. Your pick goes to the adopt tier.
+    3. **New Camera** creates one, assigns it and aligns it to your view. **+** does the same.
 
 The world row's menu offers the same three for worlds: **Reapply Inherited World**, **Select Existing World…** and **New World**.
 
@@ -306,8 +307,14 @@ For a camera or world you picked, **✓** opens a menu. It asks which tier shoul
 
 On a narrow panel the row icons collapse behind one **overflow** dot.
 
-Click it to open the editor for a property. The title names the row you clicked{{ ui_mark(1) }}. The list holds the properties, and a bright one is set at this tier{{ ui_mark(2) }}. The picked property's editor stands on the right{{ ui_mark(3) }}.
+Click it to open the editor for a property.
 
-++alt++-click an icon in the list{{ ui_mark(4) }} to clear **everything** for that property at that tier — the value, its rule, and its preset slot together.
+++alt++-click an icon in the list to clear **everything** for that property at that tier — the value, its rule, and its preset slot together.
 
 {{ ui_view('overflow-popover-example', marks=['View Layer: Detail', 'Action', "Camera Override for 'Detail'", ('tks.overflow_icon_click', 'World')]) }}
+
+??? ui-notes "What the numbers mean"
+    1. **The title** names the row you clicked.
+    2. **The list** holds the properties. A bright one is set at this tier.
+    3. **The editor** of the picked property stands on the right.
+    4. **An icon in the list** takes ++alt++-click to clear everything for its property.

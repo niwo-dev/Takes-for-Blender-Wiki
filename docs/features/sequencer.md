@@ -27,6 +27,11 @@ It names the take this frame stands for, and — when they differ — the one yo
 
 {{ ui_view('sequencer-takes-sequencer-cache-kept-off', 300, marks=['Scene Follow', 'Renders', 'Came from: Shot · ViewLayer']) }}
 
+??? ui-notes "What the numbers mean"
+    1. **Timeline** is the mode button. Click it to switch the timeline on or off.
+    2. **Renders** shows what this frame will render as.
+    3. **Came from** returns you to the scene and view layer you left.
+
 | Row | Meaning |
 |-----|---------|
 | {{ ui_mark(1) }} **Timeline** | The same mode button the [navigation header](../interface/navigation_panel.md) carries, so you can reach it without leaving the sequencer. Click it to switch the timeline on or off, ++shift++ + click it to pick a mode, ++alt++ + click it for the settings behind them. |

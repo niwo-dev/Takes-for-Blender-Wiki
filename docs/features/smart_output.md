@@ -12,7 +12,7 @@ You write the pattern once. Every render fills in the current scene, take, camer
 ## :material-toggle-switch: Enabling Smart Output
 
 1. Open the **Output** panel in Blender's Properties editor.
-2. Switch on the **Smart Output** toggle.
+2. Turn on **Use Patterns** in the **Smart Output** row.
 3. Write your **Folder** and **File Name** patterns using tokens.
 
 Smart Output replaces the standard output path in that panel.
@@ -21,23 +21,31 @@ Smart Output replaces the standard output path in that panel.
 
 ## :material-tune: Output Panel Controls
 
-The buttons beside the **Smart Output** toggle choose where renders go. They are gray while Smart Output is off. Each pattern field below has its own buttons.
+**Save** chooses which files a render writes. It is gray while **Use Patterns** is off. Each pattern field below has its own buttons.
 
-{{ ui_view('output-lesson', 560, until='Sub-version', marks=['Standard', 'Compositor', 'tks_output_linked', 'TKS_PT_dir_pattern_actions', 'tks.browse_directory']) }}
+{{ ui_view('output-lesson', 560, until='Scene_ViewLayer_001_Take_001_0001.png', marks=['Use Patterns', 'Standard + Compositor', 'TKS_PT_dir_pattern_actions', 'tks.browse_directory']) }}
 
 ??? ui-notes "What the numbers mean"
-    1. **Standard** saves to the folder and file name below.
-    2. **Compositor** saves through the File Output nodes of the compositor.
-    3. **The link icon** turns on both at once.
-    4. **The arrow** opens the actions of this field: build the pattern, insert a token, reset or clear it.
-    5. **The folder button** picks the output folder. Hold ++shift++ and click to open it in your file explorer.
+    1. **Use Patterns** turns Smart Output on. The patterns then name your files.
+    2. **Save** picks which files a render writes: the image, the File Output nodes, or both.
+    3. **The arrow** opens the actions of this field: build the pattern, insert a token, reset or clear it.
+    4. **The folder button** picks the output folder. Hold ++shift++ and click to open it in your file explorer.
+
+??? info "What each choice in Save does"
+    | Choice | What a render writes |
+    |--------|----------------------|
+    | **Standard + Compositor** | The image in the output path, and what the File Output nodes write. |
+    | **Standard Only** | Only the image in the output path. The File Output nodes write nothing. |
+    | **Compositor Only** | Only what the File Output nodes write. An animation still writes its frames to the output path. |
+
+    **Nothing Saved** shows in red when a preset or a script turned both off. Pick one of the other choices.
 
 ??? info "More controls in these rows"
     | Control | What it does |
     |---------|--------------|
     | **▾ per-field dropdown** | Each pattern field's actions in one place: **Build Syntax**, **Make Absolute** / **Make Relative** (directory fields only), an **Insert Token** quick-pick of the field's most-used tokens, **{{ op('tks.reset_directory').bl_label }}**, **Clear Last Token**, and **Clear All**. |
     | **{{ op('tks.sync_brackets').bl_label }}** (red refresh icon) | Appears beside a field only when its tokens use a bracket style other than the current preference; click to convert them. Curly `{...}` tokens do not count. |
-    | **Version** counter | The value the `{rev}` token resolves to, kept per scene or per view layer (**{{ pref('smart_output_render_version_scope').label }}** in Preferences). Its refresh button scans the output folder and continues from the highest version found on disk. |
+    | **Version** | A closed part of the Output panel. Its title shows the number, such as **1.0**. It is the value the `{rev}` token resolves to, kept per scene or per view layer (**{{ pref('smart_output_render_version_scope').label }}** in Preferences). Its refresh button scans the output folder and continues from the highest version found on disk. |
 
 ## :material-code-tags: Token Syntax
 
@@ -231,11 +239,17 @@ These few cover most jobs:
 
 ## :material-gesture-tap-button: Build Syntax (Token Builder)
 
-**Build Syntax** assembles a pattern by clicking instead of typing. Open it from the ▾ dropdown beside a pattern field. File Output slots and **Stamp Note** have a pencil button instead.
+**Build Syntax** assembles a pattern by clicking instead of typing. Open it from the ▾ dropdown beside a pattern field. File Output slots and the stamp note have a pencil button instead.
 
-The pattern appears twice: as an editable field on top{{ ui_mark(1) }}, and as movable chips below{{ ui_mark(2) }}. A searchable token table fills the rest: token groups on the left{{ ui_mark(3) }}, and each token with its result and description{{ ui_mark(4) }}.
+The pattern appears twice, and a searchable token table fills the rest.
 
 {{ ui_view('token-builder', marks=['//renders/[scene]', '[scene]', 'Object', '[world]']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **The editable field** on top holds the pattern. You can type into it.
+    2. **The movable chips** below show the same pattern piece by piece.
+    3. **The token groups** sit on the left. Click one to see its tokens.
+    4. **A token row** shows the token with its result and description.
 
 Your edits stay in a draft. Nothing reaches the real field until you click the red **Apply** checkmark.
 

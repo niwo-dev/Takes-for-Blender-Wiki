@@ -12,6 +12,11 @@ Two folders you can point anywhere — a personal one and a team one.
 
 {{ ui_view('prefs-data-storage-neutral', 700, marks=['presets_local_dir', 'presets_shared_dir', 'tks.toggle_shared_presets_lock']) }}
 
+??? ui-notes "What the numbers mean"
+    1. **Local Presets Folder** is your personal preset directory.
+    2. **Shared Presets Folder** is the team preset directory.
+    3. **Lock Shared Folder** stops the add-on writing into the shared folder.
+
 | Setting | What it does |
 |---------|--------------|
 | {{ ui_mark(1) }} **Local Presets Folder** | Your personal preset directory. |
@@ -62,9 +67,14 @@ So Takes keeps a safety copy on disk, refreshed as you work. If the storage goes
 
 ## :material-palette-swatch: Presets
 
-{{ ui_mark(1) }} **Master Default** sets the tier that *new* presets are saved to. Each of the nine preset types can override it with the {{ ui_mark(2) }} chain button on its row.
+Pick where *new* presets are saved. Each of the nine preset types can have its own tier, set on its row.
 
 {{ ui_view('prefs-data-presets', 700, marks=['Master Default', ('tks.toggle_preset_override', 'Render'), 'Default Presets']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Master Default** sets the tier that new presets are saved to.
+    2. **The chain button** lets one preset type override the **Master Default**.
+    3. **Default Presets** holds what a file starts with when it picked none.
 
 | Tier | Where it writes |
 |------|-----------------|
@@ -73,7 +83,7 @@ So Takes keeps a safety copy on disk, refreshed as you work. If the storage goes
 | **Shared** | The Shared Presets Folder above. |
 | **Local** | The Local Presets Folder above. |
 
-The nine types: Render, Output, File Output, View Layer, Color Management, Camera, World, Material, Bookmark. The {{ ui_mark(3) }} **Default Presets** section [has its own text below](#default-presets).
+The nine types: Render, Output, File Output, View Layer, Color Management, Camera, World, Material, Bookmark. The **Default Presets** section [has its own text below](#default-presets).
 
 ??? info "The storage buttons"
     **{{ op('tks.toggle_preset_override').bl_label }}** gives one preset type its own tier. **{{ op('tks.reset_preset_field').bl_label }}** sends it back to the Master Default, **{{ op('tks.reset_all_preset_fields').bl_label }}** does that for all nine.

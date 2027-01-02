@@ -73,9 +73,14 @@ Every box also carries a **✕** that hides its whole category everywhere at onc
 
 Row heights for the add-on's lists, from 5 to 30 rows.
 
-**Default Rows** is the master{{ ui_mark(1) }}. It applies to every list you have not given its own height. The lists sit in groups below it, such as **Context**{{ ui_mark(2) }} for the takes tree and **System**{{ ui_mark(3) }} for the monitors. The groups with one row per list show only with [Show Advanced](index.md#show-advanced) on.
+**Default Rows** applies to every list you have not given its own height. The lists sit in groups below it. The groups with one row per list show only with [Show Advanced](index.md#show-advanced) on.
 
 {{ ui_view('prefs-ui-lists', 700, marks=['10', 'Context', 'System']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Default Rows** is the master height for lists without their own.
+    2. **Context** is the group that holds the list of the takes tree.
+    3. **System** is the group that holds the lists of the monitors.
 
 Each list can follow the global row height or carry its own: **{{ op('tks.toggle_list_override').bl_label }}** switches that on, **{{ op('tks.reset_list_field').bl_label }}** returns one list to the global value and **{{ op('tks.reset_all_list_fields').bl_label }}** all of them.
 
@@ -111,9 +116,17 @@ The icon sets, and the look of the takes tree and of every list. For what the sw
 
 ### :material-format-list-bulleted: Icon Sets { #tree-icon-sets }
 
-The list holds one row per set. **All** and **Used** are always the first two rows{{ ui_mark(1) }}. A bright icon in a row is in that list; click it to change that.
+The list holds one row per set. A bright icon in a row is in that list; click it to change that.
 
 {{ ui_view('prefs-ui-tree', 700, marks=[('Used', 'Tree'), ('hidden', 'Animation'), 'tks.tree_icon_set_add', 'tks.tree_icon_set_remove', 'TKS_MT_tree_icon_modes', 'Drop-down']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **All** and **Used** are always the first two rows.
+    2. **The eye**, when closed, takes a set out of the tree title.
+    3. **+** adds a set as a copy of the selected one.
+    4. **−** removes the selected set, after asking.
+    5. **The ⌄ menu** switches **All** and **Used** on or off.
+    6. **{{ pref('tree_icon_sets_as').label }}** picks **Drop-down** or **Buttons** in the tree title.
 
 ???+ info "What you can do in the list"
     | Control | What it does |

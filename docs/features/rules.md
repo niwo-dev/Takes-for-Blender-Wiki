@@ -57,6 +57,10 @@ Give the rule to any row of the Takes Tree, here to the View Layer Group *Detail
 
 {{ ui_view('overflow-popover-rule', marks=['Output Rule', 'Close-Up Quality']) }}
 
+??? ui-notes "What the numbers mean"
+    1. **Output Rule** is the entry to choose on the left.
+    2. **The rule field** picks the rule. Its presets show below.
+
 A camera or world rule goes under **Camera** or **World** on the left, in the field **Rule**. On a Scene Group, a View Layer Group or a take, a camera rule is only stored for now. It does not change the camera.
 
 If the row shows a **gear** icon, click the gear instead. **Output Rule** is then not under the three dots.
@@ -80,6 +84,11 @@ A rule's preset follows the same order as a preset you set yourself: a rule on a
 3. In the *Preset Rules for: <name>* box, click a preset{{ ui_mark(2) }} and pick another one. The **X**{{ ui_mark(3) }} empties the slot.
 
 {{ ui_view('globals-rules-filled', 460, marks=['Close-Up Quality', 'High Samples', ('tks.unlink_tag_preset', 'Render')]) }}
+
+??? ui-notes "What the numbers mean"
+    1. **The rule** in the list: select it to edit its presets.
+    2. **A preset** in the rule box: click it to pick another one.
+    3. **X** empties the preset slot.
 
 Your change reaches every tier using that rule on the next sync.
 

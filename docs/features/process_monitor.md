@@ -75,9 +75,13 @@ Use it to silence a whole subsystem without restarting Blender. Switch it back o
 
 Every click flips live state — no restart needed.
 
-Click the eye icon on a row{{ ui_mark(1) }} for one process, a group's master switch{{ ui_mark(2) }} for the whole group, or a chevron{{ ui_mark(3) }} to fold a group.
-
 {{ ui_view('monitoring-process', 600, marks=['Adoption Card Stand-Down', ('tks.pm_toggle_feature', 'Core'), ('tks.pm_toggle_group_expand', 'Core'), 'tks.clear_pycache']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **The eye icon** on a row switches that one process on or off.
+    2. **The master switch** of a group flips every process in that group together.
+    3. **The chevron** of a group folds or unfolds that group.
+    4. **{{ op('tks.clear_pycache').bl_label }}**, the trash button beside the list, deletes the add-on's cached bytecode folders.
 
 ??? tip "Modifier clicks"
     | Shortcut | Action |
@@ -90,7 +94,7 @@ Click the eye icon on a row{{ ui_mark(1) }} for one process, a group's master sw
 
     Full list on [Keyboard Shortcuts](../interface/hotkeys.md).
 
-**{{ op('tks.clear_monitor_filters').bl_label }}** switches a monitor's bucket filter and search off. The sidebar next to the list has a trash button{{ ui_mark(4) }}, **{{ op('tks.clear_pycache').bl_label }}**, that deletes the add-on's cached bytecode folders.
+**{{ op('tks.clear_monitor_filters').bl_label }}** switches a monitor's bucket filter and search off.
 
 ??? tip "Bisecting viewport lag"
     Switch groups off one at a time, scrub the timeline after each, and watch the
@@ -121,11 +125,18 @@ While some processes are dead, a red **Restart N Dead** button also appears unde
 
 The **Undo Monitor** writes down everything the add-on does around one Ctrl+Z, in order, so you can read a press instead of guessing at it.
 
-Pick **Undo Monitor** under **Monitoring** in the panel drop-down. Press **{{ op('tks.undo_monitor_record').bl_label }}**, then do the undo you want to look at. The header counts the steps on the tape{{ ui_mark(1) }}.
+Pick **Undo Monitor** under **Monitoring** in the panel drop-down. Press **{{ op('tks.undo_monitor_record').bl_label }}**, then do the undo you want to look at.
 
-Beside the list stand **{{ op('tks.um_settings_popover').bl_label }}**{{ ui_mark(2) }}, the record button{{ ui_mark(3) }}, the copy button{{ ui_mark(4) }} and the tape file button{{ ui_mark(5) }}.
+The picture shows the header and the buttons beside the list.
 
 {{ ui_view('monitoring-undo', 600, marks=['Undo Monitor  (0 steps)', 'tks.um_settings_popover', 'tks.undo_monitor_record', 'tks.undo_monitor_copy', 'tks.um_log_files']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **The header** counts the steps on the tape.
+    2. **{{ op('tks.um_settings_popover').bl_label }}** sets how many steps and which columns show.
+    3. **{{ op('tks.undo_monitor_record').bl_label }}** is the record button. It starts or stops recording.
+    4. **{{ op('tks.undo_monitor_copy').bl_label }}** is the copy button. It copies the open tape's steps.
+    5. **{{ op('tks.um_log_files').bl_label }}** is the tape file button. It picks the file and session.
 
 ??? info "The step kinds"
     Each row has an icon for its kind. Click the icon, or a button in the bar above the list, to show only that kind. Click it again to show everything.

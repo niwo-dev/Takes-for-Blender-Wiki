@@ -36,13 +36,18 @@ Click the camera icon on the new layer's row and choose **New Camera**. Each lay
 
 ## 6. Switch on Smart Output
 
-Open the **Output** panel in Blender's Properties editor. **Smart Output** is already on in a new file. If it is off, turn it on.
+Open the **Output** panel in Blender's Properties editor. **Use Patterns** in the **Smart Output** row is already on in a new file. If it is off, turn it on.
 
 ## 7. Name the output
 
-Set **Folder**{{ ui_mark(1) }} to `//renders/`. Set **File Name**{{ ui_mark(2) }} to `[scene][sep][view_layer][sep][take][sep]####.[file_format]`. Below the field, the panel previews the real name{{ ui_mark(3) }}.
+Set **Folder** to `//renders/`. Set **File Name** to `[scene][sep][view_layer][sep][take][sep]####.[file_format]`.
 
 {{ ui_view('output-lesson', 560, until='Scene_ViewLayer_001_Take_001_0001.png', marks=['//renders/', '[scene][sep][view_layer][sep][take][sep]####.[file_format]', 'Scene_ViewLayer_001_Take_001_0001.png']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Folder** is where the files go. // means the folder of your saved file.
+    2. **File Name** is the pattern for the name of each file.
+    3. **The preview** shows the real name that the pattern gives.
 
 ## 8. Render the batch
 

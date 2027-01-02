@@ -32,6 +32,11 @@ Each Materials row owns one pool of materials and one target collection. The swa
 
 {{ ui_view('variants-bottle', 460, marks=[('tks.vsw_mat_collection_popover', 'Body'), 'tks.vsw_tree_smart_add', 'Label']) }}
 
+??? ui-notes "What the numbers mean"
+    1. **The collection button** on the Body row picks the body collection.
+    2. **+** adds a second Materials row, named Cap.
+    3. **Label** is the third Materials row, with the label collection.
+
 ### 3. Fill the Pools
 1. {{ ui_mark(1) }} Expand "Body" to see its pool. The number in front of each slot is its pool index, counted from 0.
 2. {{ ui_mark(2) }} Drop the matte black material into slot 0. A new empty slot appears below it.
@@ -40,6 +45,11 @@ Each Materials row owns one pool of materials and one target collection. The swa
 
 {{ ui_view('variants-bottle-pool', 460, marks=[('tks.vsw_tree_toggle', 'Body'), 'Black_Matte', 'Alu_Brushed']) }}
 
+??? ui-notes "What the numbers mean"
+    1. **Body** expands to show its pool, counted from 0.
+    2. **Slot 0** takes the matte black material.
+    3. **Slot 1** takes the aluminum material, before rose gold in slot 2.
+
 ### 4. Create States
 1. {{ ui_mark(1) }} Rename the starter State "default" to "Matte Black".
 2. {{ ui_mark(2) }} Select the State row and click **+** to add a State. Name it "Aluminum", then add "Rose Gold" the same way.
@@ -47,6 +57,12 @@ Each Materials row owns one pool of materials and one target collection. The swa
 4. {{ ui_mark(4) }} Pick "Aluminum" the same way and set every pool index to 1, then "Rose Gold" with 2.
 
 {{ ui_view('variants-bottle', 460, marks=['Matte Black', 'tks.vsw_tree_smart_add', ('tks.vsw_set_edit_state', 'Matte Black'), ('1', 'Body')]) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Matte Black** is the starter State, renamed from "default".
+    2. **+** adds a State, such as Aluminum or Rose Gold.
+    3. **The box icon** opens the "Matte Black" State for editing.
+    4. **The pool index** picks the material: 0, 1 or 2 here.
 
 ??? info "What the Parts are for"
     The **Parts** group is not needed for a pure material change. A Part holds a

@@ -86,11 +86,17 @@ The loop is always the same: category → token → source, reads, format → ch
 
 ## :material-folder-cog: Managing your tokens
 
-Every token row carries a **pencil**{{ ui_mark(1) }} to edit it, a **★**{{ ui_mark(2) }} to favourite it, a **👁**{{ ui_mark(3) }} to hide it, and an **✕**{{ ui_mark(4) }} to delete it.
-
-Categories are only labels. Click a category title{{ ui_mark(5) }} to rename the group, or its icon{{ ui_mark(6) }} to pick a new one.
+Each token row and category title has its own controls. Categories are only labels.
 
 {{ ui_view('prefs-workflow-token-preset', 700, marks=['tks.custom_token_edit', 'tks.custom_token_toggle_favorite', 'tks.custom_token_toggle_hidden', 'tks.custom_token_remove', 'Project', 'tks.custom_token_pick_category_icon']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **The pencil** opens the token so you can edit it.
+    2. **★** marks the token as a favourite.
+    3. **👁** hides the token on this row.
+    4. **✕** deletes the token on this row.
+    5. **The category title** renames the whole group when you click it.
+    6. **The category icon** lets you pick a new one when you click it.
 
 ??? info "Every control on a token row"
     - **Editing** — the **pencil** ({{ op('tks.custom_token_edit').bl_label }})

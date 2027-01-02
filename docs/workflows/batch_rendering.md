@@ -16,12 +16,17 @@ When you want one click to render every View Layer, each with its own camera, wo
 ## :material-folder-cog: Setup Smart Output
 
 ### 1. Define Output Pattern
-The Output panel has a **Folder** field{{ ui_mark(1) }} and a **File Name** field{{ ui_mark(2) }}. Below the field, it previews the real name{{ ui_mark(3) }}. The picture shows other patterns than the ones you set here.
+The Output panel has a field for the folder and one for the file name. The picture shows other patterns than the ones you set here.
 
 {{ ui_view('output-lesson', 560, until='Scene_ViewLayer_001_Take_001_0001.png', marks=['//renders/', '[scene][sep][view_layer][sep][take][sep]####.[file_format]', 'Scene_ViewLayer_001_Take_001_0001.png']) }}
 
+??? ui-notes "What the numbers mean"
+    1. **Folder** is where the files go. // means the folder of your saved file.
+    2. **File Name** is the pattern for the name of each file.
+    3. **The preview** shows the real name that the pattern gives.
+
 1. Go to **Properties > Output**.
-2. Check that **Smart Output** is on (it is by default).
+2. Check that **Use Patterns** is on (it is by default).
 3. Set the Folder:
 
     ```

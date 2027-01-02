@@ -23,9 +23,15 @@ Press it again after you change paths outside Takes. The other actions ask for i
 
 ## :material-file-tree: The Files List { #files-list }
 
-The list groups files by folder{{ ui_mark(1) }}, with a count and a found or missing mark on each folder{{ ui_mark(2) }}. A missing file shows why: **not found**, **unreachable**{{ ui_mark(3) }} or **not loaded**. The arrow at the left of a folder{{ ui_mark(4) }} runs **{{ op('tks.external_files_fold').bl_label }}**. ++shift++ + click opens or closes every folder at once.
+The list groups files by folder. A missing file shows why: **not found**, **unreachable** or **not loaded**.
 
 {{ ui_view('external-files-tab', 560, marks=['//audio', ('2', '//textures/wood'), ('unreachable', 'oak_albedo.png'), ('tks.external_files_fold', 'Z:/Projects/Kitchen_Promo_2027/02_assets/tex')]) }}
+
+??? ui-notes "What the numbers mean"
+    1. **The folder** groups the files that are in it.
+    2. **The folder count** has a found or missing mark beside it.
+    3. **unreachable** says why this file is missing.
+    4. **The folder arrow** runs **{{ op('tks.external_files_fold').bl_label }}**. ++shift++ + click opens or closes every folder.
 
 ??? info "The stats row and filters"
     - The row above the list counts **Missing files** and **Found files**, then one count per kind: **Images**, **Movies**, **Sounds**, **Fonts**, **Volumes**, **Caches**, **Libraries**, **Other**. A kind with no files is left out.
@@ -51,9 +57,13 @@ The **Used by** box shows who uses the files you pick: materials with the object
 
 ## :material-magnify: Search and Fix { #search-and-fix }
 
-**{{ op('tks.missing_files_fix').bl_label }}** (the magnifier beside the list{{ ui_mark(1) }}) looks for the missing files and points them at what it finds. It acts on the ticked missing files{{ ui_mark(2) }}, else on all shown missing files. Ctrl+Z takes the new paths back.
+**{{ op('tks.missing_files_fix').bl_label }}** (the magnifier beside the list) looks for the missing files and points them at what it finds. Ctrl+Z takes the new paths back.
 
 {{ ui_view('external-files-ticked', 560, marks=['VIEWZOOM', ('tks_selected', 'oak_albedo.png')]) }}
+
+??? ui-notes "What the numbers mean"
+    1. **The magnifier** runs the search for missing files.
+    2. **The tick** picks this file. With no missing file ticked, all shown ones are searched.
 
 ??? info "Where it looks, and what it leaves alone"
     1. The folder you picked for this search, with the folder button.
@@ -65,9 +75,14 @@ The **Used by** box shows who uses the files you pick: materials with the object
 
 ## :material-routes: Path Style { #path-style }
 
-**{{ op('tks.external_files_path_style').bl_label }}** stores the paths of the files as relative (starting with //){{ ui_mark(1) }} or as full paths{{ ui_mark(2) }}. Pick **Make Relative** or **Make Absolute** in the Files menu{{ ui_mark(3) }}. Save the file first. Ctrl+Z takes it back.
+**{{ op('tks.external_files_path_style').bl_label }}** stores the paths of the files as relative (starting with //) or as full paths. Pick **Make Relative** or **Make Absolute** in the Files menu. Save the file first. Ctrl+Z takes it back.
 
 {{ ui_view('external-files-tab', 560, marks=['//textures/wood', 'Z:/Projects/Kitchen_Promo_2027/02_assets/tex', 'TKS_MT_ExternalFilesMenu']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **A relative path** starts with //, as this folder does.
+    2. **A full path** is the other way to store a folder.
+    3. **The Files menu** holds **Make Relative** and **Make Absolute**.
 
 ??? info "What stays as it is"
     Found and missing files change. Libraries, linked data and files on another drive stay as they are, and the message counts them. A render or a collect that runs stops it.
@@ -83,9 +98,14 @@ The **Used by** box shows who uses the files you pick: materials with the object
 
 ## :material-text-box-check: Result { #result }
 
-After a search or a collect, a **Result** section opens under the lists. Its title counts what happened{{ ui_mark(1) }}. It lists the changed files with their new folder{{ ui_mark(2) }}, the libraries found, and notes such as files left out. **{{ op('tks.external_files_copy').bl_label }}**{{ ui_mark(3) }} copies the whole result to the clipboard.
+After a search or a collect, a **Result** section opens under the lists. It also lists the libraries found, and notes such as files left out.
 
 {{ ui_view('external-files-searched', 560, marks=['Last search: 2 fixed, 2 still missing', 'oak_albedo.png', 'tks.external_files_copy']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **The Result title** counts what happened.
+    2. **A changed file** is listed here with its new folder.
+    3. **{{ op('tks.external_files_copy').bl_label }}** copies the whole result to the clipboard.
 
 ## :material-menu: The Files Menu { #files-menu }
 

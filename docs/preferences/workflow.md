@@ -29,7 +29,7 @@ Several of these settings show only with [Show Advanced](index.md#show-advanced)
 
     | Setting | Type | Default | Description |
     |---------|------|---------|-------------|
-    | **{{ pref('smart_output_apply_to_f12').label }}** | bool | Off | When off, ++f12++ keeps Blender's native render behaviour: literal filepath, no token resolution. When on, ++f12++ / ++ctrl+f12++ resolve Smart Output tokens and obey the Standard / Compositor output toggles. Batch renders use Smart Output either way. |
+    | **{{ pref('smart_output_apply_to_f12').label }}** | bool | Off | When off, ++f12++ keeps Blender's native render behaviour: literal filepath, no token resolution. When on, ++f12++ / ++ctrl+f12++ resolve Smart Output tokens and follow the **Save** choice of the Output panel. Batch renders use Smart Output either way. |
     | **{{ pref('smart_output_bracket_style').label }}** | enum | `[token]` | Bracket style for [Smart Output](../features/smart_output.md#bracket-styles) tokens — seven styles, from `[scene]` to `#scene#`. |
     | **{{ pref('smart_output_auto_sync_brackets').label }}** | bool | Off | Changing **Syntax Brackets** converts every output field and the two default names on its own. See [Bracket Styles](../features/smart_output.md#bracket-styles). |
     | **{{ pref('use_render_versioning').label }}** | bool | On | Count up a render version each time you render. |
@@ -98,9 +98,16 @@ Name templates for everything the addon creates — actions, slots, takes, varia
 
 They use [Smart Output tokens](../features/smart_output.md). The arrow menu beside every field holds **Build Syntax**, which opens the token builder.
 
-The page groups the templates: **Actions**{{ ui_mark(1) }}, slots{{ ui_mark(2) }}, **Takes**{{ ui_mark(3) }}, **Variants**{{ ui_mark(4) }} and **Presets**{{ ui_mark(5) }}.
+The page groups the templates: **Actions**, slots, **Takes**, **Variants** and **Presets**.
 
 {{ ui_view('prefs-workflow-syntax', 700, marks=[('Actions', 'Syntax'), 'Slots - Global', 'Takes', 'Variants', 'Presets']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Actions** names the action on each cascade tier.
+    2. **Slots** names action slots, such as scene, world and object slots.
+    3. **Takes** holds the name templates for takes.
+    4. **Variants** holds the name templates for variants.
+    5. **Presets** holds the name templates for saved presets.
 
 ??? info "Editing a template is safe"
     Templates are always editable. Links are identity-based, so changing a
@@ -205,6 +212,11 @@ The token registry. Your [Custom Tokens](../features/custom_tokens.md) live here
 The preset row and **Custom Tokens** show only with [Show Advanced](index.md#show-advanced) on.
 
 {{ ui_view('prefs-workflow-token', 700, marks=['Select', 'Custom Tokens', 'Built-in Tokens (reference)']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **The preset row** holds saved sets of your tokens.
+    2. **Custom Tokens** holds your own tokens, in categories.
+    3. **Built-in Tokens (reference)** lists every shipped token, read-only.
 
 | Area | Holds |
 |------|-------|

@@ -38,6 +38,13 @@ opens a small menu: one row per state, then a line, then **Show All States**.
 
 {{ ui_view('diff-state-menu-one-take', marks=['Drift State', 'Take State', 'Parent State', 'Rest State', 'Show All States']) }}
 
+??? ui-notes "What the numbers mean"
+    1. **Drift State** shows only objects that drifted from the Rest State.
+    2. **Take State** shows only objects this take keys.
+    3. **Parent State** shows only objects a tier above keys.
+    4. **Rest State** shows only objects with keys in the Rest action.
+    5. **Show All States** shows all four states at once.
+
 | Choice | What the viewport shows |
 |---|---|
 | {{ ui_mark(1) }} **Drift State** | Only objects that drifted from the Rest State |

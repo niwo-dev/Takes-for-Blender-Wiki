@@ -16,9 +16,15 @@ In Blender, choose **File → New → General**. You get the default cube, camer
 
 Press ++n++ in the 3D Viewport and click the **Takes** tab. The sidebar starts on **Inspector**. Open that menu at the top right and pick **Context**.
 
-The tree shows your scene{{ ui_mark(1) }} and its View Layer{{ ui_mark(2) }}. The **+** button{{ ui_mark(3) }} adds new things. The camera icon{{ ui_mark(4) }} gives that row a camera.
+The tree shows your scene and its View Layer.
 
 {{ ui_view('context-auto-fresh-tree', 600, marks=['Scene', 'ViewLayer', 'TKS_MT_FullAddMenu', ('tks.vl_camera_popover', 'ViewLayer')]) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Scene** is the row of your scene.
+    2. **ViewLayer** is the View Layer inside your scene.
+    3. **The + button** adds new things.
+    4. **The camera icon** gives its row a camera.
 
 ## 3. Add your first take
 

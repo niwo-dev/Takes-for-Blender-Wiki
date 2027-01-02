@@ -24,9 +24,15 @@ Switch between the addon's side-panel views without taking your hand off the mou
 
 Press ++ctrl+shift+c++ in the 3D Viewport. This pie is on by default.
 
-Flick left for **Tree View**{{ ui_mark(1) }} and right for **Watchlist**{{ ui_mark(2) }}. Flick up for **Rules**{{ ui_mark(3) }} and down for **Animation**{{ ui_mark(4) }}.
+Flick in a direction to show or hide that view.
 
 {{ ui_view('pie-navigation-one-take', marks=['Tree View', 'Watchlist', 'Rules', 'Animation']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Tree View**: flick left. It toggles the Takes Tree panel.
+    2. **Watchlist**: flick right. It toggles the Inspector's Watchlist page.
+    3. **Rules**: flick up. It toggles the Rules mode in Globals.
+    4. **Animation**: flick down. It toggles the Inspector's Animation view.
 
 ??? info "Default layout"
     Each cell shows the direction and the action assigned to it. The cursor icon
@@ -57,9 +63,15 @@ Every slot can hold any one of nine actions.
 
 ## :material-image-multiple: F12 Render Pie
 
-Pick **what** to render — this layer{{ ui_mark(1) }}, this scene{{ ui_mark(2) }}, every scene{{ ui_mark(3) }}, only the failed ones{{ ui_mark(4) }} — and the pie starts that batch.
+Pick **what** to render — this layer, this scene, every scene, only the failed ones — and the pie starts that batch.
 
 {{ ui_view('pie-render-scope-one-take', marks=['Active Layer Only', 'Selected Layers · This Scene', 'Selected Layers · All Scenes', 'Retry Failed']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Active Layer Only** renders just the active View Layer.
+    2. **Selected Layers · This Scene** renders this scene's View Layers whose render icon is on.
+    3. **Selected Layers · All Scenes** renders every scene's View Layers whose render icon is on.
+    4. **Retry Failed** renders again only the View Layers that failed or were cancelled.
 
 It takes over ++f12++, so it ships off. Switch on **Enable F12 Render Pie** in *Workflow > Pie & Misc*.
 
@@ -119,11 +131,19 @@ Ten actions, grouped in the dropdowns as **Selected Layers**, **All Layers** and
 
 ## :material-toggle-switch: Mode Pie {: #mode-pie }
 
-++shift+alt+q++ brings the Navigation Panel's mode toggles to your cursor. They are Rest State, Still Mode{{ ui_mark(1) }}, Value Lock{{ ui_mark(2) }}, Autokey{{ ui_mark(3) }}, Timeline, Variant Live, Diff State{{ ui_mark(4) }} and the Cameras lock.
+++shift+alt+q++ brings the Navigation Panel's mode toggles to your cursor. They are Rest State, Still Mode, Value Lock, Autokey, Timeline, Variant Live, Diff State and the Cameras lock.
 
-The pie shows the Timeline slot as **Frame Sync**{{ ui_mark(5) }}. It offers **Animation**{{ ui_mark(6) }} beside Still Mode. A mode you cannot switch right now leaves its slot empty.
+A mode you cannot switch right now leaves its slot empty.
 
 {{ ui_view('pie-modes-one-take', marks=['Still Mode', 'Value Lock', 'Autokey', 'Diff State', 'Frame Sync', 'Animation']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Still Mode** pins every take to its still frame.
+    2. **Value Lock** makes unkeyed values snap back if you nudge them.
+    3. **Autokey** inserts keyframes automatically, across all scenes.
+    4. **Diff State** turns the Diff State overlay on or off.
+    5. **Frame Sync** is the pie's Timeline slot. It keeps every take on one frame.
+    6. **Animation** sits beside Still Mode and makes every take animate.
 
 It ships off. Switch on **Enable Mode Pie** in *Workflow > Pie & Misc* to reveal its eight dropdowns.
 
@@ -169,9 +189,15 @@ It ships off. Switch on **Enable Mode Pie** in *Workflow > Pie & Misc* to reveal
 
 ++ctrl+shift+f++ opens a cascade property of one tree row, without hunting for its icon.
 
-Flick up for **Variant**{{ ui_mark(1) }} and right for **World**{{ ui_mark(2) }}. Flick down for **Action**{{ ui_mark(3) }} and left for **Camera**{{ ui_mark(4) }}.
+Each direction stands for one property of the row.
 
 {{ ui_view('pie-tree-icons-one-take', marks=['Variant', 'World', 'Action', 'Camera']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Variant**: flick up to open the row's variant editor.
+    2. **World**: flick right to open the row's world editor.
+    3. **Action**: flick down to open the row's action editor.
+    4. **Camera**: flick left to open the row's camera editor.
 
 Every slice opens that property's full editor — rules and presets included. It ships off. Switch on **Enable Tree Icon Pie** in *Workflow > Pie & Misc*.
 
@@ -201,9 +227,15 @@ Both ship off. Switch on **Enable Keyframe Pie** and **Enable Clear Pie** in *Wo
 
 ### :material-format-list-bulleted: Keyframe Pie (I) — Slot Actions
 
-Default layout: **N** Set as Rest Default{{ ui_mark(1) }}, **E** Insert Keyframe (Native){{ ui_mark(2) }}, **S** Snap Active to Rest{{ ui_mark(3) }}, **W** Snap All to Rest{{ ui_mark(4) }}. The four corner slots ship empty.
+The picture shows the default layout. The four corner slots ship empty.
 
 {{ ui_view('pie-keyframe-one-take', marks=['Set as Rest Default', 'Insert Keyframe (Native)', 'Snap Active to Rest', 'Snap All to Rest']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Set as Rest Default** (N) puts the current value into Rest State at frame 0.
+    2. **Insert Keyframe (Native)** (E) is Blender's own keyframe insert for the editor.
+    3. **Snap Active to Rest** (S) snaps the active object's moved values back, without keyframes.
+    4. **Snap All to Rest** (W) snaps every drifted property in the scene back to rest.
 
 ??? info "Every action you can assign"
     | Action | What it does |
@@ -217,9 +249,16 @@ Default layout: **N** Set as Rest Default{{ ui_mark(1) }}, **E** Insert Keyframe
 
 ### :material-format-list-bulleted: Clear Pie (Alt+I) — Slot Actions
 
-Default layout: **N** Clear Current Keyframe{{ ui_mark(1) }}, **E** Unset Rest Key (Channel){{ ui_mark(2) }}, **S** Unset Entire Rest Slot{{ ui_mark(3) }}, **W** Clear All Keyframes (Object){{ ui_mark(4) }}, **NW** Clear All Rest Keys (View Layer){{ ui_mark(5) }}.
+The picture shows the default layout.
 
 {{ ui_view('pie-keyframe-clear-one-take', marks=['Clear Current Keyframe', 'Unset Rest Key (Channel)', 'Unset Entire Rest Slot', 'Clear All Keyframes (Object)', 'Clear All Rest Keys (View Layer)']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Clear Current Keyframe** (N) removes the keyframe under the cursor.
+    2. **Unset Rest Key (Channel)** (E) removes the active property's channel from Rest State.
+    3. **Unset Entire Rest Slot** (S) removes the active object's slot from Rest State.
+    4. **Clear All Keyframes (Object)** (W) clears all keyframes on the active object.
+    5. **Clear All Rest Keys (View Layer)** (NW) clears rest keys of the View Layer's objects.
 
 ??? info "Every action you can assign"
     | Action | What it does |

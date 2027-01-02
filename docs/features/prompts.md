@@ -35,6 +35,11 @@ These buttons sit in the Prompts list of the Globals tab, and in the prompt fiel
 
 {{ ui_view('globals-prompts-saved', 460, marks=[('tks.prompt_toggle_expand', 'General'), ('tks.prompt_edit_text', 'Product Shot'), ('tks.prompt_delete', 'Prompt:')]) }}
 
+??? ui-notes "What the numbers mean"
+    1. **{{ op('tks.prompt_toggle_expand').bl_label }}** is the chevron that opens or closes a kind.
+    2. **{{ op('tks.prompt_edit_text').bl_label }}** opens the prompt text in a Text Editor window.
+    3. **X** deletes the selected prompt after a confirmation.
+
 | Button | Where | What it does |
 |--------|-------|--------------|
 | {{ ui_mark(1) }} **{{ op('tks.prompt_toggle_expand').bl_label }}** (chevron, down or right arrow) | Kind header in the list | Opens or closes that kind. ++shift++, ++ctrl++ or ++alt++ + click does every kind. |

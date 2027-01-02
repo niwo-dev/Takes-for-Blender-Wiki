@@ -12,9 +12,13 @@ This is your main control center. It holds the Takes Tree, the cascade override 
 
 One row sits at the top. Its left side holds the modes. Its right side holds warnings and panels.
 
-The three-dots drop-down lists the modes that are not buttons{{ ui_mark(1) }}. A button switches its mode on or off{{ ui_mark(2) }}. A red button appears when something needs your attention{{ ui_mark(3) }}. The panel drop-down names your panel; pick another one there{{ ui_mark(4) }}.
-
 {{ ui_view('top-strip-warnings-closed', marks=['TKS_MT_EditorModes', 'tks.value_lock_toggle', 'TKS_MT_EditorWarnings', 'Context']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **The three-dots drop-down** lists the modes that are not buttons.
+    2. **A mode button** switches its mode on or off.
+    3. **The red button** appears when something needs your attention.
+    4. **The panel drop-down** names your panel. Pick another one there.
 
 ??? info "The mode buttons"
     | Control | Description |
@@ -86,9 +90,16 @@ The top one, **Global**, is the first row of the tree. Set its values with the i
 
 Every View Layer row carries a strip of cascade override icons. They show at a glance which properties are overridden at that level. You choose which ones show with [icon sets](#tree-icons).
 
-Here the **Animation** set is on, picked in the tree title{{ ui_mark(1) }}. Each row shows its tag{{ ui_mark(2) }}, its action{{ ui_mark(3) }} and its camera{{ ui_mark(4) }}. The other icons sit behind the **⋯** button{{ ui_mark(5) }}.
+Here the **Animation** set is on.
 
 {{ ui_view('context-auto-example', 600, marks=['Animation', ('tks.assign_tag_popover', 'Beauty'), ('tks.vl_action_popover', 'Beauty'), ('tks.vl_camera_popover', 'Beauty'), ('tks.cascade_overflow_popover', 'Beauty')]) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Animation** is the icon set that is on. You pick it in the tree title.
+    2. **Tag** shows the color tag of the row.
+    3. **Action** shows the action of the row.
+    4. **Camera** shows the camera of the row.
+    5. **The ⋯ button** holds the other icons.
 
 ??? info "The ten row icons"
     - **Tag** — Assigned color tag
@@ -184,9 +195,14 @@ The same menu holds **{{ op('tks.preview_settings').bl_label }}** and the [**Spl
 
 An icon set is a name, an icon and a list of tree icons. One set is on at a time, or none. Switch to **Lighting**, and the rows show the icons you light with.
 
-The **Tree** page of the preferences lists the sets, one per row{{ ui_mark(1) }}. The bright icons in a row are its tree icons. An open eye puts a set in the tree title{{ ui_mark(2) }}. **{{ pref('tree_icon_sets_as').label }}** picks a drop-down or buttons there{{ ui_mark(3) }}.
+The **Tree** page of the preferences lists the sets.
 
 {{ ui_view('prefs-ui-tree', 700, marks=[('Animation', 'Tree'), ('hidden', 'Animation'), 'Drop-down']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **A set** has its own row. The bright icons are its tree icons.
+    2. **The eye**, when open, puts the set in the tree title.
+    3. **{{ pref('tree_icon_sets_as').label }}** picks a drop-down or buttons in the tree title.
 
 To change the set, open the drop-down in the tree title and pick one, e.g. **Lighting**. Each entry shows how many icons it has. **No Set** turns sets off.
 
@@ -214,9 +230,14 @@ In a narrow panel the drop-down gets smaller. In the end it shows only its icon 
 
 ### :material-eye-plus-outline: All and Used { #show-all }
 
-Two switches stand left of the sets. **All**{{ ui_mark(1) }} shows every icon. **Used**{{ ui_mark(2) }} (check mark) brings out the icons that hold a value on a row. Both work together with the set{{ ui_mark(3) }}. Each has its own list, so you decide which icons it may show.
+Two switches stand left of the sets. Each has its own list, so you decide which icons it may show.
 
 {{ ui_view('context-auto-example', 600, marks=['FULLSCREEN_ENTER', 'CHECKMARK', 'Animation']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **All** is the switch that shows every icon.
+    2. **Used** (check mark) brings out the icons that hold a value on a row.
+    3. **The set** works together with both switches, **All** and **Used**.
 
 ???+ info "What a wide row shows"
     | All | Used | Set | The row shows |

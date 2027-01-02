@@ -10,11 +10,17 @@ icon: material/bug
 
 Open the **≡** menu right of the **Search** field and choose **Developer**.
 
-The **Support** sub-tab opens first. Press **Report a Problem…** {{ ui_mark(1) }} to send us what happened, step by step. **Help** → **Report a Problem…** in Blender's top bar does the same.
+The **Support** sub-tab opens first. Press **Report a Problem…** there, or choose **Help** → **Report a Problem…** in Blender's top bar.
 
-A box above the button lists the steps of the report{{ ui_mark(2) }}. While a report is open, a box under the button says where it opened.
+While a report is open, a box under the button says where it opened.
 
 {{ ui_view('prefs-debug-support', 700, marks=['Report a Problem…', 'Something not working? Send a report to the developer.', 'Ask to Report Problems', '30']) }}
+
+??? ui-notes "What the numbers mean"
+    1. **Report a Problem…** sends us what happened, step by step.
+    2. **The box above the button** lists the steps of the report.
+    3. **{{ pref('ask_report_on_trouble').label }}** shows a notice when Takes noticed a problem.
+    4. **{{ pref('sent_reports_keep_days').label }}** sets how many days a sent report's copy stays.
 
 Nothing is sent until you press Send in your mail program. Reports go only to support@niwo.eu.
 

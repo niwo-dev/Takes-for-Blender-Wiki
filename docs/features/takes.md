@@ -29,6 +29,14 @@ All six levels live in the Takes Tree. The top one is the **Global** row.
 
 {{ ui_view('context-auto-bottle-project', 600, marks=['Global', 'Bottle Ad', 'Studio', 'Details', 'Close-Up', 'Slow Turn']) }}
 
+??? ui-notes "What the numbers mean"
+    1. **Global** holds the defaults of the whole project.
+    2. **Scene Group** is a folder for scenes.
+    3. **Scene** is a Blender scene.
+    4. **View Layer Group** is a folder for View Layers.
+    5. **View Layer** is one shot, the unit that renders.
+    6. **Take** is one saved attempt at a shot.
+
 ???+ info "The six levels, widest first"
     | Level | Purpose | In the bottle ad |
     |-------|---------|------------------|
