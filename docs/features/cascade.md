@@ -17,7 +17,7 @@ graph LR
     LayerGroup --> Layer[View Layer]
     Layer --> Take[Take]
 
-    style Take fill:#e87d0d,color:#fff
+    style Take stroke:#1359de,stroke-width:3px
 ```
 
 The arrows show who contains whom. Winning runs the other way: a Take beats everything above it.

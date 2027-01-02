@@ -116,6 +116,51 @@ generators, CI. Page wording and content edits are not logged in either file.
    `dev/test_ui_macros.py`: 16 passed. `dev/wiki_gate.py` passes against the
    add-on's main of 2027-01-01.
 
+5. 🔴 **The NIWO page frame.** `hooks/niwo_theme.py` builds header, rail, pinned
+   columns, home page and footer from the nav in `mkdocs.yml`;
+   `docs/overrides/main.html` places them, `docs/stylesheets/niwo.css` and
+   `docs/javascripts/niwo.js` give look and behaviour. Drawings, buttons and
+   the map from Material icons to own icons live in `hooks/niwo/parts.json`,
+   the icons in `docs/overrides/.icons/niwo/`. Links to the website are under
+   `extra.niwo` in `mkdocs.yml`.
+
+   No content page was edited for it. Own icons and the name Feature Tracker
+   are put in by `on_page_markdown`, because `docs/roadmap/` and
+   `docs/changelog/` are generated on every deploy.
+
+   `navigation.instant` is off: niwo.js runs once per page. Pages fade with a
+   cross-document view transition and are fetched ahead on hover.
+   `manual-target-mark.js` remembers the first page of a visit in
+   `sessionStorage`, so the pop-up still opens only on entry.
+
+   No longer loaded, files kept: `nav-icons.js`, `toc-icons.js`,
+   `footer-nav-sticky.js`, `changelog-toc.js`, `toc-min-pill.js`,
+   `toc-popover.js`.
+
+   The 404 page is drawn by `on_template_context` with full paths.
+6. 🔴 **Light and dark.** Without a choice the page follows
+   `prefers-color-scheme`; a choice is kept in `localStorage` (`nwdk`, drawn
+   panels `nwdu`). `assets/ui/kit.css` ties the panels to the page mode;
+   `on_post_build` cuts that tie in the built file, so the generated source
+   stays as it is.
+7. 🔴 **Accessibility switches** in `niwo.js`, kept in `localStorage` (`nwsicht`).
+8. 🔴 **Hidden Elements page** at `elements/`, generated from
+   `hooks/niwo/elements.md`. Not in the menu, the search or the sitemap, and
+   `noindex`. Its button appears only in a browser that has opened the page
+   once. The page also links to the page editor, which had its button in the
+   old header.
+
+   Checked: strict build without a warning, all 1226 add-on links land, text
+   and anchors of all pages unchanged, `verify_wiki.py` passes.
+
+### Changed
+
+1. 🔴 **Feature Tracker.** Only the name; address `roadmap/` and anchor
+   `#roadmap` stay.
+2. 🔴 **Own icons** in headings, cards and on the tracker page.
+3. 🔴 **The band after the pop-up** goes away on a press outside it or Esc
+   (`dismiss()` in `manual-target-mark.js`).
+
 ### Fixed
 
 1. 🟢 **The section pop-up shows no sideways scroll bar, and its close button sits clear of the scroll bar.**
@@ -152,3 +197,17 @@ generators, CI. Page wording and content edits are not logged in either file.
    Live proof 2026-11-03: the live page loads `manual-target-mark.js?v=0821fc5e`,
    the same file the engine checks passed on; probe 109/109 on the live site.
    No live page holds media yet, so the engine checks stay the behaviour proof.
+3. 🔴 **The page editor lists every page again, and a picture inserted there gets a working address.**
+   `docs/admin/config.yml` listed 33 pages one by one; 57 of the 86 pages
+   were missing and 4 entries pointed at files that no longer exist. The
+   collections are now folders, so a new page needs no entry; only a new
+   folder under `docs/` does. The fields cover every setting used in `docs/`
+   (title, description, icon, hide, search). The body opens as raw Markdown,
+   because the pages use macros and Material blocks. Creating and deleting
+   stay off: a page also needs its line in the nav, and the add-on links to
+   pages by address. Pictures: `public_folder` was `/wiki/assets`, which does
+   not exist on the site; each collection now writes the relative path the
+   pages already use (`../assets/shots/`).
+   Checked with Sveltia 5.30.0 on a local copy: 86 of 86 pages open and save,
+   text and settings unchanged; 18 pages get another order or quotes in the
+   page head on their first save, with the same values. Not yet seen live.

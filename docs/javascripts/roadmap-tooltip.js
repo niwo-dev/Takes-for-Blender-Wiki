@@ -86,7 +86,7 @@
 
     const r = host.getBoundingClientRect();
     const gap = 9;
-    let x = r.left + r.width / 2 - t.offsetWidth / 2;
+    let x = r.left - 16;
     x = Math.max(8, Math.min(x, window.innerWidth - t.offsetWidth - 8));
     let y = r.top - t.offsetHeight - gap;
     if (y < 8) {

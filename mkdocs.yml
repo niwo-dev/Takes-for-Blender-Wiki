@@ -29,6 +29,8 @@ hooks:
   # Resolves the latest available addon version into `extra.addon_version`
   # for the header's GitHub version chip.
   - hooks/addon_version.py
+  # The NIWO page frame: header, menu, home page, own icons, hidden Elements page
+  - hooks/niwo_theme.py
 
 theme:
   name: material
@@ -53,12 +55,8 @@ theme:
     # row of the same section names was the menu twice. Dropping it also
     # means the drawer opens at the TOP of the nav rather than scoped to
     # the current section.
-    # Ajax page loads: Material swaps content instead of reloading, so the
-    # header, drawer and search survive navigation. Every custom script in
-    # docs/javascripts/ subscribes to document$ rather than DOMContentLoaded,
-    # because that fires once per session under instant loading.
-    - navigation.instant
-    - navigation.instant.progress
+    # No navigation.instant: niwo.js runs once per page, pages fade with a view
+    # transition and are fetched ahead on hover.
     - navigation.path
     # No navigation.sections / navigation.expand: those render groups as flat,
     # always-open headers. Without them the sidebar groups collapse, which is
@@ -97,7 +95,7 @@ nav:
   # the addon deep-links ~867 controls at page#anchor targets, so moving files
   # would break right-click "Online Manual" for no reader benefit. Nav titles are
   # independent of paths, which is what makes this regrouping free.
-  - Start Here:
+  - Start here:
     - Install Takes: getting_started/installation.md
     - The Six Levels: getting_started/first_steps.md
     - Your First Take: getting_started/first_take.md
@@ -152,7 +150,7 @@ nav:
       - Set Up a Project for a Team: workflows/set_up_a_project_for_a_team.md
       - Recover Your Take Organisation: workflows/recover_take_organisation.md
 
-  - How It Works:
+  - How it works:
     - The Takes System: features/takes.md
     - Takes & the Review Loop: features/vl_versions.md
     - The Cascade: features/cascade.md
@@ -164,7 +162,7 @@ nav:
     - Which Tool for the Job: features/which_tool.md
     - Takes vs Other Tools: comparisons.md
 
-  - Inside Takes:
+  - Look it up:
     - Panels:
       - Navigation Panel: interface/navigation_panel.md
       - Inspector Panel: interface/inspector_panel.md
@@ -205,15 +203,16 @@ nav:
       - Developer: preferences/debug.md
       - Advanced: preferences/advanced.md
 
-  - FAQ: faq.md
+  - Help:
+    - Troubleshooting: troubleshooting.md
+    - FAQ: faq.md
 
-  - Troubleshooting: troubleshooting.md
-
-  - What's New:
+  - What's new:
     - whats_new/index.md
     - Changelog: changelog/index.md
     - Changelog (Dev): changelog/dev.md
-    - Roadmap: roadmap/index.md
+    # The address stays roadmap/. Only the name changed, next to the roadmap on the website
+    - Feature Tracker: roadmap/index.md
 
 markdown_extensions:
   - admonition
@@ -232,6 +231,9 @@ markdown_extensions:
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
+      options:
+        custom_icons:
+          - docs/overrides/.icons
   - pymdownx.keys
   - pymdownx.tasklist:
       custom_checkbox: true
@@ -246,20 +248,23 @@ markdown_extensions:
       toc_depth: 2
 
 extra_css:
-  - stylesheets/extra.css?v=88d5a1dc
+  - stylesheets/extra.css?v=7b4c0863
+  - stylesheets/niwo.css?v=3e726cee
 
+# niwo.js is placed by docs/overrides/main.html, right after the page frame.
 extra_javascript:
-  - javascripts/nav-icons.js?v=f681236a
-  - javascripts/toc-icons.js?v=e5d33e6b
-  - javascripts/footer-nav-sticky.js?v=f58c92f5
-  - javascripts/roadmap-sort.js?v=71afec24
-  - javascripts/roadmap-tooltip.js?v=cb0635a8
-  - javascripts/changelog-toc.js?v=9b4e6d01
-  - javascripts/toc-min-pill.js?v=2ec84604
-  - javascripts/toc-popover.js?v=96e637b9
-  - javascripts/manual-target-mark.js?v=93c5b97c
+  - javascripts/manual-target-mark.js?v=0f814f5a
+  - javascripts/roadmap-sort.js?v=7951b612
+  - javascripts/roadmap-tooltip.js?v=35e87aba
 
 # No `social:` list. It only ever held the GitHub icon, and the header already
 # carries a GitHub link with the version chip — the footer copy was the same
 # destination a second time. Adding a key here brings the footer icon row back.
-extra: {}
+extra:
+  # Links of the page frame (hooks/niwo_theme.py)
+  niwo:
+    home: https://niwo.eu/
+    shop: https://niwo.eu/
+    support: https://niwo.eu/contact/
+    imprint: https://niwo.eu/impresum/
+    privacy: https://niwo.eu/datenschutzerklaerung/

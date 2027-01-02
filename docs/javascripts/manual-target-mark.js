@@ -18,8 +18,7 @@
  *    In-page jumps and instant navigation to another page never open it.
  *  - A soft accent band over the section, then faded out by itself. It starts
  *    the moment the pop-up closes (or at once for a jump, which has no pop-up).
- *    Clicks leave it alone, so the reader can click around the page and still
- *    see where they landed.
+ *    A press outside the band, or Esc, lets it go at once.
  *
  * Links from the add-on can also carry a text directive
  * (`page/#anchor:~:text=words`). The browser marks those words on the page, but
@@ -71,7 +70,9 @@
   var mark = null;
   var timers = [];
   var pop = null;                   // the open pop-up, or null
+  // Every page is a page load of its own; only the first one of a visit opens the pop-up
   var firstLoad = true;
+  try { firstLoad = !sessionStorage.nwda; sessionStorage.nwda = '1'; } catch (e) { /* no storage: stays true */ }
   var DIRECTIVE = ":~:";
   var TEXT_MARK = "tks-text-mark";
   var BLOCK = "p, li, div, h1, h2, h3, h4, h5, h6, pre, td, th, tr, ul, ol, " +
@@ -695,6 +696,20 @@
     closeFocus(false);
     later();
   });
+  // A press outside the band, or Esc, lets it go at once. A press inside keeps it.
+  function dismiss() {
+    if (!mark || mark.classList.contains("is-leaving")) return;
+    timers.forEach(clearTimeout);
+    mark.style.transitionDuration = ".2s";
+    mark.classList.add("is-fading", "is-leaving");
+    timers = [setTimeout(clear, 220)];
+  }
+  document.addEventListener("pointerdown", function (e) {
+    if (!mark || pop) return;
+    var r = mark.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dismiss();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pop) dismiss(); });
   document.addEventListener("click", onTitleClick);
   // The two lookups the address goes through and the list of movable kinds, for
   // dev/check_section_focus.py and dev/check_media_engines.mjs.
