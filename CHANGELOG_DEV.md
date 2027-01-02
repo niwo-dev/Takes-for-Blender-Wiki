@@ -144,7 +144,7 @@ generators, CI. Page wording and content edits are not logged in either file.
    `on_post_build` cuts that tie in the built file, so the generated source
    stays as it is.
 7. 🔴 **Accessibility switches** in `niwo.js`, kept in `localStorage` (`nwsicht`).
-8. 🔴 **Hidden Elements page** at `elements/`, generated from
+8. 🟢 **Hidden Elements page** at `elements/`, generated from
    `hooks/niwo/elements.md`. Not in the menu, the search or the sitemap, and
    `noindex`. Its button appears only in a browser that has opened the page
    once. The page also links to the page editor, which had its button in the
@@ -153,10 +153,14 @@ generators, CI. Page wording and content edits are not logged in either file.
    Checked: strict build without a warning, all 1226 add-on links land, text
    and anchors of all pages unchanged, `verify_wiki.py` passes.
 
+   Live proof 2027-01-02: the page shows 16 numbered sections, has `noindex`,
+   and is not in the live sitemap or search index; its menu link is hidden.
+
 ### Changed
 
-1. 🔴 **Feature Tracker.** Only the name; address `roadmap/` and anchor
-   `#roadmap` stay.
+1. 🟢 **Feature Tracker.** Only the name; address `roadmap/` and anchor
+   `#roadmap` stay. Live proof 2027-01-02: title, heading and menu show the
+   new name at the old address and anchor.
 2. 🔴 **Own icons** in headings, cards and on the tracker page.
 3. 🔴 **The band after the pop-up** goes away on a press outside it or Esc
    (`dismiss()` in `manual-target-mark.js`).
