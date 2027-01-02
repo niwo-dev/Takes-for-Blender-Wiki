@@ -1,0 +1,79 @@
+{
+ "format": 1,
+ "next_fault": 342,
+ "stamps": {},
+ "faults": [
+  {
+   "id": 31,
+   "part": "course/c3-project-and-team#1-keep-your-settings-inside-the-blend-file",
+   "who": "takes",
+   "weight": "medium",
+   "wrong": "The button stores the full path of the presets folder in the file. On another computer or in a moved project, Takes looks at the old path and not beside the file.",
+   "fix": "Add-on fix: store the presets folder as a path relative to the .blend, or use the folder beside the file when the stored path does not exist.",
+   "proof": "preferences/ops_preference_config.py:402-403 presets_dir = os.path.join(blend_dir, \"presets\"), :419 world.tks_project_presets_dir = presets_dir; utils/preset_io.py:206-208 linked = linked_project_dir(); if linked: return linked"
+  },
+  {
+   "id": 35,
+   "part": "course/d1-working-fast#4-change-many-shots-at-once",
+   "who": "takes",
+   "weight": "medium",
+   "wrong": "You cannot push an empty tag. Batch Apply lists only named tags, and -- None -- clears one row only.",
+   "fix": "Add a None entry under Batch Apply, or else write: \"To clear tags, pick -- None -- on each row.\"",
+   "proof": "operators/tags/ops_library.py:328-331 for cat, tag_obj in tags: col.operator(\"tks.batch_set_tag\", text=\"-> All Selected: %s\"); :267-275 '-- None --' calls tks.set_assigned_tag, which sets one target"
+  },
+  {
+   "id": 45,
+   "part": "features/cascade#managing-the-cascade-action",
+   "who": "takes",
+   "weight": "medium",
+   "wrong": "The page says a pinned action is only a fallback. In the code the take switch does put the cascade's action on the object, but the Inspector refresh then puts the pinned action back over it. So it acts like a block. The tooltip of the add-on also says it stops the cascade. Please check this in the app.",
+   "fix": "Decide in the add-on which of the two is wanted, then make the text say the same.",
+   "proof": "core/saved_data_repairs.py:18-19 'catches cases where cascade re-applied and overwrote ad.action' and :50-51 'bind_manual_action(obj, target, ...)', called from panels/inspector/sync.py:288; core/vl_switch_fast.py:150-154 'A manual `tks_action` must not skip the object'"
+  },
+  {
+   "id": 76,
+   "part": "features/vl_preview#rendering-previews",
+   "who": "takes",
+   "weight": "low",
+   "wrong": "The page says Alt+click force-resets a stuck render on Viewport or Render. On the Viewport button this cannot happen: while a render runs, the click cancels it before Alt is looked at.",
+   "fix": "Fix the add-on: check Alt before the running-render return in the Viewport operator.",
+   "proof": "features/batch_render/operators.py:294-295 'if RUN.is_rendering: return self.execute(context)' stands before :300-302 'if event.alt: if RUN.is_rendering: self._force_reset()'"
+  },
+  {
+   "id": 100,
+   "part": "features/render_presets#preset-health",
+   "who": "takes",
+   "weight": "medium",
+   "wrong": "The page is right about the goal, but the add-on's search button in Missing Presets puts the picked preset on the Scene level, not on the level that is missing it.",
+   "fix": "Fix the add-on so the button writes to the missing entry's level.",
+   "proof": "panels/navigation/warnings/presets_missing.py:45-46 sets only preset_type; features/render_presets/operators.py:101-104 override_tier default \"SCENE\""
+  },
+  {
+   "id": 212,
+   "part": "interface/inspector_panel#reconciling-with-the-cascade",
+   "who": "takes",
+   "weight": "medium",
+   "wrong": "No warning badge is drawn on a mismatched row. The Watchlist rows show no sign of a mismatch.",
+   "fix": "Remove the sentence about the badge, or put the badge back in the add-on.",
+   "proof": "has_action_warning is set in panels/inspector/sync_object_rows.py:40 but no draw code reads it; panels/inspector/ui_list_tree.py _draw_parent draws no badge"
+  },
+  {
+   "id": 240,
+   "part": "preferences/data#tools",
+   "who": "takes",
+   "weight": "medium",
+   "wrong": "The tools do not reach every kind of data. They skip view layers, where Takes keeps data, and they only see custom properties.",
+   "fix": "The add-on should also clear Takes data on view layers and its registered settings.",
+   "proof": "preferences/cleanup_ops.py:155-182 walks only data-blocks and bones and reads owner.keys(); features/batch_render/shared.py:165 `del vl['tks_last_render_frames']` is a custom property on a view layer"
+  },
+  {
+   "id": 256,
+   "part": "preferences/index#preference-configurations",
+   "who": "takes",
+   "weight": "medium",
+   "wrong": "In Shared or Local mode the pencil button renames the Project folder's file, or says there is no project folder.",
+   "fix": "The add-on should rename the file of the active Save Mode, or hide the button in Shared and Local.",
+   "proof": "preferences/draw_data_storage.py:421-427 draws tks.rename_project_prefs_file for Shared and Local; preferences/ops_preference_config.py:249-298 always uses the project folder"
+  }
+ ]
+}
