@@ -1439,8 +1439,12 @@
 .md-typeset .tks-replica .howto.is-tour{position:relative;z-index:1}
 .md-typeset .tks-replica .howto.has-notes .tour-mark{cursor:pointer}
 .md-typeset .tks-replica .tour-tip{display:none;position:absolute;z-index:9;box-sizing:border-box;width:max-content;max-width:calc(var(--unit) * 15);white-space:normal;text-align:left;padding:var(--page-space-2) var(--page-space-3);font-family:var(--page-font);font-size:var(--page-ui-size);line-height:var(--page-ui-line);background:var(--page-text-1);color:var(--page-bg);border-radius:var(--page-radius-item);box-shadow:var(--page-shadow-pop)}
-.md-typeset .tks-replica .tour-tip :is(a,.md-typeset .tks-replica code,.md-typeset .tks-replica kbd,.md-typeset .tks-replica .keys span),.md-typeset .tks-replica .tour-tip kbd:is(::before,.md-typeset .tks-replica ::after){color:inherit}
-.md-typeset .tks-replica .tour-tip :is(code,.md-typeset .tks-replica kbd){background:transparent;box-shadow:inset 0 0 0 var(--line-width) currentColor}
+.md-typeset .tks-replica .tour-tip a,.md-typeset .tks-replica .tour-tip code,.md-typeset .tks-replica .tour-tip kbd,.md-typeset .tks-replica .tour-tip .keys span,.md-typeset .tks-replica .tour-tip kbd::before,.md-typeset .tks-replica .tour-tip kbd::after{color:inherit}
+.md-typeset .tks-replica .tour-tip code,.md-typeset .tks-replica .tour-tip kbd{background:transparent;box-shadow:inset 0 0 0 var(--line-width) currentColor}
+.md-typeset .tks-replica .tour-tip .keys{display:inline;white-space:nowrap}
+.md-typeset .tks-replica .tour-tip .keys span{display:inline}
+.md-typeset .tks-replica .tour-tip ul{list-style:none;margin:var(--page-space-2) 0 0;padding:0}
+.md-typeset .tks-replica .tour-tip li{margin:0}
 .md-typeset .tks-replica .tour-tip kbd{line-height:1.5}
 .md-typeset .tks-replica .tour-tip a{text-decoration:underline}
 .md-typeset .tks-replica .tour-tip .ui-mark{margin-right:var(--page-space-2)}
