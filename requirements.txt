@@ -1,0 +1,17 @@
+# What builds this wiki. Fixed on purpose, do not loosen to "latest".
+#
+# WAIT with MkDocs 2: it drops the plugin system and rewrites the theme
+# system. The macros, the hooks and the whole NIWO design depend on both.
+# Move to MkDocs 2 only once the Material for MkDocs team confirms that
+# Material works with it, and the wiki has passed dev/wiki_gate.py on it.
+# https://squidfunk.github.io/mkdocs-material/blog/2026/02/18/mkdocs-2.0/
+#
+# Updating one of these: change the number, run
+#   pip install -r requirements.txt
+#   python dev/wiki_gate.py
+# look at a few pages in light and dark, then push.
+mkdocs==1.6.1
+mkdocs-material==9.8.3
+mkdocs-macros-plugin==1.5.0
+pymdown-extensions==14.1
+Markdown==3.11.5
