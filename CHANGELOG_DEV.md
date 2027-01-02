@@ -160,6 +160,18 @@ generators, CI. Page wording and content edits are not logged in either file.
 2. 🔴 **Own icons** in headings, cards and on the tracker page.
 3. 🔴 **The band after the pop-up** goes away on a press outside it or Esc
    (`dismiss()` in `manual-target-mark.js`).
+4. 🔴 **Fixed versions.** `requirements.txt` pins MkDocs 1.6.1, Material 9.8.3,
+   macros 1.5.0, pymdown-extensions 14.1 and Markdown 3.11.5. The workflow used
+   to install the newest of each on every run, the nightly one included. MkDocs 2
+   stays out until the Material team confirms support.
+5. 🔴 **Rail menus.** `.po` and `.tp` are fixed boxes, placed by `setze()` in
+   `niwo.js`: top edge at their icon, height limited to the space between header
+   and footer. Only `.lb` scrolls, so title and pin stay. The pin no longer has a
+   view-transition name of its own, it travels inside its menu.
+6. 🔴 **"On this page" starts pinned** when the text keeps 860px beside it. The
+   choice is kept in `localStorage` (`nwpins`).
+7. 🔴 **Style address.** `hooks/niwo_theme.py` (`on_config`) sets the `?v=` of
+   `niwo.css` itself, `mkdocs.yml` no longer has to be touched for it.
 
 ### Fixed
 

@@ -33,6 +33,9 @@ Started 2026-09-20. Earlier work is in the git history, not here.
 1. 🔴 The roadmap in the wiki is now called Feature Tracker. Its address is the same.
 2. 🔴 Headings and cards have their own icons. Icons that stand for a button of the add-on are unchanged.
 3. 🔴 The colored band after the section pop-up goes away with a click beside it or Esc.
+4. 🔴 The versions of MkDocs and its theme are fixed, so the nightly build can no longer pick up a new one untested.
+5. 🔴 The menus beside the rail open next to their icon, fit between header and footer, and keep title and pin in view.
+6. 🔴 "On this page" is pinned from the start on wide screens. Unpinning it is remembered.
 
 ### Fixed
 

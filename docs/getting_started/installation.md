@@ -12,7 +12,7 @@ description: "Install Takes for Blender, the shot and scene management add-on fo
 
 ## :material-download: Download
 
-Download the latest release ZIP from the [GitHub Releases](https://github.com/niwo-dev/Takes-for-Blender/releases) page.
+Sign in to your account on [niwo.eu](https://niwo.eu/) and open **Downloads**. The latest version of Takes is there as a ZIP.
 
 !!! warning "Do Not Unzip"
     Blender installs addons directly from the `.zip` file. Do **not** extract it before installing.

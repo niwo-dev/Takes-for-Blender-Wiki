@@ -99,7 +99,7 @@ def accordion():
 def columns():
     return "".join(
         f'<div class="li" data-sec="{escape(name)}" hidden><strong>{escape(name)}</strong>'
-        f'{groups(name, pages, "<div>")}</div>'
+        f'<div class="lb"><div>{groups(name, pages, "<div>")}</div></div></div>'
         for name, _, pages in NAV
     )
 
@@ -160,7 +160,7 @@ def contents_column(page):
     )
     if not links:
         return ""
-    block = f'<div class="tl"><strong>On this page</strong>{links}</div>'
+    block = f'<div class="tl"><strong>On this page</strong><div class="lb">{links}</div></div>'
     return (
         f'<aside class="tf" hidden>{pin("Unpin", "true", "nadelr")}{block}</aside>'
         '<div class="sr"><div class="sc"><button type="button" data-tocr aria-expanded="false">'
@@ -251,6 +251,17 @@ def own_icons(markdown, src):
         swapped = re.sub(r":material-([a-z0-9-]+):", swap, line)
         out.append(swapped.replace(":octicons-arrow-right-24:", ":niwo-arrow:"))
     return "\n".join(out)
+
+
+def on_config(config):
+    """A changed stylesheet gets a new address by itself, so no browser keeps the old one."""
+    sheet = Path(config["docs_dir"]) / "stylesheets" / "niwo.css"
+    mark = hashlib.md5(sheet.read_bytes()).hexdigest()[:8]
+    config["extra_css"] = [
+        re.sub(r"\?v=.*", f"?v={mark}", css) if "niwo.css" in css else css
+        for css in config["extra_css"]
+    ]
+    return config
 
 
 def on_files(files, config):
