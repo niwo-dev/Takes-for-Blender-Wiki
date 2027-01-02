@@ -1,0 +1,922 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Name Blender render output from tokens, so every shot and variant lands in the right folder.">
+      
+      
+        <meta name="author" content="Nikolaj Woroschilow">
+      
+      
+        <link rel="canonical" href="https://niwo-dev.github.io/Takes-for-Blender-Wiki/wiki/features/smart_output/">
+      
+      
+        <link rel="prev" href="../rules/">
+      
+      
+        <link rel="next" href="../custom_tokens/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Smart Output - Takes for Blender — Shot & Scene Manager</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    <link rel="expect" href="#nw-da" blocking="render">
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=7b4c0863">
+    
+      <link rel="stylesheet" href="../../stylesheets/niwo.css?v=ccd52b54">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#smart-output" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+<div data-echt="1" class="pg vF vC pT" data-dk="n" data-seite="text" data-s="Look it up" data-p="Smart Output">
+<script>(function(w,b){var d=matchMedia('(prefers-color-scheme: dark)').matches,u=true;try{if(localStorage.nwdk)d=localStorage.nwdk==='y';u=localStorage.nwdu!=='n'}catch(e){}w.dataset.dk=d?'y':'n';w.dataset.du=u?'y':'n';b.setAttribute('data-md-color-scheme',d?'slate':'default');if(!u)b.setAttribute('data-ui-theme','light')})(document.currentScript.parentNode,document.body)</script>
+<header class="hk"><div class="rn ko"><button type="button" class="mb" data-mobil aria-expanded="false" aria-label="Menu"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.40" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 18h18"/><g class="bl"><path d="M3 12h11"/></g></svg><svg class="ic ix-x" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14"/><path class="bl" d="M19 5L5 19"/></svg></button><a href="../.." class="lo" data-home aria-label="NIWO Docs"><svg class="nlo" width="83" height="38" viewBox="2.2 2.2 532.8 241.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="lfg"><path class="lf bx" style="--w:6.2" d="M38 5.3H208A32.700 32.700 0 0 1 240.700 38V208A32.700 32.700 0 0 1 208 240.700H38A32.700 32.700 0 0 1 5.300 208V38A32.700 32.700 0 0 1 38 5.300Z"/><path class="lf ze" style="--w:6" d="M177.500 178.500 104.500 67.500Q101.500 63 96 63H79.500C71 63 62.300 72 62.300 80.500V163.500C62.300 172 71 181 79.500 181H96Q101.500 181 104.500 176.500L140.500 122"/><path class="lfk ze" d="M143.200 119.600L183.200 177.600Q179 186 172.200 181.800L137.600 128.500Z"/><path class="lf ze" style="--w:11.5" d="M177.500 66V178.500"/><path class="lf" style="--w:5.6" d="M297.400 101.800V154.600"/><path class="lf" style="--w:5.6" d="M297.400 128C297.400 111 309 100 323.500 100C335 100 340.800 107.500 340.800 118.500V154.600"/><path class="lf" style="--w:5.6" d="M365.200 101.800V154.600"/><path class="lf" style="--w:7.2" d="M365.200 78.600V81.600"/><path class="lf" style="--w:5.6" d="M382.400 101.800 402.700 154.300 423.400 101.800 444.100 154.300 464.400 101.800"/><path class="lf" style="--w:5.6" d="M504.600 100.300A27.600 27.600 0 1 1 504.590 100.300Z"/></g></svg></a><div class="pw"><a class="pw-1" href="../.."><span class="pn"><b>Takes</b><small>v0.8.9</small></span></a></div><div class="su" data-md-component="header"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path class="bl" d="M15.5 15.5L21 21"/></svg><div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div><input type="text" data-suche hidden><div class="er" hidden></div><a class="ge" href="https://niwo.eu/">Get Takes <span class="pf" aria-hidden="true">→</span></a><button type="button" class="lu" data-lupe aria-expanded="false" aria-label="Search"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.40" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><g class="bl"><path d="M15.5 15.5L21 21"/></g></svg><svg class="ic ix-x" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14"/><path class="bl" d="M19 5L5 19"/></svg></button></div></header>
+<div class="mm" hidden><div class="mm-o"><button type="button" data-mobil aria-label="Close"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14"/><path class="bl" d="M19 5L5 19"/></svg></button><b>Takes</b></div><details data-sec="Start here"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v5.500h16V15"/><g class="bl"><path d="M12 3.500v12M7.500 11l4.500 4.500 4.500-4.500"/></g></svg><span>Start here</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><ul><li><a href="../../getting_started/installation/" class="" data-p="Install Takes" data-s="Start here"><span>Install Takes</span></a></li><li><a href="../../getting_started/first_steps/" class="" data-p="The Six Levels" data-s="Start here"><span>The Six Levels</span></a></li><li><a href="../../getting_started/first_take/" class="" data-p="Your First Take" data-s="Start here"><span>Your First Take</span></a></li><li><a href="../../getting_started/first_batch_render/" class="" data-p="Your First Batch Render" data-s="Start here"><span>Your First Batch Render</span></a></li><li><a href="../../getting_started/getting_help/" class="" data-p="Getting Help" data-s="Start here"><span>Getting Help</span></a></li></ul></div></details><details data-sec="Course"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><g class="bl"><path d="M10 8.500l5.500 3.500-5.500 3.500z"/></g></svg><span>Course</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><ul><li><a href="../../course/" class="" data-p="Overview" data-s="Course"><span>Overview</span></a></li></ul></div><div class=gr><p>Stage A · Learn the basics</p><ul><li><a href="../../course/a1-why-takes/" class="" data-p="Why Takes exists" data-s="Course"><span>Why Takes exists</span></a></li><li><a href="../../course/a2-install-and-look-around/" class="" data-p="Install and look around" data-s="Course"><span>Install and look around</span></a></li><li><a href="../../course/a3-your-first-take/" class="" data-p="Your first take" data-s="Course"><span>Your first take</span></a></li><li><a href="../../course/a4-the-cascade/" class="" data-p="Set it once: the Cascade" data-s="Course"><span>Set it once: the Cascade</span></a></li><li><a href="../../course/a5-actions-slots-managed-pinned/" class="" data-p="Animation when you switch shots" data-s="Course"><span>Animation when you switch shots</span></a></li><li><a href="../../course/a6-frame-0-is-home/" class="" data-p="Modes that keep your scene steady" data-s="Course"><span>Modes that keep your scene steady</span></a></li><li><a href="../../course/a7-when-it-looks-wrong/" class="" data-p="When something looks wrong" data-s="Course"><span>When something looks wrong</span></a></li><li><a href="../../course/a8-getting-help/" class="" data-p="Getting help" data-s="Course"><span>Getting help</span></a></li></ul></div><div class=gr><p>Stage B · Set up cameras, lights and looks</p><ul><li><a href="../../course/b1-cameras-and-lighting/" class="" data-p="Cameras and lighting" data-s="Course"><span>Cameras and lighting</span></a></li><li><a href="../../course/b2-looks-swap-then-variants/" class="" data-p="Materials and finishes" data-s="Course"><span>Materials and finishes</span></a></li><li><a href="../../course/b3-animation-variants/" class="" data-p="Several animations in one file" data-s="Course"><span>Several animations in one file</span></a></li><li><a href="../../course/b4-presets/" class="" data-p="Render presets" data-s="Course"><span>Render presets</span></a></li><li><a href="../../course/b5-tags-and-rules/" class="" data-p="Tags and rules" data-s="Course"><span>Tags and rules</span></a></li><li><a href="../../course/b6-which-tool-for-this-job/" class="" data-p="Which tool for this job?" data-s="Course"><span>Which tool for this job?</span></a></li></ul></div><div class=gr><p>Stage C · Render and deliver</p><ul><li><a href="../../course/c1-names/" class="" data-p="Automatic file names" data-s="Course"><span>Automatic file names</span></a></li><li><a href="../../course/c2-batch-render/" class="" data-p="Batch render: every shot at once" data-s="Course"><span>Batch render: every shot at once</span></a></li><li><a href="../../course/c3-project-and-team/" class="" data-p="Share a project with a team" data-s="Course"><span>Share a project with a team</span></a></li><li><a href="../../course/c4-capstone/" class="" data-p="A full project, start to finish" data-s="Course"><span>A full project, start to finish</span></a></li></ul></div><div class=gr><p>Stage D · Work faster</p><ul><li><a href="../../course/d1-working-fast/" class="" data-p="Hotkeys and pie menus" data-s="Course"><span>Hotkeys and pie menus</span></a></li><li><a href="../../course/d2-beyond-the-viewport/" class="" data-p="Takes in other editors" data-s="Course"><span>Takes in other editors</span></a></li><li><a href="../../course/d3-ai-assistant/" class="" data-p="Use an AI assistant with Takes" data-s="Course"><span>Use an AI assistant with Takes</span></a></li></ul></div></details><details data-sec="Guides"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.500h14V21H5z"/><g class="bl"><path d="M8.500 8.500h7M8.500 12.500h7M8.500 16.500h4"/></g></svg><span>Guides</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><p>Working with Takes</p><ul><li><a href="../../workflows/switch_takes/" class="" data-p="Switch Between Takes" data-s="Guides"><span>Switch Between Takes</span></a></li><li><a href="../../workflows/keep_an_objects_own_animation/" class="" data-p="Keep an Object&#x27;s Own Animation" data-s="Guides"><span>Keep an Object&#x27;s Own Animation</span></a></li><li><a href="../../workflows/lock_a_value/" class="" data-p="Lock a Value" data-s="Guides"><span>Lock a Value</span></a></li><li><a href="../../workflows/show_one_camera/" class="" data-p="Show One Camera at a Time" data-s="Guides"><span>Show One Camera at a Time</span></a></li></ul></div><div class=gr><p>Looks &amp; Variants</p><ul><li><a href="../../workflows/material_variants/" class="" data-p="Make Material Variants" data-s="Guides"><span>Make Material Variants</span></a></li><li><a href="../../workflows/animation_variants/" class="" data-p="Make Animation Variants" data-s="Guides"><span>Make Animation Variants</span></a></li><li><a href="../../workflows/tag_and_filter/" class="" data-p="Tag &amp; Filter Takes" data-s="Guides"><span>Tag &amp; Filter Takes</span></a></li></ul></div><div class=gr><p>Rendering</p><ul><li><a href="../../workflows/batch_rendering/" class="" data-p="Batch Render Your Takes" data-s="Guides"><span>Batch Render Your Takes</span></a></li><li><a href="../../workflows/name_output_files/" class="" data-p="Name Your Output Files" data-s="Guides"><span>Name Your Output Files</span></a></li><li><a href="../../workflows/use_render_presets/" class="" data-p="Use Render Presets" data-s="Guides"><span>Use Render Presets</span></a></li></ul></div><div class=gr><p>Getting Around</p><ul><li><a href="../../workflows/bookmark_a_property/" class="" data-p="Bookmark a Property" data-s="Guides"><span>Bookmark a Property</span></a></li></ul></div><div class=gr><p>Project &amp; Recovery</p><ul><li><a href="../../workflows/set_up_a_project_for_a_team/" class="" data-p="Set Up a Project for a Team" data-s="Guides"><span>Set Up a Project for a Team</span></a></li><li><a href="../../workflows/recover_take_organisation/" class="" data-p="Recover Your Take Organisation" data-s="Guides"><span>Recover Your Take Organisation</span></a></li></ul></div></details><details data-sec="How it works"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.500v15h6M6 10h6"/><g class="bl"><rect x="12" y="7.5" width="8" height="5"/><rect x="12" y="16" width="8" height="5"/></g></svg><span>How it works</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><ul><li><a href="../takes/" class="" data-p="The Takes System" data-s="How it works"><span>The Takes System</span></a></li><li><a href="../vl_versions/" class="" data-p="Takes &amp; the Review Loop" data-s="How it works"><span>Takes &amp; the Review Loop</span></a></li><li><a href="../cascade/" class="" data-p="The Cascade" data-s="How it works"><span>The Cascade</span></a></li><li><a href="../value_order/" class="" data-p="The Value Order" data-s="How it works"><span>The Value Order</span></a></li><li><a href="../actions/" class="" data-p="Actions, Managed and Pinned" data-s="How it works"><span>Actions, Managed and Pinned</span></a></li><li><a href="../rest_state/" class="" data-p="Rest State" data-s="How it works"><span>Rest State</span></a></li><li><a href="../diff_state/" class="" data-p="Diff State" data-s="How it works"><span>Diff State</span></a></li><li><a href="../modes/" class="" data-p="The Modes" data-s="How it works"><span>The Modes</span></a></li><li><a href="../which_tool/" class="" data-p="Which Tool for the Job" data-s="How it works"><span>Which Tool for the Job</span></a></li><li><a href="../../comparisons/" class="" data-p="Takes vs Other Tools" data-s="How it works"><span>Takes vs Other Tools</span></a></li></ul></div></details><details data-sec="Look it up"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><g class="bl"><path d="M15.5 15.5L21 21"/></g></svg><span>Look it up</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><p>Panels</p><ul><li><a href="../../interface/navigation_panel/" class="" data-p="Navigation Panel" data-s="Look it up"><span>Navigation Panel</span></a></li><li><a href="../../interface/inspector_panel/" class="" data-p="Inspector Panel" data-s="Look it up"><span>Inspector Panel</span></a></li><li><a href="../../interface/context_properties/" class="" data-p="Context Properties" data-s="Look it up"><span>Context Properties</span></a></li><li><a href="../../interface/variant_tree/" class="" data-p="Variant Tree" data-s="Look it up"><span>Variant Tree</span></a></li><li><a href="../globals/" class="" data-p="Globals Panel" data-s="Look it up"><span>Globals Panel</span></a></li><li><a href="../../interface/hotkeys/" class="" data-p="Keyboard Shortcuts" data-s="Look it up"><span>Keyboard Shortcuts</span></a></li></ul></div><div class=gr><p>Features</p><ul><li><a href="../variant_switch/" class="" data-p="Variant Switch" data-s="Look it up"><span>Variant Switch</span></a></li><li><a href="../render_presets/" class="" data-p="Render Presets" data-s="Look it up"><span>Render Presets</span></a></li><li><a href="../tags/" class="" data-p="Tag Library" data-s="Look it up"><span>Tag Library</span></a></li><li><a href="../rules/" class="" data-p="Rules" data-s="Look it up"><span>Rules</span></a></li><li><a href="./" class="" data-p="Smart Output" data-s="Look it up"><span>Smart Output</span></a></li><li><a href="../custom_tokens/" class="" data-p="Custom Tokens" data-s="Look it up"><span>Custom Tokens</span></a></li><li><a href="../batch_render/" class="" data-p="Batch Render" data-s="Look it up"><span>Batch Render</span></a></li><li><a href="../pie_menus/" class="" data-p="Pie Menus" data-s="Look it up"><span>Pie Menus</span></a></li><li><a href="../bookmarks/" class="" data-p="Bookmarks" data-s="Look it up"><span>Bookmarks</span></a></li><li><a href="../vl_preview/" class="" data-p="View Layer Preview" data-s="Look it up"><span>View Layer Preview</span></a></li><li><a href="../viewport_sync/" class="" data-p="Viewport Sync" data-s="Look it up"><span>Viewport Sync</span></a></li><li><a href="../still_mode/" class="" data-p="Still Mode" data-s="Look it up"><span>Still Mode</span></a></li><li><a href="../value_lock/" class="" data-p="Value Lock" data-s="Look it up"><span>Value Lock</span></a></li><li><a href="../multi_cam/" class="" data-p="Multi-Cam" data-s="Look it up"><span>Multi-Cam</span></a></li><li><a href="../sequencer/" class="" data-p="Video Sequencer" data-s="Look it up"><span>Video Sequencer</span></a></li><li><a href="../process_monitor/" class="" data-p="Process Monitor" data-s="Look it up"><span>Process Monitor</span></a></li><li><a href="../external_files/" class="" data-p="External Files" data-s="Look it up"><span>External Files</span></a></li><li><a href="../ai_assistant/" class="" data-p="AI Assistant" data-s="Look it up"><span>AI Assistant</span></a></li><li><a href="../prompts/" class="" data-p="Prompts" data-s="Look it up"><span>Prompts</span></a></li></ul></div><div class=gr><p>Preferences</p><ul><li><a href="../../preferences/" class="" data-p="Overview" data-s="Look it up"><span>Overview</span></a></li><li><a href="../../preferences/workflow/" class="" data-p="Workflow" data-s="Look it up"><span>Workflow</span></a></li><li><a href="../../preferences/ui/" class="" data-p="Interface" data-s="Look it up"><span>Interface</span></a></li><li><a href="../../preferences/data/" class="" data-p="Data" data-s="Look it up"><span>Data</span></a></li><li><a href="../../preferences/debug/" class="" data-p="Developer" data-s="Look it up"><span>Developer</span></a></li><li><a href="../../preferences/advanced/" class="" data-p="Advanced" data-s="Look it up"><span>Advanced</span></a></li></ul></div></details><details data-sec="Help"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><g class="bl"><path d="M9.500 9.700a2.600 2.600 0 1 1 3.900 2.200c-1 .6-1.400 1-1.400 2M12 16.700v.1"/></g></svg><span>Help</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><ul><li><a href="../../troubleshooting/" class="" data-p="Troubleshooting" data-s="Help"><span>Troubleshooting</span></a></li><li><a href="../../faq/" class="" data-p="FAQ" data-s="Help"><span>FAQ</span></a></li></ul></div></details><details data-sec="What&#x27;s new"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.500h14V21H5z"/><g class="bl"><path d="M12 7.500v4M10 9.500h4M8.500 14h7M8.500 17h5"/></g></svg><span>What&#x27;s new</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><ul><li><a href="../../whats_new/" class="" data-p="What’s New" data-s="What&#x27;s new"><span>What’s New</span></a></li><li><a href="../../changelog/" class="" data-p="Changelog" data-s="What&#x27;s new"><span>Changelog</span></a></li><li><a href="../../changelog/dev/" class="" data-p="Changelog (Dev)" data-s="What&#x27;s new"><span>Changelog (Dev)</span></a></li><li><a href="../../roadmap/" class="" data-p="Feature Tracker" data-s="What&#x27;s new"><span>Feature Tracker</span></a></li></ul></div></details><div class="mm-z"><button type="button" role="switch" data-dunkel aria-checked="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="mond"><path d="M19.6 14.1A7.9 7.9 0 0 1 9.9 4.4a7.9 7.9 0 1 0 9.7 9.7z"/><path class="bl" d="M17.6 3.6v3.6M15.8 5.400h3.600"/></g><g class="sonne"><circle cx="12" cy="12" r="4.2"/><path class="bl" d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.800 5.200l-1.600 1.600M6.800 17.200l-1.600 1.600"/></g></svg>Dark mode</button><button type="button" role="switch" data-dk-ui aria-checked="true" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 4.500h17v15h-17z"/><path d="M3.500 8.500h17"/><g class="ui-d"><path class="bl" d="M12 8.500v11M15 11.500h2.500M15 14h2.500M15 16.500h2.500"/></g><path class="ui-v" fill="currentColor" stroke="none" d="M4.250 9.250h7v9.500h-7z"/></svg>Dark Blender UI</button><button type="button" data-hilfe aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="bl" cx="12" cy="4.6" r="1.9"/><path d="M4.5 8.8c2.4.9 4.9 1.3 7.5 1.3s5.1-.4 7.5-1.3M12 10.1v4.4M12 14.5l-3.2 7M12 14.5l3.2 7"/></svg>Accessibility</button></div><a class="bt mm-k" href="https://niwo.eu/">Get Takes <span class="pf" aria-hidden="true">→</span></a></div>
+<div class="rn mi"><div class="sa"><nav class="sc" aria-label="Docs"><button type="button" data-sch="Start here" data-sec="Start here" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v5.500h16V15"/><g class="bl"><path d="M12 3.500v12M7.500 11l4.500 4.500 4.500-4.500"/></g></svg><span>Start here</span></button><button type="button" data-sch="Course" data-sec="Course" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><g class="bl"><path d="M10 8.500l5.500 3.500-5.500 3.500z"/></g></svg><span>Course</span></button><button type="button" data-sch="Guides" data-sec="Guides" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.500h14V21H5z"/><g class="bl"><path d="M8.500 8.500h7M8.500 12.500h7M8.500 16.500h4"/></g></svg><span>Guides</span></button><button type="button" data-sch="How it works" data-sec="How it works" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.500v15h6M6 10h6"/><g class="bl"><rect x="12" y="7.5" width="8" height="5"/><rect x="12" y="16" width="8" height="5"/></g></svg><span>How it works</span></button><button type="button" data-sch="Look it up" data-sec="Look it up" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><g class="bl"><path d="M15.5 15.5L21 21"/></g></svg><span>Look it up</span></button><button type="button" data-sch="Help" data-sec="Help" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><g class="bl"><path d="M9.500 9.700a2.600 2.600 0 1 1 3.900 2.200c-1 .6-1.400 1-1.400 2M12 16.700v.1"/></g></svg><span>Help</span></button><button type="button" data-sch="What&#x27;s new" data-sec="What&#x27;s new" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.500h14V21H5z"/><g class="bl"><path d="M12 7.500v4M10 9.500h4M8.500 14h7M8.500 17h5"/></g></svg><span>What&#x27;s new</span></button><a data-team hidden rel="nofollow" href="../../elements/"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/><g class="bl"><circle cx="17" cy="7" r="3.5"/><path d="M7 13.500l3.500 7h-7z"/></g></svg><span>Elements</span></a></nav></div><div class="po" hidden><button type="button" class="nd" data-nadel aria-pressed="false" aria-label="Keep open"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.500 3.500h7M9.500 3.500v6.500L6 14h12l-3.500-4V3.500"/><path class="bl" d="M12 14v7"/></svg></button><div class="li" data-sec="Start here" hidden><strong>Start here</strong><div class="lb"><div><div><ul><li><a href="../../getting_started/installation/" class="" data-p="Install Takes" data-s="Start here"><span>Install Takes</span></a></li><li><a href="../../getting_started/first_steps/" class="" data-p="The Six Levels" data-s="Start here"><span>The Six Levels</span></a></li><li><a href="../../getting_started/first_take/" class="" data-p="Your First Take" data-s="Start here"><span>Your First Take</span></a></li><li><a href="../../getting_started/first_batch_render/" class="" data-p="Your First Batch Render" data-s="Start here"><span>Your First Batch Render</span></a></li><li><a href="../../getting_started/getting_help/" class="" data-p="Getting Help" data-s="Start here"><span>Getting Help</span></a></li></ul></div></div></div></div><div class="li" data-sec="Course" hidden><strong>Course</strong><div class="lb"><div><div><ul><li><a href="../../course/" class="" data-p="Overview" data-s="Course"><span>Overview</span></a></li></ul></div><div><p>Stage A · Learn the basics</p><ul><li><a href="../../course/a1-why-takes/" class="" data-p="Why Takes exists" data-s="Course"><span>Why Takes exists</span></a></li><li><a href="../../course/a2-install-and-look-around/" class="" data-p="Install and look around" data-s="Course"><span>Install and look around</span></a></li><li><a href="../../course/a3-your-first-take/" class="" data-p="Your first take" data-s="Course"><span>Your first take</span></a></li><li><a href="../../course/a4-the-cascade/" class="" data-p="Set it once: the Cascade" data-s="Course"><span>Set it once: the Cascade</span></a></li><li><a href="../../course/a5-actions-slots-managed-pinned/" class="" data-p="Animation when you switch shots" data-s="Course"><span>Animation when you switch shots</span></a></li><li><a href="../../course/a6-frame-0-is-home/" class="" data-p="Modes that keep your scene steady" data-s="Course"><span>Modes that keep your scene steady</span></a></li><li><a href="../../course/a7-when-it-looks-wrong/" class="" data-p="When something looks wrong" data-s="Course"><span>When something looks wrong</span></a></li><li><a href="../../course/a8-getting-help/" class="" data-p="Getting help" data-s="Course"><span>Getting help</span></a></li></ul></div><div><p>Stage B · Set up cameras, lights and looks</p><ul><li><a href="../../course/b1-cameras-and-lighting/" class="" data-p="Cameras and lighting" data-s="Course"><span>Cameras and lighting</span></a></li><li><a href="../../course/b2-looks-swap-then-variants/" class="" data-p="Materials and finishes" data-s="Course"><span>Materials and finishes</span></a></li><li><a href="../../course/b3-animation-variants/" class="" data-p="Several animations in one file" data-s="Course"><span>Several animations in one file</span></a></li><li><a href="../../course/b4-presets/" class="" data-p="Render presets" data-s="Course"><span>Render presets</span></a></li><li><a href="../../course/b5-tags-and-rules/" class="" data-p="Tags and rules" data-s="Course"><span>Tags and rules</span></a></li><li><a href="../../course/b6-which-tool-for-this-job/" class="" data-p="Which tool for this job?" data-s="Course"><span>Which tool for this job?</span></a></li></ul></div><div><p>Stage C · Render and deliver</p><ul><li><a href="../../course/c1-names/" class="" data-p="Automatic file names" data-s="Course"><span>Automatic file names</span></a></li><li><a href="../../course/c2-batch-render/" class="" data-p="Batch render: every shot at once" data-s="Course"><span>Batch render: every shot at once</span></a></li><li><a href="../../course/c3-project-and-team/" class="" data-p="Share a project with a team" data-s="Course"><span>Share a project with a team</span></a></li><li><a href="../../course/c4-capstone/" class="" data-p="A full project, start to finish" data-s="Course"><span>A full project, start to finish</span></a></li></ul></div><div><p>Stage D · Work faster</p><ul><li><a href="../../course/d1-working-fast/" class="" data-p="Hotkeys and pie menus" data-s="Course"><span>Hotkeys and pie menus</span></a></li><li><a href="../../course/d2-beyond-the-viewport/" class="" data-p="Takes in other editors" data-s="Course"><span>Takes in other editors</span></a></li><li><a href="../../course/d3-ai-assistant/" class="" data-p="Use an AI assistant with Takes" data-s="Course"><span>Use an AI assistant with Takes</span></a></li></ul></div></div></div></div><div class="li" data-sec="Guides" hidden><strong>Guides</strong><div class="lb"><div><div><p>Working with Takes</p><ul><li><a href="../../workflows/switch_takes/" class="" data-p="Switch Between Takes" data-s="Guides"><span>Switch Between Takes</span></a></li><li><a href="../../workflows/keep_an_objects_own_animation/" class="" data-p="Keep an Object&#x27;s Own Animation" data-s="Guides"><span>Keep an Object&#x27;s Own Animation</span></a></li><li><a href="../../workflows/lock_a_value/" class="" data-p="Lock a Value" data-s="Guides"><span>Lock a Value</span></a></li><li><a href="../../workflows/show_one_camera/" class="" data-p="Show One Camera at a Time" data-s="Guides"><span>Show One Camera at a Time</span></a></li></ul></div><div><p>Looks &amp; Variants</p><ul><li><a href="../../workflows/material_variants/" class="" data-p="Make Material Variants" data-s="Guides"><span>Make Material Variants</span></a></li><li><a href="../../workflows/animation_variants/" class="" data-p="Make Animation Variants" data-s="Guides"><span>Make Animation Variants</span></a></li><li><a href="../../workflows/tag_and_filter/" class="" data-p="Tag &amp; Filter Takes" data-s="Guides"><span>Tag &amp; Filter Takes</span></a></li></ul></div><div><p>Rendering</p><ul><li><a href="../../workflows/batch_rendering/" class="" data-p="Batch Render Your Takes" data-s="Guides"><span>Batch Render Your Takes</span></a></li><li><a href="../../workflows/name_output_files/" class="" data-p="Name Your Output Files" data-s="Guides"><span>Name Your Output Files</span></a></li><li><a href="../../workflows/use_render_presets/" class="" data-p="Use Render Presets" data-s="Guides"><span>Use Render Presets</span></a></li></ul></div><div><p>Getting Around</p><ul><li><a href="../../workflows/bookmark_a_property/" class="" data-p="Bookmark a Property" data-s="Guides"><span>Bookmark a Property</span></a></li></ul></div><div><p>Project &amp; Recovery</p><ul><li><a href="../../workflows/set_up_a_project_for_a_team/" class="" data-p="Set Up a Project for a Team" data-s="Guides"><span>Set Up a Project for a Team</span></a></li><li><a href="../../workflows/recover_take_organisation/" class="" data-p="Recover Your Take Organisation" data-s="Guides"><span>Recover Your Take Organisation</span></a></li></ul></div></div></div></div><div class="li" data-sec="How it works" hidden><strong>How it works</strong><div class="lb"><div><div><ul><li><a href="../takes/" class="" data-p="The Takes System" data-s="How it works"><span>The Takes System</span></a></li><li><a href="../vl_versions/" class="" data-p="Takes &amp; the Review Loop" data-s="How it works"><span>Takes &amp; the Review Loop</span></a></li><li><a href="../cascade/" class="" data-p="The Cascade" data-s="How it works"><span>The Cascade</span></a></li><li><a href="../value_order/" class="" data-p="The Value Order" data-s="How it works"><span>The Value Order</span></a></li><li><a href="../actions/" class="" data-p="Actions, Managed and Pinned" data-s="How it works"><span>Actions, Managed and Pinned</span></a></li><li><a href="../rest_state/" class="" data-p="Rest State" data-s="How it works"><span>Rest State</span></a></li><li><a href="../diff_state/" class="" data-p="Diff State" data-s="How it works"><span>Diff State</span></a></li><li><a href="../modes/" class="" data-p="The Modes" data-s="How it works"><span>The Modes</span></a></li><li><a href="../which_tool/" class="" data-p="Which Tool for the Job" data-s="How it works"><span>Which Tool for the Job</span></a></li><li><a href="../../comparisons/" class="" data-p="Takes vs Other Tools" data-s="How it works"><span>Takes vs Other Tools</span></a></li></ul></div></div></div></div><div class="li" data-sec="Look it up" hidden><strong>Look it up</strong><div class="lb"><div><div><p>Panels</p><ul><li><a href="../../interface/navigation_panel/" class="" data-p="Navigation Panel" data-s="Look it up"><span>Navigation Panel</span></a></li><li><a href="../../interface/inspector_panel/" class="" data-p="Inspector Panel" data-s="Look it up"><span>Inspector Panel</span></a></li><li><a href="../../interface/context_properties/" class="" data-p="Context Properties" data-s="Look it up"><span>Context Properties</span></a></li><li><a href="../../interface/variant_tree/" class="" data-p="Variant Tree" data-s="Look it up"><span>Variant Tree</span></a></li><li><a href="../globals/" class="" data-p="Globals Panel" data-s="Look it up"><span>Globals Panel</span></a></li><li><a href="../../interface/hotkeys/" class="" data-p="Keyboard Shortcuts" data-s="Look it up"><span>Keyboard Shortcuts</span></a></li></ul></div><div><p>Features</p><ul><li><a href="../variant_switch/" class="" data-p="Variant Switch" data-s="Look it up"><span>Variant Switch</span></a></li><li><a href="../render_presets/" class="" data-p="Render Presets" data-s="Look it up"><span>Render Presets</span></a></li><li><a href="../tags/" class="" data-p="Tag Library" data-s="Look it up"><span>Tag Library</span></a></li><li><a href="../rules/" class="" data-p="Rules" data-s="Look it up"><span>Rules</span></a></li><li><a href="./" class="" data-p="Smart Output" data-s="Look it up"><span>Smart Output</span></a></li><li><a href="../custom_tokens/" class="" data-p="Custom Tokens" data-s="Look it up"><span>Custom Tokens</span></a></li><li><a href="../batch_render/" class="" data-p="Batch Render" data-s="Look it up"><span>Batch Render</span></a></li><li><a href="../pie_menus/" class="" data-p="Pie Menus" data-s="Look it up"><span>Pie Menus</span></a></li><li><a href="../bookmarks/" class="" data-p="Bookmarks" data-s="Look it up"><span>Bookmarks</span></a></li><li><a href="../vl_preview/" class="" data-p="View Layer Preview" data-s="Look it up"><span>View Layer Preview</span></a></li><li><a href="../viewport_sync/" class="" data-p="Viewport Sync" data-s="Look it up"><span>Viewport Sync</span></a></li><li><a href="../still_mode/" class="" data-p="Still Mode" data-s="Look it up"><span>Still Mode</span></a></li><li><a href="../value_lock/" class="" data-p="Value Lock" data-s="Look it up"><span>Value Lock</span></a></li><li><a href="../multi_cam/" class="" data-p="Multi-Cam" data-s="Look it up"><span>Multi-Cam</span></a></li><li><a href="../sequencer/" class="" data-p="Video Sequencer" data-s="Look it up"><span>Video Sequencer</span></a></li><li><a href="../process_monitor/" class="" data-p="Process Monitor" data-s="Look it up"><span>Process Monitor</span></a></li><li><a href="../external_files/" class="" data-p="External Files" data-s="Look it up"><span>External Files</span></a></li><li><a href="../ai_assistant/" class="" data-p="AI Assistant" data-s="Look it up"><span>AI Assistant</span></a></li><li><a href="../prompts/" class="" data-p="Prompts" data-s="Look it up"><span>Prompts</span></a></li></ul></div><div><p>Preferences</p><ul><li><a href="../../preferences/" class="" data-p="Overview" data-s="Look it up"><span>Overview</span></a></li><li><a href="../../preferences/workflow/" class="" data-p="Workflow" data-s="Look it up"><span>Workflow</span></a></li><li><a href="../../preferences/ui/" class="" data-p="Interface" data-s="Look it up"><span>Interface</span></a></li><li><a href="../../preferences/data/" class="" data-p="Data" data-s="Look it up"><span>Data</span></a></li><li><a href="../../preferences/debug/" class="" data-p="Developer" data-s="Look it up"><span>Developer</span></a></li><li><a href="../../preferences/advanced/" class="" data-p="Advanced" data-s="Look it up"><span>Advanced</span></a></li></ul></div></div></div></div><div class="li" data-sec="Help" hidden><strong>Help</strong><div class="lb"><div><div><ul><li><a href="../../troubleshooting/" class="" data-p="Troubleshooting" data-s="Help"><span>Troubleshooting</span></a></li><li><a href="../../faq/" class="" data-p="FAQ" data-s="Help"><span>FAQ</span></a></li></ul></div></div></div></div><div class="li" data-sec="What&#x27;s new" hidden><strong>What&#x27;s new</strong><div class="lb"><div><div><ul><li><a href="../../whats_new/" class="" data-p="What’s New" data-s="What&#x27;s new"><span>What’s New</span></a></li><li><a href="../../changelog/" class="" data-p="Changelog" data-s="What&#x27;s new"><span>Changelog</span></a></li><li><a href="../../changelog/dev/" class="" data-p="Changelog (Dev)" data-s="What&#x27;s new"><span>Changelog (Dev)</span></a></li><li><a href="../../roadmap/" class="" data-p="Feature Tracker" data-s="What&#x27;s new"><span>Feature Tracker</span></a></li></ul></div></div></div></div></div><div class="fp" hidden><button type="button" class="nd" data-nadel aria-pressed="true" aria-label="Unpin"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.500 3.500h7M9.500 3.500v6.500L6 14h12l-3.500-4V3.500"/><path class="bl" d="M12 14v7"/></svg></button><div class="li" data-sec="Start here" hidden><strong>Start here</strong><div class="lb"><div><div><ul><li><a href="../../getting_started/installation/" class="" data-p="Install Takes" data-s="Start here"><span>Install Takes</span></a></li><li><a href="../../getting_started/first_steps/" class="" data-p="The Six Levels" data-s="Start here"><span>The Six Levels</span></a></li><li><a href="../../getting_started/first_take/" class="" data-p="Your First Take" data-s="Start here"><span>Your First Take</span></a></li><li><a href="../../getting_started/first_batch_render/" class="" data-p="Your First Batch Render" data-s="Start here"><span>Your First Batch Render</span></a></li><li><a href="../../getting_started/getting_help/" class="" data-p="Getting Help" data-s="Start here"><span>Getting Help</span></a></li></ul></div></div></div></div><div class="li" data-sec="Course" hidden><strong>Course</strong><div class="lb"><div><div><ul><li><a href="../../course/" class="" data-p="Overview" data-s="Course"><span>Overview</span></a></li></ul></div><div><p>Stage A · Learn the basics</p><ul><li><a href="../../course/a1-why-takes/" class="" data-p="Why Takes exists" data-s="Course"><span>Why Takes exists</span></a></li><li><a href="../../course/a2-install-and-look-around/" class="" data-p="Install and look around" data-s="Course"><span>Install and look around</span></a></li><li><a href="../../course/a3-your-first-take/" class="" data-p="Your first take" data-s="Course"><span>Your first take</span></a></li><li><a href="../../course/a4-the-cascade/" class="" data-p="Set it once: the Cascade" data-s="Course"><span>Set it once: the Cascade</span></a></li><li><a href="../../course/a5-actions-slots-managed-pinned/" class="" data-p="Animation when you switch shots" data-s="Course"><span>Animation when you switch shots</span></a></li><li><a href="../../course/a6-frame-0-is-home/" class="" data-p="Modes that keep your scene steady" data-s="Course"><span>Modes that keep your scene steady</span></a></li><li><a href="../../course/a7-when-it-looks-wrong/" class="" data-p="When something looks wrong" data-s="Course"><span>When something looks wrong</span></a></li><li><a href="../../course/a8-getting-help/" class="" data-p="Getting help" data-s="Course"><span>Getting help</span></a></li></ul></div><div><p>Stage B · Set up cameras, lights and looks</p><ul><li><a href="../../course/b1-cameras-and-lighting/" class="" data-p="Cameras and lighting" data-s="Course"><span>Cameras and lighting</span></a></li><li><a href="../../course/b2-looks-swap-then-variants/" class="" data-p="Materials and finishes" data-s="Course"><span>Materials and finishes</span></a></li><li><a href="../../course/b3-animation-variants/" class="" data-p="Several animations in one file" data-s="Course"><span>Several animations in one file</span></a></li><li><a href="../../course/b4-presets/" class="" data-p="Render presets" data-s="Course"><span>Render presets</span></a></li><li><a href="../../course/b5-tags-and-rules/" class="" data-p="Tags and rules" data-s="Course"><span>Tags and rules</span></a></li><li><a href="../../course/b6-which-tool-for-this-job/" class="" data-p="Which tool for this job?" data-s="Course"><span>Which tool for this job?</span></a></li></ul></div><div><p>Stage C · Render and deliver</p><ul><li><a href="../../course/c1-names/" class="" data-p="Automatic file names" data-s="Course"><span>Automatic file names</span></a></li><li><a href="../../course/c2-batch-render/" class="" data-p="Batch render: every shot at once" data-s="Course"><span>Batch render: every shot at once</span></a></li><li><a href="../../course/c3-project-and-team/" class="" data-p="Share a project with a team" data-s="Course"><span>Share a project with a team</span></a></li><li><a href="../../course/c4-capstone/" class="" data-p="A full project, start to finish" data-s="Course"><span>A full project, start to finish</span></a></li></ul></div><div><p>Stage D · Work faster</p><ul><li><a href="../../course/d1-working-fast/" class="" data-p="Hotkeys and pie menus" data-s="Course"><span>Hotkeys and pie menus</span></a></li><li><a href="../../course/d2-beyond-the-viewport/" class="" data-p="Takes in other editors" data-s="Course"><span>Takes in other editors</span></a></li><li><a href="../../course/d3-ai-assistant/" class="" data-p="Use an AI assistant with Takes" data-s="Course"><span>Use an AI assistant with Takes</span></a></li></ul></div></div></div></div><div class="li" data-sec="Guides" hidden><strong>Guides</strong><div class="lb"><div><div><p>Working with Takes</p><ul><li><a href="../../workflows/switch_takes/" class="" data-p="Switch Between Takes" data-s="Guides"><span>Switch Between Takes</span></a></li><li><a href="../../workflows/keep_an_objects_own_animation/" class="" data-p="Keep an Object&#x27;s Own Animation" data-s="Guides"><span>Keep an Object&#x27;s Own Animation</span></a></li><li><a href="../../workflows/lock_a_value/" class="" data-p="Lock a Value" data-s="Guides"><span>Lock a Value</span></a></li><li><a href="../../workflows/show_one_camera/" class="" data-p="Show One Camera at a Time" data-s="Guides"><span>Show One Camera at a Time</span></a></li></ul></div><div><p>Looks &amp; Variants</p><ul><li><a href="../../workflows/material_variants/" class="" data-p="Make Material Variants" data-s="Guides"><span>Make Material Variants</span></a></li><li><a href="../../workflows/animation_variants/" class="" data-p="Make Animation Variants" data-s="Guides"><span>Make Animation Variants</span></a></li><li><a href="../../workflows/tag_and_filter/" class="" data-p="Tag &amp; Filter Takes" data-s="Guides"><span>Tag &amp; Filter Takes</span></a></li></ul></div><div><p>Rendering</p><ul><li><a href="../../workflows/batch_rendering/" class="" data-p="Batch Render Your Takes" data-s="Guides"><span>Batch Render Your Takes</span></a></li><li><a href="../../workflows/name_output_files/" class="" data-p="Name Your Output Files" data-s="Guides"><span>Name Your Output Files</span></a></li><li><a href="../../workflows/use_render_presets/" class="" data-p="Use Render Presets" data-s="Guides"><span>Use Render Presets</span></a></li></ul></div><div><p>Getting Around</p><ul><li><a href="../../workflows/bookmark_a_property/" class="" data-p="Bookmark a Property" data-s="Guides"><span>Bookmark a Property</span></a></li></ul></div><div><p>Project &amp; Recovery</p><ul><li><a href="../../workflows/set_up_a_project_for_a_team/" class="" data-p="Set Up a Project for a Team" data-s="Guides"><span>Set Up a Project for a Team</span></a></li><li><a href="../../workflows/recover_take_organisation/" class="" data-p="Recover Your Take Organisation" data-s="Guides"><span>Recover Your Take Organisation</span></a></li></ul></div></div></div></div><div class="li" data-sec="How it works" hidden><strong>How it works</strong><div class="lb"><div><div><ul><li><a href="../takes/" class="" data-p="The Takes System" data-s="How it works"><span>The Takes System</span></a></li><li><a href="../vl_versions/" class="" data-p="Takes &amp; the Review Loop" data-s="How it works"><span>Takes &amp; the Review Loop</span></a></li><li><a href="../cascade/" class="" data-p="The Cascade" data-s="How it works"><span>The Cascade</span></a></li><li><a href="../value_order/" class="" data-p="The Value Order" data-s="How it works"><span>The Value Order</span></a></li><li><a href="../actions/" class="" data-p="Actions, Managed and Pinned" data-s="How it works"><span>Actions, Managed and Pinned</span></a></li><li><a href="../rest_state/" class="" data-p="Rest State" data-s="How it works"><span>Rest State</span></a></li><li><a href="../diff_state/" class="" data-p="Diff State" data-s="How it works"><span>Diff State</span></a></li><li><a href="../modes/" class="" data-p="The Modes" data-s="How it works"><span>The Modes</span></a></li><li><a href="../which_tool/" class="" data-p="Which Tool for the Job" data-s="How it works"><span>Which Tool for the Job</span></a></li><li><a href="../../comparisons/" class="" data-p="Takes vs Other Tools" data-s="How it works"><span>Takes vs Other Tools</span></a></li></ul></div></div></div></div><div class="li" data-sec="Look it up" hidden><strong>Look it up</strong><div class="lb"><div><div><p>Panels</p><ul><li><a href="../../interface/navigation_panel/" class="" data-p="Navigation Panel" data-s="Look it up"><span>Navigation Panel</span></a></li><li><a href="../../interface/inspector_panel/" class="" data-p="Inspector Panel" data-s="Look it up"><span>Inspector Panel</span></a></li><li><a href="../../interface/context_properties/" class="" data-p="Context Properties" data-s="Look it up"><span>Context Properties</span></a></li><li><a href="../../interface/variant_tree/" class="" data-p="Variant Tree" data-s="Look it up"><span>Variant Tree</span></a></li><li><a href="../globals/" class="" data-p="Globals Panel" data-s="Look it up"><span>Globals Panel</span></a></li><li><a href="../../interface/hotkeys/" class="" data-p="Keyboard Shortcuts" data-s="Look it up"><span>Keyboard Shortcuts</span></a></li></ul></div><div><p>Features</p><ul><li><a href="../variant_switch/" class="" data-p="Variant Switch" data-s="Look it up"><span>Variant Switch</span></a></li><li><a href="../render_presets/" class="" data-p="Render Presets" data-s="Look it up"><span>Render Presets</span></a></li><li><a href="../tags/" class="" data-p="Tag Library" data-s="Look it up"><span>Tag Library</span></a></li><li><a href="../rules/" class="" data-p="Rules" data-s="Look it up"><span>Rules</span></a></li><li><a href="./" class="" data-p="Smart Output" data-s="Look it up"><span>Smart Output</span></a></li><li><a href="../custom_tokens/" class="" data-p="Custom Tokens" data-s="Look it up"><span>Custom Tokens</span></a></li><li><a href="../batch_render/" class="" data-p="Batch Render" data-s="Look it up"><span>Batch Render</span></a></li><li><a href="../pie_menus/" class="" data-p="Pie Menus" data-s="Look it up"><span>Pie Menus</span></a></li><li><a href="../bookmarks/" class="" data-p="Bookmarks" data-s="Look it up"><span>Bookmarks</span></a></li><li><a href="../vl_preview/" class="" data-p="View Layer Preview" data-s="Look it up"><span>View Layer Preview</span></a></li><li><a href="../viewport_sync/" class="" data-p="Viewport Sync" data-s="Look it up"><span>Viewport Sync</span></a></li><li><a href="../still_mode/" class="" data-p="Still Mode" data-s="Look it up"><span>Still Mode</span></a></li><li><a href="../value_lock/" class="" data-p="Value Lock" data-s="Look it up"><span>Value Lock</span></a></li><li><a href="../multi_cam/" class="" data-p="Multi-Cam" data-s="Look it up"><span>Multi-Cam</span></a></li><li><a href="../sequencer/" class="" data-p="Video Sequencer" data-s="Look it up"><span>Video Sequencer</span></a></li><li><a href="../process_monitor/" class="" data-p="Process Monitor" data-s="Look it up"><span>Process Monitor</span></a></li><li><a href="../external_files/" class="" data-p="External Files" data-s="Look it up"><span>External Files</span></a></li><li><a href="../ai_assistant/" class="" data-p="AI Assistant" data-s="Look it up"><span>AI Assistant</span></a></li><li><a href="../prompts/" class="" data-p="Prompts" data-s="Look it up"><span>Prompts</span></a></li></ul></div><div><p>Preferences</p><ul><li><a href="../../preferences/" class="" data-p="Overview" data-s="Look it up"><span>Overview</span></a></li><li><a href="../../preferences/workflow/" class="" data-p="Workflow" data-s="Look it up"><span>Workflow</span></a></li><li><a href="../../preferences/ui/" class="" data-p="Interface" data-s="Look it up"><span>Interface</span></a></li><li><a href="../../preferences/data/" class="" data-p="Data" data-s="Look it up"><span>Data</span></a></li><li><a href="../../preferences/debug/" class="" data-p="Developer" data-s="Look it up"><span>Developer</span></a></li><li><a href="../../preferences/advanced/" class="" data-p="Advanced" data-s="Look it up"><span>Advanced</span></a></li></ul></div></div></div></div><div class="li" data-sec="Help" hidden><strong>Help</strong><div class="lb"><div><div><ul><li><a href="../../troubleshooting/" class="" data-p="Troubleshooting" data-s="Help"><span>Troubleshooting</span></a></li><li><a href="../../faq/" class="" data-p="FAQ" data-s="Help"><span>FAQ</span></a></li></ul></div></div></div></div><div class="li" data-sec="What&#x27;s new" hidden><strong>What&#x27;s new</strong><div class="lb"><div><div><ul><li><a href="../../whats_new/" class="" data-p="What’s New" data-s="What&#x27;s new"><span>What’s New</span></a></li><li><a href="../../changelog/" class="" data-p="Changelog" data-s="What&#x27;s new"><span>Changelog</span></a></li><li><a href="../../changelog/dev/" class="" data-p="Changelog (Dev)" data-s="What&#x27;s new"><span>Changelog (Dev)</span></a></li><li><a href="../../roadmap/" class="" data-p="Feature Tracker" data-s="What&#x27;s new"><span>Feature Tracker</span></a></li></ul></div></div></div></div></div><main>
+
+<article class="ar"><div class="ar-t md-content__inner" data-md-component="content"><p class="kr"><a href="../..">Takes</a> / <button type="button" data-krs>Look it up</button></p><div class="md-typeset"><h1 id="smart-output">Smart Output<a class="headerlink" href="#smart-output" title="Permanent link">&para;</a></h1>
+<p>Smart Output builds your render paths out of tokens instead of names you type by hand.</p>
+<p>You write the pattern once. Every render fills in the current scene, take, camera and frame.</p>
+<h2 id="enabling-smart-output"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6.500h8a5.500 5.500 0 0 1 0 11H8a5.500 5.500 0 0 1 0-11z"/><g class="nb"><circle cx="16" cy="12" r="2.6"/></g></svg>
+</span> Enabling Smart Output<a class="headerlink" href="#enabling-smart-output" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Open the <strong>Output</strong> panel in Blender's Properties editor.</li>
+<li>Turn on <strong>Use Patterns</strong> in the <strong>Smart Output</strong> row.</li>
+<li>Write your <strong>Folder</strong> and <strong>File Name</strong> patterns using tokens.</li>
+</ol>
+<p>Smart Output replaces the standard output path in that panel.</p>
+<p><link rel="stylesheet" href="../../assets/ui/kit.css?v=a225dd25"><span class="tks-replica" data-tks-move="" data-search-exclude=""><span class="howto is-page" data-howto="smart-output-enable" data-tl="{&quot;moves&quot;:[[300,900]],&quot;frames&quot;:[[0,0],[1350,1]],&quot;hovers&quot;:[[900,1200,0]],&quot;press&quot;:[[1200,1350,0]],&quot;rings&quot;:[[1200]],&quot;button_delay&quot;:400,&quot;ends&quot;:[1350],&quot;menus&quot;:[],&quot;open&quot;:[false,false],&quot;chords&quot;:[],&quot;right&quot;:[0],&quot;dur&quot;:2550,&quot;ring&quot;:300,&quot;pic&quot;:[0,1],&quot;targets&quot;:[{&quot;layer&quot;:&quot;smart-output-enable-f0&quot;,&quot;node&quot;:&quot;RENDER_PT_output/column#0/column#0/prop:Scene.tks_smart_output_enabled#0&quot;}],&quot;chips&quot;:[&quot;&quot;],&quot;menu_at&quot;:[],&quot;menu_steps&quot;:[],&quot;row_steps&quot;:[],&quot;item_steps&quot;:[]}"><span class="wiki-view"><span class="howto-view"><span class="hf on" id="smart-output-enable-f0"><span class="el-panel props-editor"><span class="panel-header"><span class="panel-arrow"></span><span class="header-lead"><span class="el-checkbox is-selected" data-node="RENDER_PT_output/header#0/prop:render.save_output#0"><span class="box"></span><span class="text" data-t=""></span></span></span><span class="text" data-t="Output" style="--ls:0.4035"></span><span class="icon panel-grip" data-icon="GRIP"></span></span><span class="panel-body"><span class="box" data-node="RENDER_PT_output/box#0"><span class="row aligned" data-node="RENDER_PT_output/box#0/row#0"><span class="w-share el-push-button join-right" data-node="RENDER_PT_output/box#0/row#0/operator:tks.search_render_preset#0" style="--asked:10;--part:0.6667"><span class="icon" data-icon="FILE"></span><span class="text" data-t="Select" style="--ls:-0.0118"></span></span><span class="w-held row aligned" data-node="RENDER_PT_output/box#0/row#0/row#0" style="--least:1;--part:0.3333"><span class="el-dropdown icon-only join-left" data-node="RENDER_PT_output/box#0/row#0/row#0/menu:TKS_MT_create_fileoutput_preset#0" data-opens="TKS_MT_create_fileoutput_preset"><span class="icon" data-icon="ADD"></span></span></span></span></span><span class="column" data-node="RENDER_PT_output/column#0"><span class="column" data-node="RENDER_PT_output/column#0/column#0"><span class="row aligned prop-row"><span class="split prop-split"><span class="column aligned"><span class="el-label right"><span class="text" data-t="Smart Output" style="--ls:0.2963"></span></span></span><span class="column aligned"><span class="el-checkbox" data-node="RENDER_PT_output/column#0/column#0/prop:Scene.tks_smart_output_enabled#0"><span class="box"></span><span class="text" data-t="Use Patterns" style="--ls:0.1460"></span></span></span></span></span></span><span class="row is-greyed" data-node="RENDER_PT_output/column#0/row#0"><span class="split prop-split"><span class="column aligned"><span class="el-label right"><span class="text" data-t="Save" style="--ls:-0.1295"></span></span></span><span class="column aligned"><span class="el-dropdown" data-node="RENDER_PT_output/column#0/row#0/prop:Scene.tks_output_mode#0"><span class="icon" data-icon="LINKED"></span><span class="text" data-t="Standard + Compositor" style="--ls:0.2608"></span><span class="arrows"></span></span></span></span></span></span></span></span></span><span class="hf" id="smart-output-enable-f1"><span class="el-panel props-editor"><span class="panel-header"><span class="panel-arrow"></span><span class="header-lead"><span class="el-checkbox is-selected" data-node="RENDER_PT_output/header#0/prop:render.save_output#0"><span class="box"></span><span class="text" data-t=""></span></span></span><span class="text" data-t="Output" style="--ls:0.4035"></span><span class="icon panel-grip" data-icon="GRIP"></span></span><span class="panel-body"><span class="box" data-node="RENDER_PT_output/box#0"><span class="row aligned" data-node="RENDER_PT_output/box#0/row#0"><span class="w-share el-push-button join-right" data-node="RENDER_PT_output/box#0/row#0/operator:tks.search_render_preset#0" style="--asked:10;--part:0.6667"><span class="icon" data-icon="FILE"></span><span class="text" data-t="Select" style="--ls:-0.0118"></span></span><span class="w-held row aligned" data-node="RENDER_PT_output/box#0/row#0/row#0" style="--least:1;--part:0.3333"><span class="el-dropdown icon-only join-left" data-node="RENDER_PT_output/box#0/row#0/row#0/menu:TKS_MT_create_fileoutput_preset#0" data-opens="TKS_MT_create_fileoutput_preset"><span class="icon" data-icon="ADD"></span></span></span></span></span><span class="column" data-node="RENDER_PT_output/column#0"><span class="column" data-node="RENDER_PT_output/column#0/column#0"><span class="row aligned prop-row"><span class="split prop-split"><span class="column aligned"><span class="el-label right"><span class="text" data-t="Smart Output" style="--ls:0.2963"></span></span></span><span class="column aligned"><span class="el-checkbox is-selected" data-node="RENDER_PT_output/column#0/column#0/prop:Scene.tks_smart_output_enabled#0"><span class="box"></span><span class="text" data-t="Use Patterns" style="--ls:0.1460"></span></span></span></span></span></span><span class="row" data-node="RENDER_PT_output/column#0/row#0"><span class="split prop-split"><span class="column aligned"><span class="el-label right"><span class="text" data-t="Save" style="--ls:-0.1295"></span></span></span><span class="column aligned"><span class="el-dropdown" data-node="RENDER_PT_output/column#0/row#0/prop:Scene.tks_output_mode#0"><span class="icon" data-icon="LINKED"></span><span class="text" data-t="Standard + Compositor" style="--ls:0.2608"></span><span class="arrows"></span></span></span></span></span></span><span class="el-separator" style="--factor:1" data-node="RENDER_PT_output/separator#0"></span><span class="column aligned" data-node="RENDER_PT_output/column#1"><span class="el-label" data-node="RENDER_PT_output/column#1/label:Folder:#0"><span class="text" data-t="Folder:" style="--ls:0.1694"></span></span><span class="row aligned" data-node="RENDER_PT_output/column#1/row#0"><span class="w-share row aligned" data-node="RENDER_PT_output/column#1/row#0/row#0" style="--asked:10;--part:0.5"><span class="w-share el-text-field" data-node="RENDER_PT_output/column#1/row#0/row#0/prop:Scene.tks_render_directory#0" style="--asked:10"><span class="icon" data-icon="EVENT_R"></span><span class="text" data-t="//" style="--ls:0.1597"></span></span></span><span class="w-held el-push-button icon-only join-right" data-node="RENDER_PT_output/column#1/row#0/operator:tks.browse_directory#0" style="--least:1;--part:0.25"><span class="icon" data-icon="FILE_FOLDER"></span></span><span class="w-held el-dropdown icon-only join-left" data-node="RENDER_PT_output/column#1/row#0/popover:TKS_PT_dir_pattern_actions#0" data-opens="TKS_PT_dir_pattern_actions" style="--least:1;--part:0.25"><span class="icon" data-icon="DOWNARROW_HLT"></span></span></span><span class="box" data-node="RENDER_PT_output/column#1/box#0"><span class="row" data-node="RENDER_PT_output/column#1/box#0/row#0"><span class="w-share el-label multiline" data-node="RENDER_PT_output/column#1/box#0/row#0/label_multiline#0" style="--asked:10"><span class="icon sign" data-icon="SIGN_FOLDER"></span><span class="text" data-t="//" style="--ls:0.1597"></span></span></span></span></span><span class="el-separator" style="--factor:1" data-node="RENDER_PT_output/separator#1"></span><span class="column aligned" data-node="RENDER_PT_output/column#2"><span class="el-label" data-node="RENDER_PT_output/column#2/label:File Name:#0"><span class="text" data-t="File Name:" style="--ls:0.0403"></span></span><span class="row aligned" data-node="RENDER_PT_output/column#2/row#0"><span class="w-share row aligned" data-node="RENDER_PT_output/column#2/row#0/row#0" style="--asked:10;--part:0.6667"><span class="w-share el-text-field" data-node="RENDER_PT_output/column#2/row#0/row#0/prop:Scene.tks_render_filename#0" style="--asked:10"><span class="text" data-t="[view_layer]_####.[file_format]" style="--ls:0.0252"></span></span></span><span class="w-held el-dropdown icon-only" data-node="RENDER_PT_output/column#2/row#0/popover:TKS_PT_file_pattern_actions#0" data-opens="TKS_PT_file_pattern_actions" style="--least:1;--part:0.3333"><span class="icon" data-icon="DOWNARROW_HLT"></span></span></span><span class="box" data-node="RENDER_PT_output/column#2/box#0"><span class="row" data-node="RENDER_PT_output/column#2/box#0/row#0"><span class="w-share el-label multiline" data-node="RENDER_PT_output/column#2/box#0/row#0/label_multiline#0" style="--asked:10"><span class="icon sign" data-icon="SIGN_PAGE"></span><span class="text" data-t="ViewLayer_0001.png" style="--ls:0.0436"></span></span></span></span></span><span class="el-separator" style="--factor:1" data-node="RENDER_PT_output/separator#2"></span><span class="column" data-node="RENDER_PT_output/column#3"><span class="row aligned prop-row"><span class="split prop-split"><span class="column aligned"><span class="el-label right"><span class="text" data-t="Saving" style="--ls:0.1938"></span></span></span><span class="column aligned"><span class="el-checkbox is-selected" data-node="RENDER_PT_output/column#3/prop:render.use_file_extension#0"><span class="box"></span><span class="text" data-t="File Extensions" style="--ls:0.2796"></span></span></span></span><span class="column aligned has-units-x" style="--units-x:1"><span class="el-decorator"><span class="icon" data-icon="BLANK1"></span></span></span></span><span class="row aligned prop-row"><span class="split prop-split"><span class="column aligned"></span><span class="column aligned"><span class="el-checkbox" data-node="RENDER_PT_output/column#3/prop:render.use_render_cache#0"><span class="box"></span><span class="text" data-t="Cache Result" style="--ls:0.1018"></span></span></span></span><span class="column aligned has-units-x" style="--units-x:1"><span class="el-decorator"><span class="icon" data-icon="BLANK1"></span></span></span></span></span><span class="template_image_settings" data-node="RENDER_PT_output/template_image_settings#0"><span class="row aligned prop-row"><span class="split prop-split"><span class="column aligned"><span class="el-label right"><span class="text" data-t="Media Type" style="--ls:0.0355"></span></span></span><span class="column aligned"><span class="el-dropdown" data-node="RENDER_PT_output/template_image_settings#0/media_type"><span class="text" data-t="Image" style="--ls:0.1377"></span><span class="arrows"></span></span></span></span></span><span class="row aligned prop-row"><span class="split prop-split"><span class="column aligned"><span class="el-label right"><span class="text" data-t="File Format" style="--ls:0.2539"></span></span></span><span class="column aligned"><span class="el-dropdown" data-node="RENDER_PT_output/template_image_settings#0/file_format"><span class="text" data-t="PNG (.png)" style="--ls:0.0304"></span><span class="arrows"></span></span></span></span></span><span class="row aligned prop-row"><span class="split prop-split"><span class="column aligned"><span class="el-label right"><span class="text" data-t="Color" style="--ls:0.2173"></span></span></span><span class="column aligned"><span class="row aligned" data-node="RENDER_PT_output/template_image_settings#0/color_mode"><span class="el-enum-row join-right"><span class="text" data-t="BW" style="--ls:0.1001"></span></span><span class="el-enum-row join-left join-right"><span class="text" data-t="RGB" style="--ls:-0.1056"></span></span><span class="el-enum-row is-selected join-left"><span class="text" data-t="RGBA" style="--ls:0.0651"></span></span></span></span></span></span><span class="row aligned prop-row"><span class="split prop-split"><span class="column aligned"><span class="el-label right"><span class="text" data-t="Color Depth" style="--ls:0.2195"></span></span></span><span class="column aligned"><span class="row aligned" data-node="RENDER_PT_output/template_image_settings#0/color_depth"><span class="el-enum-row is-selected join-right"><span class="text" data-t="8" style="--ls:-0.1221"></span></span><span class="el-enum-row join-left"><span class="text" data-t="16" style="--ls:-0.1221"></span></span></span></span></span></span><span class="row aligned prop-row"><span class="split prop-split"><span class="column aligned"><span class="el-label right"><span class="text" data-t="Compression" style="--ls:0.2646"></span></span></span><span class="column aligned"><span class="el-slider" data-node="RENDER_PT_output/template_image_settings#0/compression" style="--factor:0.15"><span class="bar"></span><span class="text" data-t="15%" style="--ls:0.1335"></span></span></span></span></span></span><span class="column" data-node="RENDER_PT_output/column#4"><span class="row aligned prop-row"><span class="split prop-split"><span class="column aligned"><span class="el-label right"><span class="text" data-t="Image Sequence" style="--ls:0.0634"></span></span></span><span class="column aligned"><span class="el-checkbox is-selected" data-node="RENDER_PT_output/column#4/prop:render.use_overwrite#0"><span class="box"></span><span class="text" data-t="Overwrite" style="--ls:-0.0041"></span></span></span></span><span class="column aligned has-units-x" style="--units-x:1"><span class="el-decorator"><span class="icon" data-icon="DECORATE"></span></span></span></span><span class="row aligned prop-row"><span class="split prop-split"><span class="column aligned"></span><span class="column aligned"><span class="el-checkbox" data-node="RENDER_PT_output/column#4/prop:render.use_placeholder#0"><span class="box"></span><span class="text" data-t="Placeholders" style="--ls:0.0865"></span></span></span></span><span class="column aligned has-units-x" style="--units-x:1"><span class="el-decorator"><span class="icon" data-icon="BLANK1"></span></span></span></span></span><span class="el-sub-panel is-closed" data-node="RENDER_PT_output_color_management"><span class="panel-header"><span class="panel-arrow"></span><span class="text" data-t="Color Management" style="--ls:0.1777"></span></span></span><span class="el-sub-panel is-closed" data-node="RENDER_PT_output_pixel_density"><span class="panel-header"><span class="panel-arrow"></span><span class="text" data-t="Pixel Density" style="--ls:0.1514"></span></span></span><span class="el-sub-panel is-closed" data-node="TKS_PT_render_version"><span class="panel-header"><span class="panel-arrow"></span><span class="text" data-t="Version" style="--ls:0.2789"></span><span class="header-preset"><span class="row align-right is-inactive" data-node="TKS_PT_render_version/header_preset#0/row#0"><span class="el-label" data-node="TKS_PT_render_version/header_preset#0/row#0/label:1.0#0"><span class="text" data-t="1.0" style="--ls:-0.0661"></span></span><span class="el-separator" style="--factor:1" data-node="TKS_PT_render_version/header_preset#0/row#0/separator#0"></span></span></span></span></span></span></span></span><span class="ring"></span><span class="keys"></span><span class="pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 22"><path class="pointer-shape" d="M1 1V17L5 13.2L8 20.5L10.6 19.4L7.6 12.2H13Z"/></svg></span><span class="veil"></span><button type="button" class="again" aria-label="Play again"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 5V19L19 12Z" fill="currentColor"/></svg></button></span></span><span class="hbar"><button type="button" class="hb" data-act="back" aria-label="Previous step"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 5V19L7 12ZM5 5H7V19H5Z" fill="currentColor"/></svg></button><button type="button" class="hb" data-act="play" aria-label="Replay"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 5V19L19 12Z" fill="currentColor"/></svg></button><button type="button" class="hb" data-act="next" aria-label="Next step"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 5V19L17 12ZM17 5H19V19H17Z" fill="currentColor"/></svg></button></span></span></span><script src="../../assets/ui/player.js?v=fa4e5249"></script></p>
+<h2 id="output-panel-controls"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.3"/><path d="M12 2.800v2.900M12 18.300v2.900M2.800 12h2.900M18.300 12h2.900M5.500 5.500l2 2M16.500 16.500l2 2M18.500 5.500l-2 2M7.500 16.500l-2 2"/><g class="nb"><circle cx="12" cy="12" r="2.5"/></g></svg>
+</span> Output Panel Controls<a class="headerlink" href="#output-panel-controls" title="Permanent link">&para;</a></h2>
+<p><strong>Save</strong> chooses which files a render writes. It is gray while <strong>Use Patterns</strong> is off. Each pattern field below has its own buttons.</p>
+<p><span class="tks-replica" data-tks-move="" data-search-exclude=""><span class="howto is-tour" data-howto="tour" data-tl="{&quot;moves&quot;:[[300,900],[3000,3600],[5700,6300],[8400,9000]],&quot;points&quot;:[[900,1200,3000],[3600,3900,5700],[6300,6600,8400],[9000,9300,11100]],&quot;ends&quot;:[2700,5400,8100,10800],&quot;dur&quot;:11100,&quot;targets&quot;:[&quot;tour-1&quot;,&quot;tour-2&quot;,&quot;tour-3&quot;,&quot;tour-4&quot;],&quot;read&quot;:[600,240]}"><span class="wiki-view" role="img" aria-label="Output: Folder and file name of the batch lesson"><span class="howto-view"><span class="ds-live-region" style="width:596px;padding:0 18px;max-width:100%;min-width:286px"><span class="ds-compare"><span class="ds-box"><span class="el-panel props-editor"><span class="panel-header"><span class="panel-arrow"></span><span class="header-lead"><span class="el-checkbox is-selected"><span class="box"></span><span class="text" data-t=""></span></span></span><span class="text" data-t="Output" style="--ls:0.4035"></span><span class="icon panel-grip" data-icon="GRIP"></span></span><span class="panel-body"><span class="box"><span class="row aligned"><span class="w-share el-push-button join-right" style="--asked:10;--part:0.6667"><span class="icon" data-icon="FILE"></span><span class="text" data-t="Select" style="--ls:-0.0118"></span></span><span class="w-held row aligned" style="--least:1;--part:0.3333"><span class="el-dropdown icon-only join-left"><span class="icon" data-icon="ADD"></span></span></span></span></span><span class="column"><span class="column"><span class="row aligned prop-row"><span class="split prop-split"><span class="column aligned"><span class="el-label right"><span class="text" data-t="Smart Output" style="--ls:0.2963"></span></span></span><span class="column aligned"><span class="el-checkbox is-selected" data-node="tour-1"><span class="box"></span><span class="text" data-t="Use Patterns" style="--ls:0.1460"></span></span></span></span></span></span><span class="row"><span class="split prop-split"><span class="column aligned"><span class="el-label right"><span class="text" data-t="Save" style="--ls:-0.1295"></span></span></span><span class="column aligned"><span class="el-dropdown" data-node="tour-2"><span class="icon" data-icon="LINKED"></span><span class="text" data-t="Standard + Compositor" style="--ls:0.2608"></span><span class="arrows"></span></span></span></span></span></span><span class="el-separator" style="--factor:1"></span><span class="column aligned"><span class="el-label"><span class="text" data-t="Folder:" style="--ls:0.1694"></span></span><span class="row aligned"><span class="w-share row aligned" style="--asked:10;--part:0.5"><span class="w-share el-text-field" style="--asked:10"><span class="icon" data-icon="EVENT_R"></span><span class="text" data-t="//renders/" style="--ls:0.0975"></span></span></span><span class="w-held el-push-button icon-only join-right" data-node="tour-4" style="--least:1;--part:0.25"><span class="icon" data-icon="FILE_FOLDER"></span></span><span class="w-held el-dropdown icon-only join-left" data-node="tour-3" style="--least:1;--part:0.25"><span class="icon" data-icon="DOWNARROW_HLT"></span></span></span><span class="box"><span class="row"><span class="w-share el-label multiline" style="--asked:10"><span class="icon sign" data-icon="SIGN_FOLDER"></span><span class="text" data-t="//renders/" style="--ls:0.0975"></span></span></span></span></span><span class="el-separator" style="--factor:1"></span><span class="column aligned"><span class="el-label"><span class="text" data-t="File Name:" style="--ls:0.0403"></span></span><span class="row aligned"><span class="w-share row aligned" style="--asked:10;--part:0.6667"><span class="w-share el-text-field" style="--asked:10"><span class="text" data-t="[scene][sep][view_layer][sep][take][sep]####.[file_format]" style="--ls:-0.0177"></span></span></span><span class="w-held el-dropdown icon-only" style="--least:1;--part:0.3333"><span class="icon" data-icon="DOWNARROW_HLT"></span></span></span><span class="box"><span class="row"><span class="w-share el-label multiline" style="--asked:10"><span class="icon sign" data-icon="SIGN_PAGE"></span><span class="text" data-t="Scene_ViewLayer_001_Take_001_0001.png" style="--ls:-0.0086"></span></span></span></span></span></span></span></span></span></span><span class="tour-frame"></span><span class="ui-mark tour-mark" data-ui-mark="1">1</span><span class="ui-mark tour-mark" data-ui-mark="2">2</span><span class="ui-mark tour-mark" data-ui-mark="3">3</span><span class="ui-mark tour-mark" data-ui-mark="4">4</span><span class="pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 22"><path class="pointer-shape" d="M1 1V17L5 13.2L8 20.5L10.6 19.4L7.6 12.2H13Z"/></svg></span></span></span><span class="hbar"><button type="button" class="hb" data-act="back" aria-label="Previous step"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 5V19L7 12ZM5 5H7V19H5Z" fill="currentColor"/></svg></button><button type="button" class="hb" data-act="play" aria-label="Replay"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 5V19L19 12Z" fill="currentColor"/></svg></button><button type="button" class="hb" data-act="next" aria-label="Next step"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 5V19L17 12ZM17 5H19V19H17Z" fill="currentColor"/></svg></button></span></span></span></p>
+<details class="ui-notes">
+<summary>What the numbers mean</summary>
+<ol>
+<li><strong>Use Patterns</strong> turns Smart Output on. The patterns then name your files.</li>
+<li><strong>Save</strong> picks which files a render writes: the image, the File Output nodes, or both.</li>
+<li><strong>The arrow</strong> opens the actions of this field: build the pattern, insert a token, reset or clear it.</li>
+<li><strong>The folder button</strong> picks the output folder. Hold <span class="keys"><kbd class="key-shift">Shift</kbd></span> and click to open it in your file explorer.</li>
+</ol>
+</details>
+<details class="info">
+<summary>What each choice in Save does</summary>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>What a render writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Standard + Compositor</strong></td>
+<td>The image in the output path, and what the File Output nodes write.</td>
+</tr>
+<tr>
+<td><strong>Standard Only</strong></td>
+<td>Only the image in the output path. The File Output nodes write nothing.</td>
+</tr>
+<tr>
+<td><strong>Compositor Only</strong></td>
+<td>Only what the File Output nodes write. An animation still writes its frames to the output path.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nothing Saved</strong> shows in red when a preset or a script turned both off. Pick one of the other choices.</p>
+</details>
+<details class="info">
+<summary>More controls in these rows</summary>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>▾ per-field dropdown</strong></td>
+<td>Each pattern field's actions in one place: <strong>Build Syntax</strong>, <strong>Make Absolute</strong> / <strong>Make Relative</strong> (directory fields only), an <strong>Insert Token</strong> quick-pick of the field's most-used tokens, <strong>Reset to Default</strong>, <strong>Clear Last Token</strong>, and <strong>Clear All</strong>.</td>
+</tr>
+<tr>
+<td><strong>Sync Brackets</strong> (red refresh icon)</td>
+<td>Appears beside a field only when its tokens use a bracket style other than the current preference; click to convert them. Curly <code>{...}</code> tokens do not count.</td>
+</tr>
+<tr>
+<td><strong>Version</strong></td>
+<td>A closed part of the Output panel. Its title shows the number, such as <strong>1.0</strong>. It is the value the <code>{rev}</code> token resolves to, kept per scene or per view layer (<strong>Render Version Scope</strong> in Preferences). Its refresh button scans the output folder and continues from the highest version found on disk.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2 id="token-syntax"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6.500L2.500 12 8 17.500M16 6.500l5.500 5.500-5.500 5.500"/><g class="nb"><path d="M13.500 4.500l-3 15"/></g></svg>
+</span> Token Syntax<a class="headerlink" href="#token-syntax" title="Permanent link">&para;</a></h2>
+<p>A token is a name in brackets. Square brackets are the default style.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>[view_layer]_[camera]_####.[file_format]
+</code></pre></div>
+<p>That resolves to something like <code>Front_3-4_CamHero_0001.png</code>.</p>
+<p>Blender's own <code>####</code> frame padding keeps working. The preview shows the real frame number.</p>
+<p>To pick tokens from a list, open <a href="#build-syntax-token-builder">Build Syntax</a> from the ▾ dropdown beside a pattern field.</p>
+<div class="admonition note">
+<p class="admonition-title">Why this wiki writes <code>{take}</code> and your fields show <code>[take]</code></p>
+<p>The rest of the wiki writes tokens with curly braces, because that is what the
+naming templates use and it reads cleanly next to Blender's <code>####</code>. In your
+output fields, type the style you picked below — square by default. Blender
+reads curly braces there as its own path templates.
+So <strong>Sync Brackets</strong> does not convert <code>{curly}</code> tokens.</p>
+</div>
+<h3 id="bracket-styles"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6.500L2.500 12 8 17.500M16 6.500l5.500 5.500-5.500 5.500"/><g class="nb"><path d="M13.500 4.500l-3 15"/></g></svg>
+</span> Bracket Styles<a class="headerlink" href="#bracket-styles" title="Permanent link">&para;</a></h3>
+<p>Choose the style you like with <strong>Syntax Brackets</strong>, under <em>Preferences &gt; Workflow &gt; Render &gt; Render Output</em>.</p>
+<p>After you change it, the status bar says for a few seconds how many output fields still use the old brackets. Those fields turn red. <strong>Sync Brackets</strong> converts them.</p>
+<p>With <strong>Fix Brackets on Change</strong> on, the change converts them for you: every output field of every scene in the open file, and the add-on's two default names. A field that holds a <code>{token}</code> in curly brackets is left alone and counted, because Blender's own path templates use them. The setting is off by default.</p>
+<details class="info">
+<summary>All seven styles</summary>
+<table>
+<thead>
+<tr>
+<th>Style</th>
+<th>Syntax</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Square</td>
+<td><code>[token]</code></td>
+<td><code>[view_layer]_####</code></td>
+</tr>
+<tr>
+<td>Curly</td>
+<td><code>{token}</code></td>
+<td><code>{view_layer}_####</code></td>
+</tr>
+<tr>
+<td>Angle</td>
+<td><code>&lt;token&gt;</code></td>
+<td><code>&lt;view_layer&gt;_####</code></td>
+</tr>
+<tr>
+<td>Parens</td>
+<td><code>(token)</code></td>
+<td><code>(view_layer)_####</code></td>
+</tr>
+<tr>
+<td>Percent</td>
+<td><code>%token%</code></td>
+<td><code>%view_layer%_####</code></td>
+</tr>
+<tr>
+<td>Dollar</td>
+<td><code>$token$</code></td>
+<td><code>$view_layer$_####</code></td>
+</tr>
+<tr>
+<td>Hash</td>
+<td><code>#token#</code></td>
+<td><code>#view_layer#_####</code></td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2 id="available-tokens"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.500h14V21H5z"/><g class="nb"><path d="M8.500 8.500h7M8.500 12.500h7M8.500 16.500h4"/></g></svg>
+</span> Available Tokens<a class="headerlink" href="#available-tokens" title="Permanent link">&para;</a></h2>
+<p>These few cover most jobs:</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Resolves to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{scene}</code></td>
+<td>Active scene name</td>
+</tr>
+<tr>
+<td><code>{view_layer}</code></td>
+<td>Active View Layer name</td>
+</tr>
+<tr>
+<td><code>{take}</code></td>
+<td>Active Take name</td>
+</tr>
+<tr>
+<td><code>{camera}</code></td>
+<td>Active camera name</td>
+</tr>
+<tr>
+<td><code>{rev}</code></td>
+<td>Render version number</td>
+</tr>
+<tr>
+<td><code>{frame}</code></td>
+<td>Current frame, four digits</td>
+</tr>
+<tr>
+<td><code>{engine}</code></td>
+<td>Render engine</td>
+</tr>
+<tr>
+<td><code>{file_format}</code></td>
+<td>Output file format</td>
+</tr>
+<tr>
+<td><code>{date}</code></td>
+<td><code>YYYY-MM-DD</code></td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>The complete token list</summary>
+<p><strong>Context</strong></p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Resolves To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{scene}</code></td>
+<td>Active scene name</td>
+</tr>
+<tr>
+<td><code>{view_layer}</code> / <code>{viewlayer}</code></td>
+<td>Active View Layer name</td>
+</tr>
+<tr>
+<td><code>{take}</code></td>
+<td>Active Take name (the old spelling <code>{version}</code> keeps working)</td>
+</tr>
+<tr>
+<td><code>{take_number}</code></td>
+<td>Running take number — the active take's position in its list; pad explicitly like <code>{take_number:02d}</code></td>
+</tr>
+<tr>
+<td><code>{scenegroup}</code></td>
+<td>Scene Group name</td>
+</tr>
+<tr>
+<td><code>{viewlayer_group}</code></td>
+<td>View Layer Group name (<code>{vlgroup}</code> still resolves as a legacy alias)</td>
+</tr>
+<tr>
+<td><code>{group}</code></td>
+<td>Node group / parent name</td>
+</tr>
+<tr>
+<td><code>{camera}</code></td>
+<td>Active camera name</td>
+</tr>
+<tr>
+<td><code>{marker}</code></td>
+<td>Current timeline marker</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Object / Material Context</strong></p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Resolves To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{object}</code></td>
+<td>Target object name</td>
+</tr>
+<tr>
+<td><code>{type}</code></td>
+<td>Object type (<code>MESH</code>, <code>ARMATURE</code>, …)</td>
+</tr>
+<tr>
+<td><code>{material}</code></td>
+<td>Material name</td>
+</tr>
+<tr>
+<td><code>{collection}</code></td>
+<td>Collection name (use <code>{collection:N}</code> for indexed product collections)</td>
+</tr>
+<tr>
+<td><code>{world}</code></td>
+<td>World name</td>
+</tr>
+<tr>
+<td><code>{parent}</code></td>
+<td>Parent name (for node trees)</td>
+</tr>
+<tr>
+<td><code>{action}</code></td>
+<td>Action name</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Render</strong></p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Resolves To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{engine}</code></td>
+<td>Render engine (<code>CYCLES</code>, <code>BLENDER_EEVEE</code> …)</td>
+</tr>
+<tr>
+<td><code>{preset}</code></td>
+<td>Active render preset name</td>
+</tr>
+<tr>
+<td><code>{samples}</code></td>
+<td>Render samples count</td>
+</tr>
+<tr>
+<td><code>{render_type}</code></td>
+<td><code>still</code> or <code>animation</code>, from the take's Still &amp; Animation Mode</td>
+</tr>
+<tr>
+<td><code>{resolution_x}</code></td>
+<td>Resolution X as set on the scene, before the percentage</td>
+</tr>
+<tr>
+<td><code>{resolution_y}</code></td>
+<td>Resolution Y as set on the scene, before the percentage</td>
+</tr>
+<tr>
+<td><code>{resolution_x_scaled}</code></td>
+<td>Width in pixels of the image you actually get, after the percentage (<code>{res_x}</code> still resolves to this)</td>
+</tr>
+<tr>
+<td><code>{resolution_y_scaled}</code></td>
+<td>Height in pixels of the image you actually get, after the percentage (<code>{res_y}</code> still resolves to this)</td>
+</tr>
+<tr>
+<td><code>{resolution_percentage}</code></td>
+<td>Resolution percentage (<code>{res_pct}</code> still resolves)</td>
+</tr>
+<tr>
+<td><code>{region_width}</code></td>
+<td>Render region width in pixels, before the percentage — the full width when no region is set</td>
+</tr>
+<tr>
+<td><code>{region_height}</code></td>
+<td>Render region height in pixels, before the percentage — the full height when no region is set</td>
+</tr>
+<tr>
+<td><code>{region_width_scaled}</code></td>
+<td>Render region width in pixels, after the percentage</td>
+</tr>
+<tr>
+<td><code>{region_height_scaled}</code></td>
+<td>Render region height in pixels, after the percentage</td>
+</tr>
+<tr>
+<td><code>{rev}</code></td>
+<td>Render version number, per scene or per view layer; a bare <code>{rev}</code> pads per the preference, <code>{rev:03d}</code> overrides</td>
+</tr>
+<tr>
+<td><code>{subrev}</code></td>
+<td>Render sub-version for small iterations (<code>v{rev:03d}.{subrev:02d}</code> → <code>v002.03</code>); resets to 0 when the version bumps</td>
+</tr>
+<tr>
+<td><code>{frame}</code></td>
+<td>Current frame, 4-digit zero-padded</td>
+</tr>
+<tr>
+<td><code>{file_format}</code></td>
+<td>Output file format (<code>png</code>, <code>exr</code> …)</td>
+</tr>
+<tr>
+<td><code>{color_depth}</code></td>
+<td>Color bit depth</td>
+</tr>
+<tr>
+<td><code>{compression}</code></td>
+<td>Compression setting</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Camera</strong></p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Resolves To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{focal_length}</code></td>
+<td>Lens length in mm</td>
+</tr>
+<tr>
+<td><code>{fstop}</code></td>
+<td>F-stop label (<code>f2.8</code>, <code>f16</code> …)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Animation</strong></p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Resolves To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{frame_start}</code></td>
+<td>Scene start frame</td>
+</tr>
+<tr>
+<td><code>{frame_end}</code></td>
+<td>Scene end frame</td>
+</tr>
+<tr>
+<td><code>{frame_step}</code></td>
+<td>Frame step — how many frames the range skips per rendered frame</td>
+</tr>
+<tr>
+<td><code>{frame_range}</code></td>
+<td><code>start-end</code></td>
+</tr>
+<tr>
+<td><code>{fps}</code></td>
+<td>Frames per second</td>
+</tr>
+<tr>
+<td><code>{duration}</code></td>
+<td>Duration in seconds</td>
+</tr>
+<tr>
+<td><code>{slot}</code></td>
+<td>Active action slot name (Blender 5.1+)</td>
+</tr>
+<tr>
+<td><code>{motion_blur}</code></td>
+<td>Motion blur status</td>
+</tr>
+<tr>
+<td><code>{shutter}</code></td>
+<td>Shutter speed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Variant</strong></p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Resolves To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{product}</code></td>
+<td>Product name (use <code>{product:N}</code> for index N)</td>
+</tr>
+<tr>
+<td><code>{state}</code></td>
+<td>Active state (alias for <code>{variant}</code>)</td>
+</tr>
+<tr>
+<td><code>{part}</code></td>
+<td>Part name (use <code>{part:N}</code>)</td>
+</tr>
+<tr>
+<td><code>{variant}</code></td>
+<td>Active variant (use <code>{variant:N}</code>)</td>
+</tr>
+<tr>
+<td><code>{variant_tag}</code></td>
+<td>Active variant tag (use <code>{variant_tag:N}</code>)</td>
+</tr>
+<tr>
+<td><code>{variant_index}</code></td>
+<td>Numerical index of active variant</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Date / Time</strong></p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Resolves To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{timestamp}</code></td>
+<td><code>YYYYMMDD_HHMMSS</code></td>
+</tr>
+<tr>
+<td><code>{date}</code></td>
+<td><code>YYYY-MM-DD</code> — or your own format: <code>{date:%Y%m%d}</code> → <code>20260705</code></td>
+</tr>
+<tr>
+<td><code>{time}</code></td>
+<td><code>HH-MM-SS</code> — or your own format: <code>{time:%H%M}</code> → <code>1432</code></td>
+</tr>
+<tr>
+<td><code>{Y}</code> <code>{M}</code> <code>{D}</code></td>
+<td>Year / month / day (zero-padded)</td>
+</tr>
+<tr>
+<td><code>{h}</code> <code>{m}</code> <code>{s}</code></td>
+<td>Hour / minute / second (zero-padded)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>File / System</strong></p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Resolves To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{blend_name}</code></td>
+<td><code>.blend</code> filename without extension (<code>{blend}</code> still resolves)</td>
+</tr>
+<tr>
+<td><code>{blend_dir}</code></td>
+<td>Folder containing the <code>.blend</code> (<code>{blend_folder}</code> still resolves)</td>
+</tr>
+<tr>
+<td><code>{blend_name_lib}</code> / <code>{blend_dir_lib}</code></td>
+<td>Library-blend variants of the two above</td>
+</tr>
+<tr>
+<td><code>{user}</code></td>
+<td>OS username</td>
+</tr>
+<tr>
+<td><code>{hostname}</code></td>
+<td>Computer name</td>
+</tr>
+<tr>
+<td><code>{workspace}</code></td>
+<td>Active workspace name</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cascade Overrides</strong></p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Resolves To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{tks_action}</code></td>
+<td>Cascade-resolved action override</td>
+</tr>
+<tr>
+<td><code>{tks_camera}</code></td>
+<td>Cascade-resolved camera override</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Index</strong></p>
+<p>Only for names, such as take, variant, action and marker names. Not for render paths.</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Resolves To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{index}</code></td>
+<td>Auto-incrementing number</td>
+</tr>
+<tr>
+<td><code>{index:03d}</code></td>
+<td>Same, zero-padded to N digits</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Node Context</strong> (for File Output / Compositor sockets)</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Resolves To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{node_name}</code></td>
+<td>Node name (<code>{node}</code> still resolves)</td>
+</tr>
+<tr>
+<td><code>{label}</code></td>
+<td>Node label (or name if blank)</td>
+</tr>
+<tr>
+<td><code>{input}</code></td>
+<td>Input socket name</td>
+</tr>
+<tr>
+<td><code>{socket}</code></td>
+<td>Socket name</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="tip">
+<summary>Make your own</summary>
+<p>Anything the built-ins don't cover, you can add yourself: <strong><a href="../custom_tokens/">Custom Tokens</a></strong> read live values from the Scene, View Layer, Render settings or Camera (or hold fixed text) — defined in Preferences → Workflow → Token, no scripting involved. That page includes a tutorial and a 50-token example library.</p>
+</details>
+<h2 id="build-syntax-token-builder"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.500l14 8-6 1.700-2.700 5.800z"/><g class="nb"><path d="M14.500 15.500l4 5"/></g></svg>
+</span> Build Syntax (Token Builder)<a class="headerlink" href="#build-syntax-token-builder" title="Permanent link">&para;</a></h2>
+<p><strong>Build Syntax</strong> assembles a pattern by clicking instead of typing. Open it from the ▾ dropdown beside a pattern field. File Output slots and the stamp note have a pencil button instead.</p>
+<p>The pattern appears twice, and a searchable token table fills the rest.</p>
+<p><span class="tks-replica" data-tks-move="" data-search-exclude=""><span class="howto is-tour" data-howto="tour" data-tl="{&quot;moves&quot;:[[300,900],[3000,3600],[5700,6300],[8400,9000]],&quot;points&quot;:[[900,1200,3000],[3600,3900,5700],[6300,6600,8400],[9000,9300,11100]],&quot;ends&quot;:[2700,5400,8100,10800],&quot;dur&quot;:11100,&quot;targets&quot;:[&quot;tour-1&quot;,&quot;tour-2&quot;,&quot;tour-3&quot;,&quot;tour-4&quot;],&quot;read&quot;:[600,240]}"><span class="wiki-view" role="img" aria-label="Token Builder: The builder for the folder pattern"><span class="howto-view"><span class="ds-compare is-menu"><span class="ds-box"><span class="popover-block" style="--units-x:36"><span class="box"><span class="row aligned"><span class="w-share el-label" style="--asked:10;--part:0.303"><span class="icon" data-icon="GREASEPENCIL"></span><span class="text" data-t="Build Syntax" style="--ls:0.2113"></span></span><span class="w-held row aligned align-right" style="--least:4.6;--part:0.697"><span class="el-icon-toggle is-selected icon-only join-right"><span class="icon" data-icon="BLENDER"></span></span><span class="el-icon-toggle icon-only join-left join-right"><span class="icon" data-icon="SOLO_OFF"></span></span><span class="el-dropdown join-left icon-enum" style="--icon-enum:1.6"><span class="icon" data-icon="DOT"></span><span class="arrows"></span></span><span class="el-separator" style="--factor:1"></span><span class="el-icon-toggle is-selected icon-only"><span class="icon" data-icon="SEQ_STRIP_META"></span></span></span></span><span class="el-separator" style="--factor:0.4"></span><span class="row"><span class="w-fixed el-separator" style="--factor:0.5"></span><span class="w-share column" style="--asked:20"><span class="el-separator" style="--factor:0.15"></span><span class="column aligned"><span class="row aligned"><span class="w-share row aligned" style="--asked:10;--part:0.5"><span class="w-share el-text-field" data-node="tour-1" style="--asked:10"><span class="icon" data-icon="EVENT_R"></span><span class="text" data-t="//renders/[scene]" style="--ls:0.0172"></span></span></span><span class="w-held el-push-button icon-only join-right" style="--least:1;--part:0.25"><span class="icon" data-icon="FILE_FOLDER"></span></span><span class="w-held el-dropdown icon-only join-left" style="--least:1;--part:0.25"><span class="icon" data-icon="DOWNARROW_HLT"></span></span></span><span class="box"><span class="row aligned"><span class="w-share el-label multiline" style="--asked:10"><span class="icon sign" data-icon="SIGN_FOLDER"></span><span class="text" data-t="//renders/Scene" style="--ls:0.0413"></span></span></span></span></span><span class="el-separator" style="--factor:1.2"></span><span class="box has-scale-y" style="--scale-y:0.9"><span class="row aligned"><span class="w-share w-cut column" style="--asked:10;--cut-before:0;--cut-to:0.5;--cut-fixed:0;--cut-gaps:0;--part:0.5"><span class="el-push-button"><span class="text" data-t="&quot;//renders/&quot;" style="--ls:0.1035"></span></span><span class="el-separator" style="--factor:0.4"></span><span class="row align-center is-inactive has-scale-y" style="--scale-y:0.62"><span class="el-label"><span class="text" data-t="//renders/" style="--ls:0.0975"></span></span></span></span><span class="w-share w-cut w-cut-last column" style="--asked:10;--cut-before:0.5;--cut-to:1;--cut-fixed:0;--cut-gaps:0;--part:0.5"><span class="el-push-button" data-node="tour-2"><span class="text" data-t="[scene]" style="--ls:-0.0974"></span></span><span class="el-separator" style="--factor:0.4"></span><span class="row align-center is-inactive has-scale-y" style="--scale-y:0.62"><span class="el-label"><span class="text" data-t="Scene" style="--ls:-0.0711"></span></span></span></span></span><span class="el-separator" style="--factor:0.3"></span><span class="row align-center"><span class="row aligned is-greyed"><span class="row aligned has-scale-x widens-x" style="--scale-x:1.5"><span class="el-push-button icon-only join-right"><span class="icon" data-icon="TRIA_LEFT_BAR"></span></span><span class="el-push-button icon-only join-left join-right"><span class="icon" data-icon="TRIA_LEFT"></span></span></span><span class="row aligned has-scale-x widens-x" style="--scale-x:1.5"><span class="el-push-button icon-only join-left join-right"><span class="icon" data-icon="TRIA_RIGHT"></span></span><span class="el-push-button icon-only join-left"><span class="icon" data-icon="TRIA_RIGHT_BAR"></span></span></span><span class="el-separator" style="--factor:1"></span><span class="row aligned has-scale-x widens-x" style="--scale-x:1.5"><span class="el-push-button icon-only"><span class="icon" data-icon="X"></span></span></span></span></span></span><span class="el-separator" style="--factor:1.2"></span><span class="row aligned"><span class="w-share el-text-field" style="--asked:10"><span class="icon" data-icon="VIEWZOOM"></span><span class="text hint" data-t="Search" style="--ls:-0.0031"></span></span></span></span><span class="w-fixed el-separator" style="--factor:0.5"></span></span><span class="el-separator" style="--factor:0.4"></span></span><span class="el-separator" style="--factor:0.4"></span><span class="split aligned has-factor" style="--factor:0.22"><span class="column aligned"><span class="row inset-right is-inactive"><span class="w-share el-label" style="--asked:10"><span class="text" data-t="Category" style="--ls:0.1227"></span></span></span><span class="template_list join-right"><span class="el-list-row is-active" data-node="tour-3"><span class="row"><span class="w-share el-label" style="--asked:10;--part:0.6481;--gaps:1"><span class="icon" data-icon="OBJECT_DATA"></span><span class="text" data-t="Object" style="--ls:0.0951"></span></span><span class="w-fixed row align-right is-inactive"><span class="el-label"><span class="text" data-t="1" style="--ls:-0.1221"></span></span></span></span></span><span class="el-list-row"><span class="row"><span class="w-share el-label" style="--asked:10;--part:0.6481;--gaps:1"><span class="icon" data-icon="CAMERA_DATA"></span><span class="text" data-t="Camera &amp; Motion Blur" style="--ls:0.1678"></span></span><span class="w-fixed row align-right is-inactive"><span class="el-label"><span class="text" data-t="5" style="--ls:-0.1221"></span></span></span></span></span><span class="el-list-row"><span class="row"><span class="w-share el-label" style="--asked:10;--part:0.6481;--gaps:1"><span class="icon" data-icon="NODE"></span><span class="text" data-t="Node Data" style="--ls:0.0913"></span></span><span class="w-fixed row align-right is-inactive"><span class="el-label"><span class="text" data-t="5" style="--ls:-0.1221"></span></span></span></span></span><span class="el-list-row"><span class="row"><span class="w-share el-label" style="--asked:10;--part:0.6481;--gaps:1"><span class="icon" data-icon="FILE_FOLDER"></span><span class="text" data-t="File &amp; System" style="--ls:0.1409"></span></span><span class="w-fixed row align-right is-inactive"><span class="el-label"><span class="text" data-t="8" style="--ls:-0.1221"></span></span></span></span></span><span class="el-list-row"><span class="row"><span class="w-share el-label" style="--asked:10;--part:0.6481;--gaps:1"><span class="icon" data-icon="SORTALPHA"></span><span class="text" data-t="Separators" style="--ls:0.1431"></span></span><span class="w-fixed row align-right is-inactive"><span class="el-label"><span class="text" data-t="6" style="--ls:-0.1221"></span></span></span></span></span><span class="el-list-row"><span class="row"><span class="w-share el-label" style="--asked:10;--part:0.6481;--gaps:1"><span class="icon" data-icon="SCENE_DATA"></span><span class="text" data-t="Project &amp; Hierarchy" style="--ls:0.0769"></span></span><span class="w-fixed row align-right is-inactive"><span class="el-label"><span class="text" data-t="7" style="--ls:-0.1221"></span></span></span></span></span><span class="el-list-row"><span class="row"><span class="w-share el-label" style="--asked:10;--part:0.6481;--gaps:1"><span class="icon" data-icon="TIME"></span><span class="text" data-t="Date &amp; System" style="--ls:0.1135"></span></span><span class="w-fixed row align-right is-inactive"><span class="el-label"><span class="text" data-t="9" style="--ls:-0.1221"></span></span></span></span></span><span class="el-list-row"><span class="row"><span class="w-share el-label" style="--asked:10;--part:0.5931;--gaps:1"><span class="icon" data-icon="PLUGIN"></span><span class="text" data-t="Takes Add-on" style="--ls:0.1889"></span></span><span class="w-fixed row align-right is-inactive"><span class="el-label"><span class="text" data-t="10" style="--ls:-0.1221"></span></span></span></span></span><span class="el-list-row"><span class="row"><span class="w-share el-label" style="--asked:10;--part:0.5931;--gaps:1"><span class="icon" data-icon="RENDER_ANIMATION"></span><span class="text" data-t="Animation &amp; Timeline" style="--ls:0.2649"></span></span><span class="w-fixed row align-right is-inactive"><span class="el-label"><span class="text" data-t="11" style="--ls:-0.1221"></span></span></span></span></span><span class="el-list-row"><span class="row"><span class="w-share el-label" style="--asked:10;--part:0.5931;--gaps:1"><span class="icon" data-icon="RENDER_STILL"></span><span class="text" data-t="Render &amp; Format" style="--ls:0.1622"></span></span><span class="w-fixed row align-right is-inactive"><span class="el-label"><span class="text" data-t="17" style="--ls:-0.1221"></span></span></span></span></span><span class="list-filler"></span><span class="list-filler"></span><span class="list-strip"><span class="icon list-toggle" data-icon="DISCLOSURE_TRI_RIGHT"></span><span class="icon list-grip" data-icon="GRIP"></span></span></span></span><span class="column aligned"><span class="row inset-left is-inactive"><span class="w-held row aligned has-units-x" style="--least:9;--part:0.6338;--gaps:3;--units-x:9"><span class="row align-left"><span class="el-plain-button"><span class="text" data-t="Token" style="--ls:0.1568"></span></span></span></span><span class="w-share w-cut row aligned has-units-x" style="--asked:6.5;--cut-before:0;--cut-to:0.3939393939;--cut-fixed:10.2;--cut-gaps:3;--part:0.1408;--gaps:3;--units-x:6.5"><span class="w-share el-label" style="--asked:10"><span class="text" data-t="Result" style="--ls:0.2113"></span></span></span><span class="w-share w-cut w-cut-last row aligned" style="--asked:10;--cut-before:0.3939393939;--cut-to:1;--cut-fixed:10.2;--cut-gaps:3;--part:0.1408;--gaps:3"><span class="w-share el-label" style="--asked:10"><span class="text" data-t="Description" style="--ls:0.2520"></span></span></span><span class="w-held row aligned has-units-x" style="--least:1.2;--part:0.08451;--gaps:3;--units-x:1.2"><span class="el-label icon-only"><span class="icon" data-icon="BLANK1"></span></span></span></span><span class="template_list join-left"><span class="el-list-row"><span class="row"><span class="w-held row aligned has-units-x" style="--least:9;--part:0.6338;--gaps:3;--units-x:9"><span class="row align-left"><span class="el-plain-button" data-node="tour-4"><span class="text" data-t="[world]" style="--ls:0.0605"></span></span></span></span><span class="w-share w-cut row aligned has-units-x is-inactive" style="--asked:6.5;--cut-before:0;--cut-to:0.3939393939;--cut-fixed:10.2;--cut-gaps:3;--part:0.1408;--gaps:3;--units-x:6.5"><span class="w-share el-label" style="--asked:10"><span class="text" data-t="World" style="--ls:0.2673"></span></span></span><span class="w-share w-cut w-cut-last row aligned is-inactive" style="--asked:10;--cut-before:0.3939393939;--cut-to:1;--cut-fixed:10.2;--cut-gaps:3;--part:0.1408;--gaps:3"><span class="w-share el-label" style="--asked:10"><span class="text" data-t="World name" style="--ls:0.1867"></span></span></span><span class="w-held row aligned has-units-x" style="--least:1.2;--part:0.08451;--gaps:3;--units-x:1.2"><span class="el-label icon-only"><span class="icon" data-icon="BLANK1"></span></span></span></span></span><span class="list-filler"></span><span class="list-filler"></span><span class="list-filler"></span><span class="list-filler"></span><span class="list-filler"></span><span class="list-filler"></span><span class="list-filler"></span><span class="list-filler"></span><span class="list-filler"></span><span class="list-filler"></span><span class="list-filler"></span><span class="list-strip"><span class="icon list-toggle" data-icon="DISCLOSURE_TRI_RIGHT"></span><span class="icon list-grip" data-icon="GRIP"></span></span></span></span></span></span></span></span><span class="tour-frame"></span><span class="ui-mark tour-mark" data-ui-mark="1">1</span><span class="ui-mark tour-mark" data-ui-mark="2">2</span><span class="ui-mark tour-mark" data-ui-mark="3">3</span><span class="ui-mark tour-mark" data-ui-mark="4">4</span><span class="pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 22"><path class="pointer-shape" d="M1 1V17L5 13.2L8 20.5L10.6 19.4L7.6 12.2H13Z"/></svg></span></span></span><span class="hbar"><button type="button" class="hb" data-act="back" aria-label="Previous step"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 5V19L7 12ZM5 5H7V19H5Z" fill="currentColor"/></svg></button><button type="button" class="hb" data-act="play" aria-label="Replay"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 5V19L19 12Z" fill="currentColor"/></svg></button><button type="button" class="hb" data-act="next" aria-label="Next step"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 5V19L17 12ZM17 5H19V19H17Z" fill="currentColor"/></svg></button></span></span></span></p>
+<details class="ui-notes">
+<summary>What the numbers mean</summary>
+<ol>
+<li><strong>The editable field</strong> on top holds the pattern. You can type into it.</li>
+<li><strong>The movable chips</strong> below show the same pattern piece by piece.</li>
+<li><strong>The token groups</strong> sit on the left. Click one to see its tokens.</li>
+<li><strong>A token row</strong> shows the token with its result and description.</li>
+</ol>
+</details>
+<p>Your edits stay in a draft. Nothing reaches the real field until you click the red <strong>Apply</strong> checkmark.</p>
+<details class="info">
+<summary>Working in the popover</summary>
+<p>Every token-capable field carries it — the Smart Output <strong>Folder</strong> / <strong>File Name</strong> rows, the naming-template fields in Preferences, and File Output node fields (a File Output node's per-slot rows use an inline pencil ✏️ launcher instead).</p>
+<p><strong>The editable field on top.</strong> Type into it directly. The red <strong>Apply</strong> checkmark appears beside the pattern field as soon as the draft differs from the field's live value; only clicking that checkmark writes the pattern back. For a directory pattern the field carries the same absolute/relative badge and browse-folder button as the Output panel row. Beside it, a ▾ dropdown holds <strong>Copy</strong>, <strong>Make Absolute</strong> / <strong>Make Relative</strong> (directory patterns only), <strong>Reset to Default</strong>, <strong>Clear Last Token</strong> and <strong>Clear All</strong>. Below the field, the resolved result is previewed live — or a red <em>Invalid Syntax</em> message with the reason (see <a href="#path-validation">Path Validation</a>).</p>
+<p><strong>The movable chips below.</strong> One chip per token or literal, each showing its current resolved value underneath. Click a chip to select it (click again to deselect), then step it left or right with ◀ / ▶, send it to the start or end with the far arrows, or delete it with ✕. A leading <code>//</code> root is pinned to the far left — it can't be moved, and no chip can slide in front of it.</p>
+<p><strong>The token table.</strong> The list on the left holds the token groups, each with its token count. Click a group to see its tokens as rows: the token, what it resolves to right now (<strong>Result</strong>), and a <strong>Description</strong>. Clicking a token appends it to the end of the pattern in your configured bracket style. Tokens with nothing to resolve in the current context are dimmed as a hint.</p>
+<p><strong>Search.</strong> Type three letters or more. The group list then shows only the groups with a match, each with its number of matches, and the table lists the matching tokens.</p>
+<p><strong>Favourites Only.</strong> With the star on and no token starred, a boxed note says to star a token in Preferences. With tokens starred, the table lists only those: Blender's own tokens and separators too.</p>
+</details>
+<details class="info">
+<summary>The header toggles</summary>
+<table>
+<thead>
+<tr>
+<th>Toggle</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Blender tokens</strong> (Blender logo)</td>
+<td>Render-path fields only — marks the tokens Blender resolves natively.</td>
+</tr>
+<tr>
+<td><strong>Favourites Only</strong> (star)</td>
+<td>Render-path fields only — lists only the tokens you starred.</td>
+</tr>
+<tr>
+<td><strong>Source</strong> (dropdown)</td>
+<td>Render-path fields only — shows <strong>All</strong> tokens, only the <strong>Built-in</strong> ones, or only your <strong>Custom</strong> ones.</td>
+</tr>
+<tr>
+<td><strong>Chips</strong></td>
+<td>Hides the movable chip row for a compact, field-only layout.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="note">
+<summary>Move and Remove need a selection</summary>
+<p>The move arrows and ✕ stay greyed out until a chip is selected — they only
+ever act on the currently selected chip, never the whole pattern.</p>
+</details>
+<details class="info">
+<summary>Blender's own filepath tokens</summary>
+<p>On render-path fields — the Output panel rows and File Output node fields, not naming templates — the grid also offers Blender's native filepath tokens alongside the addon's. <code>####</code> (frame number, one <code>#</code> per digit), <code>//</code> (blend-relative root) and <code>../</code> (up one folder) appear as their own cells and are inserted verbatim, never rewritten to your bracket style.</p>
+<p>With the Blender-logo toggle on, tokens whose name matches a Blender filepath token — <code>{scene}</code>, <code>{camera}</code>, <code>{fps}</code>, <code>{resolution_x}</code>, <code>{blend_name}</code>, <code>{node_name}</code>, … — are marked with the Blender logo in the grid.</p>
+</details>
+<h2 id="path-validation"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><g class="nb"><path d="M8 12.500l3 3 5.500-6.500"/></g></svg>
+</span> Path Validation<a class="headerlink" href="#path-validation" title="Permanent link">&para;</a></h2>
+<p>Patterns are checked as you type. A bad field turns red and the preview line names the reason.</p>
+<p>A render directory must start with <code>//</code> (blend-relative) or an absolute path. An empty Folder or File Name turns red as well.</p>
+<p>No render starts while a field is red: Batch Render names each take, field and reason in a prompt, and a render of a single take refuses too. Blender's own <span class="keys"><kbd class="key-f12">F12</kbd></span> cannot be stopped, so it warns and you press <span class="keys"><kbd class="key-escape">Esc</kbd></span>. A token that does not exist, or brackets that do not match, also turn the field red.</p>
+<p>A field with a token that does not exist also gets a red ✖ button. It opens <strong>Missing Tokens</strong>, which lists the unknown tokens and every field that uses them. Pick <strong>Strip</strong> to remove them in one undo step. <strong>Close gaps the strip leaves</strong> also removes the separator each token left behind. <strong>Also strip the default names</strong> includes the default names in the settings; <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-z">Z</kbd></span> does not undo those.</p>
+<p>When Takes can repair the field, a red wrench button appears beside it. It fills an empty field with its default, puts <code>//</code> in front of a folder with no root, and closes brackets that were left open. Hover it to see what it will write.</p>
+<details class="info">
+<summary>The three checks</summary>
+<ul>
+<li><strong>Writable root</strong> — a render directory must start with <code>//</code> or an absolute path (<code>C:/</code>, a POSIX <code>/</code> root, a UNC share). Anything else, including an empty directory, would render to an unpredictable location.</li>
+<li><strong>Absolute / relative badge</strong> — the directory field's icon shows an <code>A</code> (absolute) or <code>R</code> (blend-relative) letter badge. It is a read-only indicator; switching is done with <strong>Make Absolute</strong> / <strong>Make Relative</strong> in the field's ▾ dropdown, which stays grayed out until the <code>.blend</code> file has been saved.</li>
+<li><strong>Separator syntax</strong> — a separator only makes sense <em>between</em> two values, so a pattern that starts with a separator token, ends with one, or puts two in a row is flagged as invalid syntax.</li>
+</ul>
+<p>Validation runs everywhere: the Output panel rows, File Output nodes, and inside the Build Syntax popover.</p>
+</details>
+<h2 id="file-output-nodes"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 1 0-5.600l2.500-2.500a4 4 0 0 1 5.600 5.600L16.500 13"/><g class="nb"><path d="M14 10a4 4 0 0 1 0 5.600l-2.500 2.500a4 4 0 0 1-5.600-5.600L7.500 11"/></g></svg>
+</span> File Output Nodes<a class="headerlink" href="#file-output-nodes" title="Permanent link">&para;</a></h2>
+<p>A File Output node's <strong>Directory</strong> and <strong>File Name</strong> fields carry the same ▾ dropdown, validation and badges as the Output panel rows.</p>
+<p>Select the node in the Compositor to edit its fields in the node editor's <strong>Smart Output</strong> sidebar panel, with a live preview per field.</p>
+<details class="info">
+<summary>What the dropdown holds here</summary>
+<p><strong>Build Syntax</strong>, <strong>Make Absolute</strong> / <strong>Make Relative</strong> (directory only), the <strong>Insert Token</strong> quick-picks, <strong>Reset to Default</strong>, and <strong>Clear Last Token</strong> / <strong>Clear All</strong> — plus the same writable-root validation and absolute/relative badge on the directory field. Multi-slot nodes get a Build Syntax launcher per output slot.</p>
+</details>
+<h2 id="rename-timeline-markers"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7V4.500h14V7M9 20h6"/><g class="nb"><path d="M12 4.500V20"/></g></svg>
+</span> Rename Timeline Markers<a class="headerlink" href="#rename-timeline-markers" title="Permanent link">&para;</a></h2>
+<p><strong>Rename Markers (Tokens)</strong> sits at the foot of the Marker menu in the animation editors. It renames the markers with a Smart Output pattern, so shot markers carry the same tokens as your files.</p>
+<h2 id="separators"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g class="nb"><path d="M5 12h14"/></g></svg>
+</span> Separators<a class="headerlink" href="#separators" title="Permanent link">&para;</a></h2>
+<p>Separator tokens give you stable spacing without hardcoding characters.</p>
+<p>Use <code>{sep}</code> for the configurable, project-wide character. Use <code>{sep1}</code>–<code>{sep5}</code> for fixed delimiters — folders versus fields versus versions.</p>
+<details class="info">
+<summary>What each separator produces</summary>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Default Character</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{sep}</code></td>
+<td>Main separator (configurable in <em>Preferences &gt; Workflow &gt; Pie &amp; Misc &gt; Tokens</em>; default <code>_</code>)</td>
+</tr>
+<tr>
+<td><code>{sep1}</code></td>
+<td><code>-</code></td>
+</tr>
+<tr>
+<td><code>{sep2}</code></td>
+<td><code>.</code></td>
+</tr>
+<tr>
+<td><code>{sep3}</code></td>
+<td>(space)</td>
+</tr>
+<tr>
+<td><code>{sep4}</code></td>
+<td><code>/</code> (path)</td>
+</tr>
+<tr>
+<td><code>{sep5}</code></td>
+<td><code>__</code> (double underscore)</td>
+</tr>
+</tbody>
+</table>
+</details></div></div></article>
+<nav class="vz" aria-label="Previous and next page"><a href="../rules/"><span class="pf zr">←</span><small>Previous</small><span class="vt">Rules</span></a><a href="../custom_tokens/"><small>Next</small><span class="vt">Custom Tokens</span><span class="pf">→</span></a></nav>
+</main><aside class="tf" hidden><button type="button" class="nd" data-nadelr aria-pressed="true" aria-label="Unpin"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.500 3.500h7M9.500 3.500v6.500L6 14h12l-3.500-4V3.500"/><path class="bl" d="M12 14v7"/></svg></button><div class="tl"><strong>On this page</strong><div class="lb"><a href="#enabling-smart-output" data-anker="1">Enabling Smart Output</a><a href="#output-panel-controls" data-anker="1">Output Panel Controls</a><a href="#token-syntax" data-anker="1">Token Syntax</a><a href="#available-tokens" data-anker="1">Available Tokens</a><a href="#build-syntax-token-builder" data-anker="1">Build Syntax (Token Builder)</a><a href="#path-validation" data-anker="1">Path Validation</a><a href="#file-output-nodes" data-anker="1">File Output Nodes</a><a href="#rename-timeline-markers" data-anker="1">Rename Timeline Markers</a><a href="#separators" data-anker="1">Separators</a></div></div></aside><div class="sr"><div class="sc"><button type="button" data-tocr aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.500h14V21H5z"/><g class="bl"><path d="M8.500 8.500h7M8.500 12.500h7M8.500 16.500h4"/></g></svg><span>On this page</span></button></div></div><div class="tp" hidden><button type="button" class="nd" data-nadelr aria-pressed="false" aria-label="Keep open"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.500 3.500h7M9.500 3.500v6.500L6 14h12l-3.500-4V3.500"/><path class="bl" d="M12 14v7"/></svg></button><div class="tl"><strong>On this page</strong><div class="lb"><a href="#enabling-smart-output" data-anker="1">Enabling Smart Output</a><a href="#output-panel-controls" data-anker="1">Output Panel Controls</a><a href="#token-syntax" data-anker="1">Token Syntax</a><a href="#available-tokens" data-anker="1">Available Tokens</a><a href="#build-syntax-token-builder" data-anker="1">Build Syntax (Token Builder)</a><a href="#path-validation" data-anker="1">Path Validation</a><a href="#file-output-nodes" data-anker="1">File Output Nodes</a><a href="#rename-timeline-markers" data-anker="1">Rename Timeline Markers</a><a href="#separators" data-anker="1">Separators</a></div></div></div></div><footer><div class="rn"><a href="https://niwo.eu/" class="lo" aria-label="NIWO"><svg class="nlo" width="38" height="38" viewBox="2.2 2.2 241.6 241.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="lfg"><path class="lf bx" style="--w:6.2" d="M38 5.3H208A32.700 32.700 0 0 1 240.700 38V208A32.700 32.700 0 0 1 208 240.700H38A32.700 32.700 0 0 1 5.300 208V38A32.700 32.700 0 0 1 38 5.300Z"/><path class="lf ze" style="--w:6" d="M177.500 178.500 104.500 67.500Q101.500 63 96 63H79.500C71 63 62.300 72 62.300 80.500V163.500C62.300 172 71 181 79.500 181H96Q101.500 181 104.500 176.500L140.500 122"/><path class="lfk ze" d="M143.200 119.600L183.200 177.600Q179 186 172.200 181.800L137.600 128.500Z"/><path class="lf ze" style="--w:11.5" d="M177.500 66V178.500"/></g></svg></a><nav><a href="https://niwo.eu/contact/">Support</a><a href="https://niwo.eu/impresum/">Impressum</a><a href="https://niwo.eu/datenschutzerklaerung/">Datenschutz</a></nav><span class="ve">© 2027 NIWO</span></div></footer><div class="dk"><button type="button" data-hilfe aria-haspopup="dialog" aria-expanded="false" aria-label="Accessibility"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="bl" cx="12" cy="4.6" r="1.9"/><path d="M4.5 8.8c2.4.9 4.9 1.3 7.5 1.3s5.1-.4 7.5-1.3M12 10.1v4.4M12 14.5l-3.2 7M12 14.5l3.2 7"/></svg></button><button type="button" role="switch" data-dunkel aria-checked="false" aria-label="Dark mode"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="mond"><path d="M19.6 14.1A7.9 7.9 0 0 1 9.9 4.4a7.9 7.9 0 1 0 9.7 9.7z"/><path class="bl" d="M17.6 3.6v3.6M15.8 5.400h3.600"/></g><g class="sonne"><circle cx="12" cy="12" r="4.2"/><path class="bl" d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.800 5.200l-1.600 1.600M6.800 17.200l-1.600 1.600"/></g></svg></button><button type="button" role="switch" data-dk-ui aria-checked="true" aria-label="Dark Blender UI" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 4.500h17v15h-17z"/><path d="M3.500 8.500h17"/><g class="ui-d"><path class="bl" d="M12 8.500v11M15 11.500h2.500M15 14h2.500M15 16.500h2.500"/></g><path class="ui-v" fill="currentColor" stroke="none" d="M4.250 9.250h7v9.500h-7z"/></svg></button><button type="button" class="ho-b" data-hoch aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l7-7 7 7"/><path class="bl" d="M12 4.500V20"/></svg></button><button type="button" class="nur-h" data-tocr2 aria-label="On this page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><path class="bl" stroke-width="2.6" d="M3.500 6h.01M3.500 12h.01M3.500 18h.01"/></svg></button></div><div class="tipp" aria-hidden="true"></div><div class="hi-f" role="dialog" aria-label="Accessibility" hidden><button type="button" role="switch" aria-checked="true" data-haupt>Accessibility<i></i></button><button type="button" role="switch" aria-checked="false" data-sicht="gr">Larger text<i></i></button><button type="button" role="switch" aria-checked="false" data-sicht="kt">More contrast<i></i></button><button type="button" role="switch" aria-checked="false" data-sicht="ru">No animations<i></i></button><button type="button" role="switch" aria-checked="false" data-sicht="li">Buttons on the left<i></i></button></div></div>
+<script src="../../javascripts/niwo.js?v=a1b574b4"></script><i id="nw-da" hidden></i>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.path", "navigation.top", "navigation.indexes", "navigation.footer", "navigation.tracking", "navigation.tooltip", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/manual-target-mark.js?v=0f814f5a"></script>
+      
+        <script src="../../javascripts/roadmap-sort.js?v=7951b612"></script>
+      
+        <script src="../../javascripts/roadmap-tooltip.js?v=35e87aba"></script>
+      
+    
+  </body>
+</html>

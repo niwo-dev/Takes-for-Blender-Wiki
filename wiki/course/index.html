@@ -1,0 +1,812 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Scene and shot management add-on for Blender 5.2 LTS or newer. Organize shots in one tree, switch material variants, reuse render presets and batch render every take.">
+      
+      
+        <meta name="author" content="Nikolaj Woroschilow">
+      
+      
+        <link rel="canonical" href="https://niwo-dev.github.io/Takes-for-Blender-Wiki/wiki/course/">
+      
+      
+        <link rel="prev" href="../getting_started/getting_help/">
+      
+      
+        <link rel="next" href="a1-why-takes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>The Course - Takes for Blender — Shot & Scene Manager</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    <link rel="expect" href="#nw-da" blocking="render">
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css?v=7b4c0863">
+    
+      <link rel="stylesheet" href="../stylesheets/niwo.css?v=ccd52b54">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-course" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+<div data-echt="1" class="pg vF vC pT" data-dk="n" data-seite="text" data-s="Course" data-p="Overview">
+<script>(function(w,b){var d=matchMedia('(prefers-color-scheme: dark)').matches,u=true;try{if(localStorage.nwdk)d=localStorage.nwdk==='y';u=localStorage.nwdu!=='n'}catch(e){}w.dataset.dk=d?'y':'n';w.dataset.du=u?'y':'n';b.setAttribute('data-md-color-scheme',d?'slate':'default');if(!u)b.setAttribute('data-ui-theme','light')})(document.currentScript.parentNode,document.body)</script>
+<header class="hk"><div class="rn ko"><button type="button" class="mb" data-mobil aria-expanded="false" aria-label="Menu"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.40" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 18h18"/><g class="bl"><path d="M3 12h11"/></g></svg><svg class="ic ix-x" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14"/><path class="bl" d="M19 5L5 19"/></svg></button><a href=".." class="lo" data-home aria-label="NIWO Docs"><svg class="nlo" width="83" height="38" viewBox="2.2 2.2 532.8 241.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="lfg"><path class="lf bx" style="--w:6.2" d="M38 5.3H208A32.700 32.700 0 0 1 240.700 38V208A32.700 32.700 0 0 1 208 240.700H38A32.700 32.700 0 0 1 5.300 208V38A32.700 32.700 0 0 1 38 5.300Z"/><path class="lf ze" style="--w:6" d="M177.500 178.500 104.500 67.500Q101.500 63 96 63H79.500C71 63 62.300 72 62.300 80.500V163.500C62.300 172 71 181 79.500 181H96Q101.500 181 104.500 176.500L140.500 122"/><path class="lfk ze" d="M143.200 119.600L183.200 177.600Q179 186 172.200 181.800L137.600 128.500Z"/><path class="lf ze" style="--w:11.5" d="M177.500 66V178.500"/><path class="lf" style="--w:5.6" d="M297.400 101.800V154.600"/><path class="lf" style="--w:5.6" d="M297.400 128C297.400 111 309 100 323.500 100C335 100 340.800 107.500 340.800 118.500V154.600"/><path class="lf" style="--w:5.6" d="M365.200 101.800V154.600"/><path class="lf" style="--w:7.2" d="M365.200 78.600V81.600"/><path class="lf" style="--w:5.6" d="M382.400 101.800 402.700 154.300 423.400 101.800 444.100 154.300 464.400 101.800"/><path class="lf" style="--w:5.6" d="M504.600 100.300A27.600 27.600 0 1 1 504.590 100.300Z"/></g></svg></a><div class="pw"><a class="pw-1" href=".."><span class="pn"><b>Takes</b><small>v0.8.9</small></span></a></div><div class="su" data-md-component="header"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path class="bl" d="M15.5 15.5L21 21"/></svg><div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div><input type="text" data-suche hidden><div class="er" hidden></div><a class="ge" href="https://niwo.eu/">Get Takes <span class="pf" aria-hidden="true">→</span></a><button type="button" class="lu" data-lupe aria-expanded="false" aria-label="Search"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.40" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><g class="bl"><path d="M15.5 15.5L21 21"/></g></svg><svg class="ic ix-x" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14"/><path class="bl" d="M19 5L5 19"/></svg></button></div></header>
+<div class="mm" hidden><div class="mm-o"><button type="button" data-mobil aria-label="Close"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14"/><path class="bl" d="M19 5L5 19"/></svg></button><b>Takes</b></div><details data-sec="Start here"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v5.500h16V15"/><g class="bl"><path d="M12 3.500v12M7.500 11l4.500 4.500 4.500-4.500"/></g></svg><span>Start here</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><ul><li><a href="../getting_started/installation/" class="" data-p="Install Takes" data-s="Start here"><span>Install Takes</span></a></li><li><a href="../getting_started/first_steps/" class="" data-p="The Six Levels" data-s="Start here"><span>The Six Levels</span></a></li><li><a href="../getting_started/first_take/" class="" data-p="Your First Take" data-s="Start here"><span>Your First Take</span></a></li><li><a href="../getting_started/first_batch_render/" class="" data-p="Your First Batch Render" data-s="Start here"><span>Your First Batch Render</span></a></li><li><a href="../getting_started/getting_help/" class="" data-p="Getting Help" data-s="Start here"><span>Getting Help</span></a></li></ul></div></details><details data-sec="Course"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><g class="bl"><path d="M10 8.500l5.500 3.500-5.500 3.500z"/></g></svg><span>Course</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><ul><li><a href="./" class="" data-p="Overview" data-s="Course"><span>Overview</span></a></li></ul></div><div class=gr><p>Stage A · Learn the basics</p><ul><li><a href="a1-why-takes/" class="" data-p="Why Takes exists" data-s="Course"><span>Why Takes exists</span></a></li><li><a href="a2-install-and-look-around/" class="" data-p="Install and look around" data-s="Course"><span>Install and look around</span></a></li><li><a href="a3-your-first-take/" class="" data-p="Your first take" data-s="Course"><span>Your first take</span></a></li><li><a href="a4-the-cascade/" class="" data-p="Set it once: the Cascade" data-s="Course"><span>Set it once: the Cascade</span></a></li><li><a href="a5-actions-slots-managed-pinned/" class="" data-p="Animation when you switch shots" data-s="Course"><span>Animation when you switch shots</span></a></li><li><a href="a6-frame-0-is-home/" class="" data-p="Modes that keep your scene steady" data-s="Course"><span>Modes that keep your scene steady</span></a></li><li><a href="a7-when-it-looks-wrong/" class="" data-p="When something looks wrong" data-s="Course"><span>When something looks wrong</span></a></li><li><a href="a8-getting-help/" class="" data-p="Getting help" data-s="Course"><span>Getting help</span></a></li></ul></div><div class=gr><p>Stage B · Set up cameras, lights and looks</p><ul><li><a href="b1-cameras-and-lighting/" class="" data-p="Cameras and lighting" data-s="Course"><span>Cameras and lighting</span></a></li><li><a href="b2-looks-swap-then-variants/" class="" data-p="Materials and finishes" data-s="Course"><span>Materials and finishes</span></a></li><li><a href="b3-animation-variants/" class="" data-p="Several animations in one file" data-s="Course"><span>Several animations in one file</span></a></li><li><a href="b4-presets/" class="" data-p="Render presets" data-s="Course"><span>Render presets</span></a></li><li><a href="b5-tags-and-rules/" class="" data-p="Tags and rules" data-s="Course"><span>Tags and rules</span></a></li><li><a href="b6-which-tool-for-this-job/" class="" data-p="Which tool for this job?" data-s="Course"><span>Which tool for this job?</span></a></li></ul></div><div class=gr><p>Stage C · Render and deliver</p><ul><li><a href="c1-names/" class="" data-p="Automatic file names" data-s="Course"><span>Automatic file names</span></a></li><li><a href="c2-batch-render/" class="" data-p="Batch render: every shot at once" data-s="Course"><span>Batch render: every shot at once</span></a></li><li><a href="c3-project-and-team/" class="" data-p="Share a project with a team" data-s="Course"><span>Share a project with a team</span></a></li><li><a href="c4-capstone/" class="" data-p="A full project, start to finish" data-s="Course"><span>A full project, start to finish</span></a></li></ul></div><div class=gr><p>Stage D · Work faster</p><ul><li><a href="d1-working-fast/" class="" data-p="Hotkeys and pie menus" data-s="Course"><span>Hotkeys and pie menus</span></a></li><li><a href="d2-beyond-the-viewport/" class="" data-p="Takes in other editors" data-s="Course"><span>Takes in other editors</span></a></li><li><a href="d3-ai-assistant/" class="" data-p="Use an AI assistant with Takes" data-s="Course"><span>Use an AI assistant with Takes</span></a></li></ul></div></details><details data-sec="Guides"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.500h14V21H5z"/><g class="bl"><path d="M8.500 8.500h7M8.500 12.500h7M8.500 16.500h4"/></g></svg><span>Guides</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><p>Working with Takes</p><ul><li><a href="../workflows/switch_takes/" class="" data-p="Switch Between Takes" data-s="Guides"><span>Switch Between Takes</span></a></li><li><a href="../workflows/keep_an_objects_own_animation/" class="" data-p="Keep an Object&#x27;s Own Animation" data-s="Guides"><span>Keep an Object&#x27;s Own Animation</span></a></li><li><a href="../workflows/lock_a_value/" class="" data-p="Lock a Value" data-s="Guides"><span>Lock a Value</span></a></li><li><a href="../workflows/show_one_camera/" class="" data-p="Show One Camera at a Time" data-s="Guides"><span>Show One Camera at a Time</span></a></li></ul></div><div class=gr><p>Looks &amp; Variants</p><ul><li><a href="../workflows/material_variants/" class="" data-p="Make Material Variants" data-s="Guides"><span>Make Material Variants</span></a></li><li><a href="../workflows/animation_variants/" class="" data-p="Make Animation Variants" data-s="Guides"><span>Make Animation Variants</span></a></li><li><a href="../workflows/tag_and_filter/" class="" data-p="Tag &amp; Filter Takes" data-s="Guides"><span>Tag &amp; Filter Takes</span></a></li></ul></div><div class=gr><p>Rendering</p><ul><li><a href="../workflows/batch_rendering/" class="" data-p="Batch Render Your Takes" data-s="Guides"><span>Batch Render Your Takes</span></a></li><li><a href="../workflows/name_output_files/" class="" data-p="Name Your Output Files" data-s="Guides"><span>Name Your Output Files</span></a></li><li><a href="../workflows/use_render_presets/" class="" data-p="Use Render Presets" data-s="Guides"><span>Use Render Presets</span></a></li></ul></div><div class=gr><p>Getting Around</p><ul><li><a href="../workflows/bookmark_a_property/" class="" data-p="Bookmark a Property" data-s="Guides"><span>Bookmark a Property</span></a></li></ul></div><div class=gr><p>Project &amp; Recovery</p><ul><li><a href="../workflows/set_up_a_project_for_a_team/" class="" data-p="Set Up a Project for a Team" data-s="Guides"><span>Set Up a Project for a Team</span></a></li><li><a href="../workflows/recover_take_organisation/" class="" data-p="Recover Your Take Organisation" data-s="Guides"><span>Recover Your Take Organisation</span></a></li></ul></div></details><details data-sec="How it works"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.500v15h6M6 10h6"/><g class="bl"><rect x="12" y="7.5" width="8" height="5"/><rect x="12" y="16" width="8" height="5"/></g></svg><span>How it works</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><ul><li><a href="../features/takes/" class="" data-p="The Takes System" data-s="How it works"><span>The Takes System</span></a></li><li><a href="../features/vl_versions/" class="" data-p="Takes &amp; the Review Loop" data-s="How it works"><span>Takes &amp; the Review Loop</span></a></li><li><a href="../features/cascade/" class="" data-p="The Cascade" data-s="How it works"><span>The Cascade</span></a></li><li><a href="../features/value_order/" class="" data-p="The Value Order" data-s="How it works"><span>The Value Order</span></a></li><li><a href="../features/actions/" class="" data-p="Actions, Managed and Pinned" data-s="How it works"><span>Actions, Managed and Pinned</span></a></li><li><a href="../features/rest_state/" class="" data-p="Rest State" data-s="How it works"><span>Rest State</span></a></li><li><a href="../features/diff_state/" class="" data-p="Diff State" data-s="How it works"><span>Diff State</span></a></li><li><a href="../features/modes/" class="" data-p="The Modes" data-s="How it works"><span>The Modes</span></a></li><li><a href="../features/which_tool/" class="" data-p="Which Tool for the Job" data-s="How it works"><span>Which Tool for the Job</span></a></li><li><a href="../comparisons/" class="" data-p="Takes vs Other Tools" data-s="How it works"><span>Takes vs Other Tools</span></a></li></ul></div></details><details data-sec="Look it up"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><g class="bl"><path d="M15.5 15.5L21 21"/></g></svg><span>Look it up</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><p>Panels</p><ul><li><a href="../interface/navigation_panel/" class="" data-p="Navigation Panel" data-s="Look it up"><span>Navigation Panel</span></a></li><li><a href="../interface/inspector_panel/" class="" data-p="Inspector Panel" data-s="Look it up"><span>Inspector Panel</span></a></li><li><a href="../interface/context_properties/" class="" data-p="Context Properties" data-s="Look it up"><span>Context Properties</span></a></li><li><a href="../interface/variant_tree/" class="" data-p="Variant Tree" data-s="Look it up"><span>Variant Tree</span></a></li><li><a href="../features/globals/" class="" data-p="Globals Panel" data-s="Look it up"><span>Globals Panel</span></a></li><li><a href="../interface/hotkeys/" class="" data-p="Keyboard Shortcuts" data-s="Look it up"><span>Keyboard Shortcuts</span></a></li></ul></div><div class=gr><p>Features</p><ul><li><a href="../features/variant_switch/" class="" data-p="Variant Switch" data-s="Look it up"><span>Variant Switch</span></a></li><li><a href="../features/render_presets/" class="" data-p="Render Presets" data-s="Look it up"><span>Render Presets</span></a></li><li><a href="../features/tags/" class="" data-p="Tag Library" data-s="Look it up"><span>Tag Library</span></a></li><li><a href="../features/rules/" class="" data-p="Rules" data-s="Look it up"><span>Rules</span></a></li><li><a href="../features/smart_output/" class="" data-p="Smart Output" data-s="Look it up"><span>Smart Output</span></a></li><li><a href="../features/custom_tokens/" class="" data-p="Custom Tokens" data-s="Look it up"><span>Custom Tokens</span></a></li><li><a href="../features/batch_render/" class="" data-p="Batch Render" data-s="Look it up"><span>Batch Render</span></a></li><li><a href="../features/pie_menus/" class="" data-p="Pie Menus" data-s="Look it up"><span>Pie Menus</span></a></li><li><a href="../features/bookmarks/" class="" data-p="Bookmarks" data-s="Look it up"><span>Bookmarks</span></a></li><li><a href="../features/vl_preview/" class="" data-p="View Layer Preview" data-s="Look it up"><span>View Layer Preview</span></a></li><li><a href="../features/viewport_sync/" class="" data-p="Viewport Sync" data-s="Look it up"><span>Viewport Sync</span></a></li><li><a href="../features/still_mode/" class="" data-p="Still Mode" data-s="Look it up"><span>Still Mode</span></a></li><li><a href="../features/value_lock/" class="" data-p="Value Lock" data-s="Look it up"><span>Value Lock</span></a></li><li><a href="../features/multi_cam/" class="" data-p="Multi-Cam" data-s="Look it up"><span>Multi-Cam</span></a></li><li><a href="../features/sequencer/" class="" data-p="Video Sequencer" data-s="Look it up"><span>Video Sequencer</span></a></li><li><a href="../features/process_monitor/" class="" data-p="Process Monitor" data-s="Look it up"><span>Process Monitor</span></a></li><li><a href="../features/external_files/" class="" data-p="External Files" data-s="Look it up"><span>External Files</span></a></li><li><a href="../features/ai_assistant/" class="" data-p="AI Assistant" data-s="Look it up"><span>AI Assistant</span></a></li><li><a href="../features/prompts/" class="" data-p="Prompts" data-s="Look it up"><span>Prompts</span></a></li></ul></div><div class=gr><p>Preferences</p><ul><li><a href="../preferences/" class="" data-p="Overview" data-s="Look it up"><span>Overview</span></a></li><li><a href="../preferences/workflow/" class="" data-p="Workflow" data-s="Look it up"><span>Workflow</span></a></li><li><a href="../preferences/ui/" class="" data-p="Interface" data-s="Look it up"><span>Interface</span></a></li><li><a href="../preferences/data/" class="" data-p="Data" data-s="Look it up"><span>Data</span></a></li><li><a href="../preferences/debug/" class="" data-p="Developer" data-s="Look it up"><span>Developer</span></a></li><li><a href="../preferences/advanced/" class="" data-p="Advanced" data-s="Look it up"><span>Advanced</span></a></li></ul></div></details><details data-sec="Help"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><g class="bl"><path d="M9.500 9.700a2.600 2.600 0 1 1 3.900 2.200c-1 .6-1.400 1-1.400 2M12 16.700v.1"/></g></svg><span>Help</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><ul><li><a href="../troubleshooting/" class="" data-p="Troubleshooting" data-s="Help"><span>Troubleshooting</span></a></li><li><a href="../faq/" class="" data-p="FAQ" data-s="Help"><span>FAQ</span></a></li></ul></div></details><details data-sec="What&#x27;s new"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.500h14V21H5z"/><g class="bl"><path d="M12 7.500v4M10 9.500h4M8.500 14h7M8.500 17h5"/></g></svg><span>What&#x27;s new</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><ul><li><a href="../whats_new/" class="" data-p="What’s New" data-s="What&#x27;s new"><span>What’s New</span></a></li><li><a href="../changelog/" class="" data-p="Changelog" data-s="What&#x27;s new"><span>Changelog</span></a></li><li><a href="../changelog/dev/" class="" data-p="Changelog (Dev)" data-s="What&#x27;s new"><span>Changelog (Dev)</span></a></li><li><a href="../roadmap/" class="" data-p="Feature Tracker" data-s="What&#x27;s new"><span>Feature Tracker</span></a></li></ul></div></details><div class="mm-z"><button type="button" role="switch" data-dunkel aria-checked="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="mond"><path d="M19.6 14.1A7.9 7.9 0 0 1 9.9 4.4a7.9 7.9 0 1 0 9.7 9.7z"/><path class="bl" d="M17.6 3.6v3.6M15.8 5.400h3.600"/></g><g class="sonne"><circle cx="12" cy="12" r="4.2"/><path class="bl" d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.800 5.200l-1.600 1.600M6.800 17.200l-1.600 1.600"/></g></svg>Dark mode</button><button type="button" role="switch" data-dk-ui aria-checked="true" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 4.500h17v15h-17z"/><path d="M3.500 8.500h17"/><g class="ui-d"><path class="bl" d="M12 8.500v11M15 11.500h2.500M15 14h2.500M15 16.500h2.500"/></g><path class="ui-v" fill="currentColor" stroke="none" d="M4.250 9.250h7v9.500h-7z"/></svg>Dark Blender UI</button><button type="button" data-hilfe aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="bl" cx="12" cy="4.6" r="1.9"/><path d="M4.5 8.8c2.4.9 4.9 1.3 7.5 1.3s5.1-.4 7.5-1.3M12 10.1v4.4M12 14.5l-3.2 7M12 14.5l3.2 7"/></svg>Accessibility</button></div><a class="bt mm-k" href="https://niwo.eu/">Get Takes <span class="pf" aria-hidden="true">→</span></a></div>
+<div class="rn mi"><div class="sa"><nav class="sc" aria-label="Docs"><button type="button" data-sch="Start here" data-sec="Start here" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v5.500h16V15"/><g class="bl"><path d="M12 3.500v12M7.500 11l4.500 4.500 4.500-4.500"/></g></svg><span>Start here</span></button><button type="button" data-sch="Course" data-sec="Course" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><g class="bl"><path d="M10 8.500l5.500 3.500-5.500 3.500z"/></g></svg><span>Course</span></button><button type="button" data-sch="Guides" data-sec="Guides" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.500h14V21H5z"/><g class="bl"><path d="M8.500 8.500h7M8.500 12.500h7M8.500 16.500h4"/></g></svg><span>Guides</span></button><button type="button" data-sch="How it works" data-sec="How it works" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.500v15h6M6 10h6"/><g class="bl"><rect x="12" y="7.5" width="8" height="5"/><rect x="12" y="16" width="8" height="5"/></g></svg><span>How it works</span></button><button type="button" data-sch="Look it up" data-sec="Look it up" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><g class="bl"><path d="M15.5 15.5L21 21"/></g></svg><span>Look it up</span></button><button type="button" data-sch="Help" data-sec="Help" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><g class="bl"><path d="M9.500 9.700a2.600 2.600 0 1 1 3.900 2.200c-1 .6-1.400 1-1.400 2M12 16.700v.1"/></g></svg><span>Help</span></button><button type="button" data-sch="What&#x27;s new" data-sec="What&#x27;s new" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.500h14V21H5z"/><g class="bl"><path d="M12 7.500v4M10 9.500h4M8.500 14h7M8.500 17h5"/></g></svg><span>What&#x27;s new</span></button><a data-team hidden rel="nofollow" href="../elements/"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/><g class="bl"><circle cx="17" cy="7" r="3.5"/><path d="M7 13.500l3.500 7h-7z"/></g></svg><span>Elements</span></a></nav></div><div class="po" hidden><button type="button" class="nd" data-nadel aria-pressed="false" aria-label="Keep open"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.500 3.500h7M9.500 3.500v6.500L6 14h12l-3.500-4V3.500"/><path class="bl" d="M12 14v7"/></svg></button><div class="li" data-sec="Start here" hidden><strong>Start here</strong><div class="lb"><div><div><ul><li><a href="../getting_started/installation/" class="" data-p="Install Takes" data-s="Start here"><span>Install Takes</span></a></li><li><a href="../getting_started/first_steps/" class="" data-p="The Six Levels" data-s="Start here"><span>The Six Levels</span></a></li><li><a href="../getting_started/first_take/" class="" data-p="Your First Take" data-s="Start here"><span>Your First Take</span></a></li><li><a href="../getting_started/first_batch_render/" class="" data-p="Your First Batch Render" data-s="Start here"><span>Your First Batch Render</span></a></li><li><a href="../getting_started/getting_help/" class="" data-p="Getting Help" data-s="Start here"><span>Getting Help</span></a></li></ul></div></div></div></div><div class="li" data-sec="Course" hidden><strong>Course</strong><div class="lb"><div><div><ul><li><a href="./" class="" data-p="Overview" data-s="Course"><span>Overview</span></a></li></ul></div><div><p>Stage A · Learn the basics</p><ul><li><a href="a1-why-takes/" class="" data-p="Why Takes exists" data-s="Course"><span>Why Takes exists</span></a></li><li><a href="a2-install-and-look-around/" class="" data-p="Install and look around" data-s="Course"><span>Install and look around</span></a></li><li><a href="a3-your-first-take/" class="" data-p="Your first take" data-s="Course"><span>Your first take</span></a></li><li><a href="a4-the-cascade/" class="" data-p="Set it once: the Cascade" data-s="Course"><span>Set it once: the Cascade</span></a></li><li><a href="a5-actions-slots-managed-pinned/" class="" data-p="Animation when you switch shots" data-s="Course"><span>Animation when you switch shots</span></a></li><li><a href="a6-frame-0-is-home/" class="" data-p="Modes that keep your scene steady" data-s="Course"><span>Modes that keep your scene steady</span></a></li><li><a href="a7-when-it-looks-wrong/" class="" data-p="When something looks wrong" data-s="Course"><span>When something looks wrong</span></a></li><li><a href="a8-getting-help/" class="" data-p="Getting help" data-s="Course"><span>Getting help</span></a></li></ul></div><div><p>Stage B · Set up cameras, lights and looks</p><ul><li><a href="b1-cameras-and-lighting/" class="" data-p="Cameras and lighting" data-s="Course"><span>Cameras and lighting</span></a></li><li><a href="b2-looks-swap-then-variants/" class="" data-p="Materials and finishes" data-s="Course"><span>Materials and finishes</span></a></li><li><a href="b3-animation-variants/" class="" data-p="Several animations in one file" data-s="Course"><span>Several animations in one file</span></a></li><li><a href="b4-presets/" class="" data-p="Render presets" data-s="Course"><span>Render presets</span></a></li><li><a href="b5-tags-and-rules/" class="" data-p="Tags and rules" data-s="Course"><span>Tags and rules</span></a></li><li><a href="b6-which-tool-for-this-job/" class="" data-p="Which tool for this job?" data-s="Course"><span>Which tool for this job?</span></a></li></ul></div><div><p>Stage C · Render and deliver</p><ul><li><a href="c1-names/" class="" data-p="Automatic file names" data-s="Course"><span>Automatic file names</span></a></li><li><a href="c2-batch-render/" class="" data-p="Batch render: every shot at once" data-s="Course"><span>Batch render: every shot at once</span></a></li><li><a href="c3-project-and-team/" class="" data-p="Share a project with a team" data-s="Course"><span>Share a project with a team</span></a></li><li><a href="c4-capstone/" class="" data-p="A full project, start to finish" data-s="Course"><span>A full project, start to finish</span></a></li></ul></div><div><p>Stage D · Work faster</p><ul><li><a href="d1-working-fast/" class="" data-p="Hotkeys and pie menus" data-s="Course"><span>Hotkeys and pie menus</span></a></li><li><a href="d2-beyond-the-viewport/" class="" data-p="Takes in other editors" data-s="Course"><span>Takes in other editors</span></a></li><li><a href="d3-ai-assistant/" class="" data-p="Use an AI assistant with Takes" data-s="Course"><span>Use an AI assistant with Takes</span></a></li></ul></div></div></div></div><div class="li" data-sec="Guides" hidden><strong>Guides</strong><div class="lb"><div><div><p>Working with Takes</p><ul><li><a href="../workflows/switch_takes/" class="" data-p="Switch Between Takes" data-s="Guides"><span>Switch Between Takes</span></a></li><li><a href="../workflows/keep_an_objects_own_animation/" class="" data-p="Keep an Object&#x27;s Own Animation" data-s="Guides"><span>Keep an Object&#x27;s Own Animation</span></a></li><li><a href="../workflows/lock_a_value/" class="" data-p="Lock a Value" data-s="Guides"><span>Lock a Value</span></a></li><li><a href="../workflows/show_one_camera/" class="" data-p="Show One Camera at a Time" data-s="Guides"><span>Show One Camera at a Time</span></a></li></ul></div><div><p>Looks &amp; Variants</p><ul><li><a href="../workflows/material_variants/" class="" data-p="Make Material Variants" data-s="Guides"><span>Make Material Variants</span></a></li><li><a href="../workflows/animation_variants/" class="" data-p="Make Animation Variants" data-s="Guides"><span>Make Animation Variants</span></a></li><li><a href="../workflows/tag_and_filter/" class="" data-p="Tag &amp; Filter Takes" data-s="Guides"><span>Tag &amp; Filter Takes</span></a></li></ul></div><div><p>Rendering</p><ul><li><a href="../workflows/batch_rendering/" class="" data-p="Batch Render Your Takes" data-s="Guides"><span>Batch Render Your Takes</span></a></li><li><a href="../workflows/name_output_files/" class="" data-p="Name Your Output Files" data-s="Guides"><span>Name Your Output Files</span></a></li><li><a href="../workflows/use_render_presets/" class="" data-p="Use Render Presets" data-s="Guides"><span>Use Render Presets</span></a></li></ul></div><div><p>Getting Around</p><ul><li><a href="../workflows/bookmark_a_property/" class="" data-p="Bookmark a Property" data-s="Guides"><span>Bookmark a Property</span></a></li></ul></div><div><p>Project &amp; Recovery</p><ul><li><a href="../workflows/set_up_a_project_for_a_team/" class="" data-p="Set Up a Project for a Team" data-s="Guides"><span>Set Up a Project for a Team</span></a></li><li><a href="../workflows/recover_take_organisation/" class="" data-p="Recover Your Take Organisation" data-s="Guides"><span>Recover Your Take Organisation</span></a></li></ul></div></div></div></div><div class="li" data-sec="How it works" hidden><strong>How it works</strong><div class="lb"><div><div><ul><li><a href="../features/takes/" class="" data-p="The Takes System" data-s="How it works"><span>The Takes System</span></a></li><li><a href="../features/vl_versions/" class="" data-p="Takes &amp; the Review Loop" data-s="How it works"><span>Takes &amp; the Review Loop</span></a></li><li><a href="../features/cascade/" class="" data-p="The Cascade" data-s="How it works"><span>The Cascade</span></a></li><li><a href="../features/value_order/" class="" data-p="The Value Order" data-s="How it works"><span>The Value Order</span></a></li><li><a href="../features/actions/" class="" data-p="Actions, Managed and Pinned" data-s="How it works"><span>Actions, Managed and Pinned</span></a></li><li><a href="../features/rest_state/" class="" data-p="Rest State" data-s="How it works"><span>Rest State</span></a></li><li><a href="../features/diff_state/" class="" data-p="Diff State" data-s="How it works"><span>Diff State</span></a></li><li><a href="../features/modes/" class="" data-p="The Modes" data-s="How it works"><span>The Modes</span></a></li><li><a href="../features/which_tool/" class="" data-p="Which Tool for the Job" data-s="How it works"><span>Which Tool for the Job</span></a></li><li><a href="../comparisons/" class="" data-p="Takes vs Other Tools" data-s="How it works"><span>Takes vs Other Tools</span></a></li></ul></div></div></div></div><div class="li" data-sec="Look it up" hidden><strong>Look it up</strong><div class="lb"><div><div><p>Panels</p><ul><li><a href="../interface/navigation_panel/" class="" data-p="Navigation Panel" data-s="Look it up"><span>Navigation Panel</span></a></li><li><a href="../interface/inspector_panel/" class="" data-p="Inspector Panel" data-s="Look it up"><span>Inspector Panel</span></a></li><li><a href="../interface/context_properties/" class="" data-p="Context Properties" data-s="Look it up"><span>Context Properties</span></a></li><li><a href="../interface/variant_tree/" class="" data-p="Variant Tree" data-s="Look it up"><span>Variant Tree</span></a></li><li><a href="../features/globals/" class="" data-p="Globals Panel" data-s="Look it up"><span>Globals Panel</span></a></li><li><a href="../interface/hotkeys/" class="" data-p="Keyboard Shortcuts" data-s="Look it up"><span>Keyboard Shortcuts</span></a></li></ul></div><div><p>Features</p><ul><li><a href="../features/variant_switch/" class="" data-p="Variant Switch" data-s="Look it up"><span>Variant Switch</span></a></li><li><a href="../features/render_presets/" class="" data-p="Render Presets" data-s="Look it up"><span>Render Presets</span></a></li><li><a href="../features/tags/" class="" data-p="Tag Library" data-s="Look it up"><span>Tag Library</span></a></li><li><a href="../features/rules/" class="" data-p="Rules" data-s="Look it up"><span>Rules</span></a></li><li><a href="../features/smart_output/" class="" data-p="Smart Output" data-s="Look it up"><span>Smart Output</span></a></li><li><a href="../features/custom_tokens/" class="" data-p="Custom Tokens" data-s="Look it up"><span>Custom Tokens</span></a></li><li><a href="../features/batch_render/" class="" data-p="Batch Render" data-s="Look it up"><span>Batch Render</span></a></li><li><a href="../features/pie_menus/" class="" data-p="Pie Menus" data-s="Look it up"><span>Pie Menus</span></a></li><li><a href="../features/bookmarks/" class="" data-p="Bookmarks" data-s="Look it up"><span>Bookmarks</span></a></li><li><a href="../features/vl_preview/" class="" data-p="View Layer Preview" data-s="Look it up"><span>View Layer Preview</span></a></li><li><a href="../features/viewport_sync/" class="" data-p="Viewport Sync" data-s="Look it up"><span>Viewport Sync</span></a></li><li><a href="../features/still_mode/" class="" data-p="Still Mode" data-s="Look it up"><span>Still Mode</span></a></li><li><a href="../features/value_lock/" class="" data-p="Value Lock" data-s="Look it up"><span>Value Lock</span></a></li><li><a href="../features/multi_cam/" class="" data-p="Multi-Cam" data-s="Look it up"><span>Multi-Cam</span></a></li><li><a href="../features/sequencer/" class="" data-p="Video Sequencer" data-s="Look it up"><span>Video Sequencer</span></a></li><li><a href="../features/process_monitor/" class="" data-p="Process Monitor" data-s="Look it up"><span>Process Monitor</span></a></li><li><a href="../features/external_files/" class="" data-p="External Files" data-s="Look it up"><span>External Files</span></a></li><li><a href="../features/ai_assistant/" class="" data-p="AI Assistant" data-s="Look it up"><span>AI Assistant</span></a></li><li><a href="../features/prompts/" class="" data-p="Prompts" data-s="Look it up"><span>Prompts</span></a></li></ul></div><div><p>Preferences</p><ul><li><a href="../preferences/" class="" data-p="Overview" data-s="Look it up"><span>Overview</span></a></li><li><a href="../preferences/workflow/" class="" data-p="Workflow" data-s="Look it up"><span>Workflow</span></a></li><li><a href="../preferences/ui/" class="" data-p="Interface" data-s="Look it up"><span>Interface</span></a></li><li><a href="../preferences/data/" class="" data-p="Data" data-s="Look it up"><span>Data</span></a></li><li><a href="../preferences/debug/" class="" data-p="Developer" data-s="Look it up"><span>Developer</span></a></li><li><a href="../preferences/advanced/" class="" data-p="Advanced" data-s="Look it up"><span>Advanced</span></a></li></ul></div></div></div></div><div class="li" data-sec="Help" hidden><strong>Help</strong><div class="lb"><div><div><ul><li><a href="../troubleshooting/" class="" data-p="Troubleshooting" data-s="Help"><span>Troubleshooting</span></a></li><li><a href="../faq/" class="" data-p="FAQ" data-s="Help"><span>FAQ</span></a></li></ul></div></div></div></div><div class="li" data-sec="What&#x27;s new" hidden><strong>What&#x27;s new</strong><div class="lb"><div><div><ul><li><a href="../whats_new/" class="" data-p="What’s New" data-s="What&#x27;s new"><span>What’s New</span></a></li><li><a href="../changelog/" class="" data-p="Changelog" data-s="What&#x27;s new"><span>Changelog</span></a></li><li><a href="../changelog/dev/" class="" data-p="Changelog (Dev)" data-s="What&#x27;s new"><span>Changelog (Dev)</span></a></li><li><a href="../roadmap/" class="" data-p="Feature Tracker" data-s="What&#x27;s new"><span>Feature Tracker</span></a></li></ul></div></div></div></div></div><div class="fp" hidden><button type="button" class="nd" data-nadel aria-pressed="true" aria-label="Unpin"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.500 3.500h7M9.500 3.500v6.500L6 14h12l-3.500-4V3.500"/><path class="bl" d="M12 14v7"/></svg></button><div class="li" data-sec="Start here" hidden><strong>Start here</strong><div class="lb"><div><div><ul><li><a href="../getting_started/installation/" class="" data-p="Install Takes" data-s="Start here"><span>Install Takes</span></a></li><li><a href="../getting_started/first_steps/" class="" data-p="The Six Levels" data-s="Start here"><span>The Six Levels</span></a></li><li><a href="../getting_started/first_take/" class="" data-p="Your First Take" data-s="Start here"><span>Your First Take</span></a></li><li><a href="../getting_started/first_batch_render/" class="" data-p="Your First Batch Render" data-s="Start here"><span>Your First Batch Render</span></a></li><li><a href="../getting_started/getting_help/" class="" data-p="Getting Help" data-s="Start here"><span>Getting Help</span></a></li></ul></div></div></div></div><div class="li" data-sec="Course" hidden><strong>Course</strong><div class="lb"><div><div><ul><li><a href="./" class="" data-p="Overview" data-s="Course"><span>Overview</span></a></li></ul></div><div><p>Stage A · Learn the basics</p><ul><li><a href="a1-why-takes/" class="" data-p="Why Takes exists" data-s="Course"><span>Why Takes exists</span></a></li><li><a href="a2-install-and-look-around/" class="" data-p="Install and look around" data-s="Course"><span>Install and look around</span></a></li><li><a href="a3-your-first-take/" class="" data-p="Your first take" data-s="Course"><span>Your first take</span></a></li><li><a href="a4-the-cascade/" class="" data-p="Set it once: the Cascade" data-s="Course"><span>Set it once: the Cascade</span></a></li><li><a href="a5-actions-slots-managed-pinned/" class="" data-p="Animation when you switch shots" data-s="Course"><span>Animation when you switch shots</span></a></li><li><a href="a6-frame-0-is-home/" class="" data-p="Modes that keep your scene steady" data-s="Course"><span>Modes that keep your scene steady</span></a></li><li><a href="a7-when-it-looks-wrong/" class="" data-p="When something looks wrong" data-s="Course"><span>When something looks wrong</span></a></li><li><a href="a8-getting-help/" class="" data-p="Getting help" data-s="Course"><span>Getting help</span></a></li></ul></div><div><p>Stage B · Set up cameras, lights and looks</p><ul><li><a href="b1-cameras-and-lighting/" class="" data-p="Cameras and lighting" data-s="Course"><span>Cameras and lighting</span></a></li><li><a href="b2-looks-swap-then-variants/" class="" data-p="Materials and finishes" data-s="Course"><span>Materials and finishes</span></a></li><li><a href="b3-animation-variants/" class="" data-p="Several animations in one file" data-s="Course"><span>Several animations in one file</span></a></li><li><a href="b4-presets/" class="" data-p="Render presets" data-s="Course"><span>Render presets</span></a></li><li><a href="b5-tags-and-rules/" class="" data-p="Tags and rules" data-s="Course"><span>Tags and rules</span></a></li><li><a href="b6-which-tool-for-this-job/" class="" data-p="Which tool for this job?" data-s="Course"><span>Which tool for this job?</span></a></li></ul></div><div><p>Stage C · Render and deliver</p><ul><li><a href="c1-names/" class="" data-p="Automatic file names" data-s="Course"><span>Automatic file names</span></a></li><li><a href="c2-batch-render/" class="" data-p="Batch render: every shot at once" data-s="Course"><span>Batch render: every shot at once</span></a></li><li><a href="c3-project-and-team/" class="" data-p="Share a project with a team" data-s="Course"><span>Share a project with a team</span></a></li><li><a href="c4-capstone/" class="" data-p="A full project, start to finish" data-s="Course"><span>A full project, start to finish</span></a></li></ul></div><div><p>Stage D · Work faster</p><ul><li><a href="d1-working-fast/" class="" data-p="Hotkeys and pie menus" data-s="Course"><span>Hotkeys and pie menus</span></a></li><li><a href="d2-beyond-the-viewport/" class="" data-p="Takes in other editors" data-s="Course"><span>Takes in other editors</span></a></li><li><a href="d3-ai-assistant/" class="" data-p="Use an AI assistant with Takes" data-s="Course"><span>Use an AI assistant with Takes</span></a></li></ul></div></div></div></div><div class="li" data-sec="Guides" hidden><strong>Guides</strong><div class="lb"><div><div><p>Working with Takes</p><ul><li><a href="../workflows/switch_takes/" class="" data-p="Switch Between Takes" data-s="Guides"><span>Switch Between Takes</span></a></li><li><a href="../workflows/keep_an_objects_own_animation/" class="" data-p="Keep an Object&#x27;s Own Animation" data-s="Guides"><span>Keep an Object&#x27;s Own Animation</span></a></li><li><a href="../workflows/lock_a_value/" class="" data-p="Lock a Value" data-s="Guides"><span>Lock a Value</span></a></li><li><a href="../workflows/show_one_camera/" class="" data-p="Show One Camera at a Time" data-s="Guides"><span>Show One Camera at a Time</span></a></li></ul></div><div><p>Looks &amp; Variants</p><ul><li><a href="../workflows/material_variants/" class="" data-p="Make Material Variants" data-s="Guides"><span>Make Material Variants</span></a></li><li><a href="../workflows/animation_variants/" class="" data-p="Make Animation Variants" data-s="Guides"><span>Make Animation Variants</span></a></li><li><a href="../workflows/tag_and_filter/" class="" data-p="Tag &amp; Filter Takes" data-s="Guides"><span>Tag &amp; Filter Takes</span></a></li></ul></div><div><p>Rendering</p><ul><li><a href="../workflows/batch_rendering/" class="" data-p="Batch Render Your Takes" data-s="Guides"><span>Batch Render Your Takes</span></a></li><li><a href="../workflows/name_output_files/" class="" data-p="Name Your Output Files" data-s="Guides"><span>Name Your Output Files</span></a></li><li><a href="../workflows/use_render_presets/" class="" data-p="Use Render Presets" data-s="Guides"><span>Use Render Presets</span></a></li></ul></div><div><p>Getting Around</p><ul><li><a href="../workflows/bookmark_a_property/" class="" data-p="Bookmark a Property" data-s="Guides"><span>Bookmark a Property</span></a></li></ul></div><div><p>Project &amp; Recovery</p><ul><li><a href="../workflows/set_up_a_project_for_a_team/" class="" data-p="Set Up a Project for a Team" data-s="Guides"><span>Set Up a Project for a Team</span></a></li><li><a href="../workflows/recover_take_organisation/" class="" data-p="Recover Your Take Organisation" data-s="Guides"><span>Recover Your Take Organisation</span></a></li></ul></div></div></div></div><div class="li" data-sec="How it works" hidden><strong>How it works</strong><div class="lb"><div><div><ul><li><a href="../features/takes/" class="" data-p="The Takes System" data-s="How it works"><span>The Takes System</span></a></li><li><a href="../features/vl_versions/" class="" data-p="Takes &amp; the Review Loop" data-s="How it works"><span>Takes &amp; the Review Loop</span></a></li><li><a href="../features/cascade/" class="" data-p="The Cascade" data-s="How it works"><span>The Cascade</span></a></li><li><a href="../features/value_order/" class="" data-p="The Value Order" data-s="How it works"><span>The Value Order</span></a></li><li><a href="../features/actions/" class="" data-p="Actions, Managed and Pinned" data-s="How it works"><span>Actions, Managed and Pinned</span></a></li><li><a href="../features/rest_state/" class="" data-p="Rest State" data-s="How it works"><span>Rest State</span></a></li><li><a href="../features/diff_state/" class="" data-p="Diff State" data-s="How it works"><span>Diff State</span></a></li><li><a href="../features/modes/" class="" data-p="The Modes" data-s="How it works"><span>The Modes</span></a></li><li><a href="../features/which_tool/" class="" data-p="Which Tool for the Job" data-s="How it works"><span>Which Tool for the Job</span></a></li><li><a href="../comparisons/" class="" data-p="Takes vs Other Tools" data-s="How it works"><span>Takes vs Other Tools</span></a></li></ul></div></div></div></div><div class="li" data-sec="Look it up" hidden><strong>Look it up</strong><div class="lb"><div><div><p>Panels</p><ul><li><a href="../interface/navigation_panel/" class="" data-p="Navigation Panel" data-s="Look it up"><span>Navigation Panel</span></a></li><li><a href="../interface/inspector_panel/" class="" data-p="Inspector Panel" data-s="Look it up"><span>Inspector Panel</span></a></li><li><a href="../interface/context_properties/" class="" data-p="Context Properties" data-s="Look it up"><span>Context Properties</span></a></li><li><a href="../interface/variant_tree/" class="" data-p="Variant Tree" data-s="Look it up"><span>Variant Tree</span></a></li><li><a href="../features/globals/" class="" data-p="Globals Panel" data-s="Look it up"><span>Globals Panel</span></a></li><li><a href="../interface/hotkeys/" class="" data-p="Keyboard Shortcuts" data-s="Look it up"><span>Keyboard Shortcuts</span></a></li></ul></div><div><p>Features</p><ul><li><a href="../features/variant_switch/" class="" data-p="Variant Switch" data-s="Look it up"><span>Variant Switch</span></a></li><li><a href="../features/render_presets/" class="" data-p="Render Presets" data-s="Look it up"><span>Render Presets</span></a></li><li><a href="../features/tags/" class="" data-p="Tag Library" data-s="Look it up"><span>Tag Library</span></a></li><li><a href="../features/rules/" class="" data-p="Rules" data-s="Look it up"><span>Rules</span></a></li><li><a href="../features/smart_output/" class="" data-p="Smart Output" data-s="Look it up"><span>Smart Output</span></a></li><li><a href="../features/custom_tokens/" class="" data-p="Custom Tokens" data-s="Look it up"><span>Custom Tokens</span></a></li><li><a href="../features/batch_render/" class="" data-p="Batch Render" data-s="Look it up"><span>Batch Render</span></a></li><li><a href="../features/pie_menus/" class="" data-p="Pie Menus" data-s="Look it up"><span>Pie Menus</span></a></li><li><a href="../features/bookmarks/" class="" data-p="Bookmarks" data-s="Look it up"><span>Bookmarks</span></a></li><li><a href="../features/vl_preview/" class="" data-p="View Layer Preview" data-s="Look it up"><span>View Layer Preview</span></a></li><li><a href="../features/viewport_sync/" class="" data-p="Viewport Sync" data-s="Look it up"><span>Viewport Sync</span></a></li><li><a href="../features/still_mode/" class="" data-p="Still Mode" data-s="Look it up"><span>Still Mode</span></a></li><li><a href="../features/value_lock/" class="" data-p="Value Lock" data-s="Look it up"><span>Value Lock</span></a></li><li><a href="../features/multi_cam/" class="" data-p="Multi-Cam" data-s="Look it up"><span>Multi-Cam</span></a></li><li><a href="../features/sequencer/" class="" data-p="Video Sequencer" data-s="Look it up"><span>Video Sequencer</span></a></li><li><a href="../features/process_monitor/" class="" data-p="Process Monitor" data-s="Look it up"><span>Process Monitor</span></a></li><li><a href="../features/external_files/" class="" data-p="External Files" data-s="Look it up"><span>External Files</span></a></li><li><a href="../features/ai_assistant/" class="" data-p="AI Assistant" data-s="Look it up"><span>AI Assistant</span></a></li><li><a href="../features/prompts/" class="" data-p="Prompts" data-s="Look it up"><span>Prompts</span></a></li></ul></div><div><p>Preferences</p><ul><li><a href="../preferences/" class="" data-p="Overview" data-s="Look it up"><span>Overview</span></a></li><li><a href="../preferences/workflow/" class="" data-p="Workflow" data-s="Look it up"><span>Workflow</span></a></li><li><a href="../preferences/ui/" class="" data-p="Interface" data-s="Look it up"><span>Interface</span></a></li><li><a href="../preferences/data/" class="" data-p="Data" data-s="Look it up"><span>Data</span></a></li><li><a href="../preferences/debug/" class="" data-p="Developer" data-s="Look it up"><span>Developer</span></a></li><li><a href="../preferences/advanced/" class="" data-p="Advanced" data-s="Look it up"><span>Advanced</span></a></li></ul></div></div></div></div><div class="li" data-sec="Help" hidden><strong>Help</strong><div class="lb"><div><div><ul><li><a href="../troubleshooting/" class="" data-p="Troubleshooting" data-s="Help"><span>Troubleshooting</span></a></li><li><a href="../faq/" class="" data-p="FAQ" data-s="Help"><span>FAQ</span></a></li></ul></div></div></div></div><div class="li" data-sec="What&#x27;s new" hidden><strong>What&#x27;s new</strong><div class="lb"><div><div><ul><li><a href="../whats_new/" class="" data-p="What’s New" data-s="What&#x27;s new"><span>What’s New</span></a></li><li><a href="../changelog/" class="" data-p="Changelog" data-s="What&#x27;s new"><span>Changelog</span></a></li><li><a href="../changelog/dev/" class="" data-p="Changelog (Dev)" data-s="What&#x27;s new"><span>Changelog (Dev)</span></a></li><li><a href="../roadmap/" class="" data-p="Feature Tracker" data-s="What&#x27;s new"><span>Feature Tracker</span></a></li></ul></div></div></div></div></div><main>
+
+<article class="ar"><div class="ar-t md-content__inner" data-md-component="content"><p class="kr"><a href="..">Takes</a> / <button type="button" data-krs>Course</button></p><div class="md-typeset"><h1 id="the-course">The Course<a class="headerlink" href="#the-course" title="Permanent link">&para;</a></h1>
+<p>Start with the four-minute overview below, then 79 short lessons in order, built on the pages you already have. One problem per video, none longer than eight minutes.</p>
+<div class="tks-video" data-video="A0.1">Learn Takes for Blender: the whole course in four minutes</div>
+
+<p>What you will be able to do, the four stages, the one product everything is built on, how to watch, and how your ideas steer where it goes next.</p>
+<h2 id="takes-is-growing-on-purpose"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.500 2.500 5 6 4.500 11h-9C7 9 8.500 5.500 12 3zM7.500 11l-3 3.500V18L8 16M16.500 11l3 3.500V18L16 16"/><g class="nb"><circle cx="12" cy="9" r="1.6"/><path d="M12 17v4"/></g></svg>
+</span> Takes is growing, on purpose<a class="headerlink" href="#takes-is-growing-on-purpose" title="Permanent link">&para;</a></h2>
+<p>Takes ships often, so buttons get clearer names and features grow. A video may show a button that has since moved.</p>
+<p>The wiki pages under every lesson are kept current. Check there if something looks different.</p>
+<p>That is not the same as rough. Takes is quick and steady, and it carries real product work without falling over.</p>
+<p><strong>Your ideas steer it.</strong> The problem you hit is the one worth fixing — see <a href="a8-getting-help/">A8 · Getting help</a>.</p>
+<h2 id="the-four-stages"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="8" height="5"/><path d="M7 8.500v5h3M14 18.500v2.500"/><g class="nb"><rect x="10" y="11" width="8" height="5"/><path d="M14 16v3h3"/></g></svg>
+</span> The four stages<a class="headerlink" href="#the-four-stages" title="Permanent link">&para;</a></h2>
+<p>6 h 18 in all, counting the overview above. Stage A alone is enough to run a real job.</p>
+<p class="tks-live-key"><span class="tks-live tks-live--on" role="img" aria-label="Video online"></span> Video online &nbsp; <span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> Not online yet</p>
+
+<div class="tks-stages">
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What you get</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-id">A</span></td>
+<td><strong>Learn the basics</strong> — Everything you need for real work.</td>
+<td><span class="tks-min">36 <span class="tks-min__u">videos</span></span> <span class="tks-min">2 <span class="tks-min__u">h</span> 48</span></td>
+</tr>
+<tr>
+<td><span class="tks-id">B</span></td>
+<td><strong>Set up cameras, lights and looks</strong> — Cameras, lighting, finishes, presets and tags.</td>
+<td><span class="tks-min">20 <span class="tks-min__u">videos</span></span> <span class="tks-min">1 <span class="tks-min__u">h</span> 36</span></td>
+</tr>
+<tr>
+<td><span class="tks-id">C</span></td>
+<td><strong>Render and deliver</strong> — Naming, batch render, a whole product.</td>
+<td><span class="tks-min">16 <span class="tks-min__u">videos</span></span> <span class="tks-min">1 <span class="tks-min__u">h</span> 17</span></td>
+</tr>
+<tr>
+<td><span class="tks-id">D</span></td>
+<td><strong>Work faster</strong> — Hotkeys and pies, the sequencer, the assistant.</td>
+<td><span class="tks-min">7 <span class="tks-min__u">videos</span></span> <span class="tks-min">33 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="info" open="open">
+<summary>Stage A · Learn the basics — 36 videos · 2 h 48</summary>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="a1-why-takes/"><span class="tks-id">A1</span> · Why Takes exists</a> — One file instead of a folder of copies</th>
+<th><span class="tks-min">3 <span class="tks-min__u">videos</span></span> <span class="tks-min">14 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="A folder of near-identical files, and no way to tell which one the client approved. See the same three rounds kept live in one file, one click apart." href="a1-why-takes/#1-the-problem-with-saved-copies">The problem with saved copies</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="Takes runs the stage behind a shot: camera, world, materials, animation and render settings. It is not a video editor, and it does not cut a story together for you." href="a1-why-takes/#2-what-takes-does-and-what-it-does-not">What Takes does, and what it does not</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 3 · <a data-tip="A product artist's reasons for building Takes, why it is still growing, and how your bug reports and ideas decide what gets built next." href="a1-why-takes/#3-who-builds-this-and-why">Who builds this, and why</a></td>
+<td><span class="tks-min">6 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="a2-install-and-look-around/"><span class="tks-id">A2</span> · Install and look around</a> — Where everything is, and how to read it</th>
+<th><span class="tks-min">4 <span class="tks-min__u">videos</span></span> <span class="tks-min">19 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="Takes needs Blender 5.2 LTS or newer. Install the ZIP without unzipping it, switch it on, and open the Takes tab in the sidebar with N." href="a2-install-and-look-around/#1-how-to-install-takes-for-blender">How to install Takes for Blender</a></td>
+<td><span class="tks-min">3 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="The header with its mode buttons and warnings, the panel tabs, the tree, the Inspector and Globals. What each area is for, so nothing later feels hidden." href="a2-install-and-look-around/#2-a-tour-of-the-interface">A tour of the interface</a></td>
+<td><span class="tks-min">7 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 3 · <a data-tip="Each row carries up to nine small icons: camera, world, action, presets and more. Learn which ones the row sets itself and which it takes from the level above." href="a2-install-and-look-around/#3-what-the-icons-on-each-row-mean">What the icons on each row mean</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 4 · <a data-tip="Global, Scene Group, Scene, View Layer Group, View Layer and Take. What each one holds, with an example, and why the deepest one always wins." href="a2-install-and-look-around/#4-the-six-levels">The six levels</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="a3-your-first-take/"><span class="tks-id">A3</span> · Your first take</a> — Try a new idea without losing the old one</th>
+<th><span class="tks-min">4 <span class="tks-min__u">videos</span></span> <span class="tks-min">19 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="Start from Blender's default file, add a take with the + button, give each take its own camera, and flip between them. About ten minutes, start to finish." href="a3-your-first-take/#1-your-first-two-takes-two-camera-angles">Your first two takes: two camera angles</a></td>
+<td><span class="tks-min">6 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="Write the client's note on the take, click New Take from Here, and work the change in. Take 1 stays one click away if the client changes their mind." href="a3-your-first-take/#2-handle-client-feedback-without-losing-versions">Handle client feedback without losing versions</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 3 · <a data-tip="A take is another round of the same shot. A new View Layer is for when objects appear or disappear, or the motion changes. Two questions settle it." href="a3-your-first-take/#3-take-or-view-layer-which-one-do-you-need">Take or View Layer: which one do you need?</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 4 · <a data-tip="Every take shows a number and a name, like Take 3 · Night. The number is only the order and the name is what Takes goes by, so reordering never breaks anything." href="a3-your-first-take/#4-rename-reorder-and-delete-takes-safely">Rename, reorder and delete takes safely</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="a4-the-cascade/"><span class="tks-id">A4</span> · Set it once: the Cascade</a> — Change one place, and every shot follows</th>
+<th><span class="tks-min">6 <span class="tks-min__u">videos</span></span> <span class="tks-min">25 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="Give a scene a world, and every shot in it uses that world. Give one shot its own, and only that shot changes. This is the Cascade, the core of Takes." href="a4-the-cascade/#1-set-it-once-and-every-shot-follows">Set it once, and every shot follows</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="A bright icon means this row sets the value. A dim one means it comes from above. Which click sets it, which opens it, and which clears it again." href="a4-the-cascade/#2-four-ways-to-click-an-icon">Four ways to click an icon</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 3 · <a data-tip="Create a camera, world, action or compositor right on the level that needs it, without leaving the Takes panel." href="a4-the-cascade/#3-a-new-camera-world-or-action-in-one-click">A new camera, world or action in one click</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 4 · <a data-tip="The Context panel lists every override on the active View Layer: camera, world, action, compositor and presets. Set or clear any of them from there." href="a4-the-cascade/#4-see-everything-a-shot-changes-in-one-place">See everything a shot changes, in one place</a></td>
+<td><span class="tks-min">3 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 5 · <a data-tip="A camera picked in Blender's own scene settings is replaced at the next switch, because Takes owns that choice. Where to pick it so it stays." href="a4-the-cascade/#5-why-your-camera-changed-on-its-own">Why your camera changed on its own</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 6 · <a data-tip="What belongs on Global, what on a Scene, and what on a single View Layer. A short plan up front saves changing one setting in ten places later." href="a4-the-cascade/#6-plan-your-project-so-you-change-things-once">Plan your project so you change things once</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="a5-actions-slots-managed-pinned/"><span class="tks-id">A5</span> · Animation when you switch shots</a> — Why some objects follow the shot and some do not</th>
+<th><span class="tks-min">5 <span class="tks-min__u">videos</span></span> <span class="tks-min">22 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="Every View Layer carries its own action, the container your keyframes live in. Switch, and Takes swaps the action. Anything with no keys there goes back to its Rest State." href="a5-actions-slots-managed-pinned/#1-what-happens-to-animation-when-you-switch-shots">What happens to animation when you switch shots</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="Managed objects take their animation from the shot, which suits almost everything. Pinned objects keep their own, like a logo that spins the same in every shot. The Watchlist shows which is which." href="a5-actions-slots-managed-pinned/#2-managed-or-pinned-why-some-objects-do-not-follow">Managed or pinned: why some objects do not follow</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 3 · <a data-tip="Click the pin icon on the object's row in the Watchlist, then assign its action by hand. Click the pin again to hand the object back to the shot." href="a5-actions-slots-managed-pinned/#3-keep-one-objects-own-animation">Keep one object's own animation</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 4 · <a data-tip="Since Blender 5.2, Only Insert Available is on by default and skips every channel that has never been keyed. Let the Takes Add-on Manage switches it off while Auto Keying is on." href="a5-actions-slots-managed-pinned/#4-auto-keying-records-nothing-the-fix">Auto Keying records nothing? The fix</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 5 · <a data-tip="A copy shares the original's animation. The On Duplicate setting chooses what happens instead: Strip it, give the copy its own slot, or leave it Off." href="a5-actions-slots-managed-pinned/#5-a-copied-object-brings-its-animation-how-to-stop-it">A copied object brings its animation. How to stop it</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="a6-frame-0-is-home/"><span class="tks-id">A6</span> · Modes that keep your scene steady</a> — Stop things moving when you do not want them to</th>
+<th><span class="tks-min">5 <span class="tks-min__u">videos</span></span> <span class="tks-min">26 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="Anything you have not keyed on a shot returns to its resting value when you switch. That is on purpose: every shot starts from the same clean baseline." href="a6-frame-0-is-home/#1-rest-state-why-objects-jump-back">Rest State: why objects jump back</a></td>
+<td><span class="tks-min">6 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="Still Mode pins a shot to frame 0, so a product still never renders from the wrong frame. Set Still on the Global row of the tree, then let single shots switch back to Animate. Still Mode in the Modes drop-down locks every shot." href="a6-frame-0-is-home/#2-still-or-animation-keep-a-still-image-still">Still or Animation: keep a still image still</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 3 · <a data-tip="One click stores every unkeyed value in the scene, from light power to material roughness. Nudge one by accident and it snaps straight back. Keyframed values stay free." href="a6-frame-0-is-home/#3-value-lock-stop-changing-values-by-accident">Value Lock: stop changing values by accident</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 4 · <a data-tip="Colours every object by where its values come from: blue if this take keys it, pink if a level above does, teal if nothing does, orange if it has drifted. Nothing in the file changes." href="a6-frame-0-is-home/#4-diff-state-see-what-is-animated-at-a-glance">Diff State: see what is animated at a glance</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 5 · <a data-tip="Rest, Still, Cameras, Value Lock, Autokey, Variant Live, Timeline and Diff State. What each one does while it is on, and which ones take turns so they never fight." href="a6-frame-0-is-home/#5-the-mode-switches-and-why-some-turn-others-off">The mode switches, and why some turn others off</a></td>
+<td><span class="tks-min">6 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="a7-when-it-looks-wrong/"><span class="tks-id">A7</span> · When something looks wrong</a> — The panel tells you what is going on</th>
+<th><span class="tks-min">4 <span class="tks-min__u">videos</span></span> <span class="tks-min">21 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="One red button shows when something is wrong, like an unsaved preset change or a missing preset file. Click it, pick a family and a warning, and you see the problem and the button that fixes it." href="a7-when-it-looks-wrong/#1-what-the-warning-icons-mean">What the warning icons mean</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="An object jumped, a value keeps moving, the timeline will not play. For each symptom, the one panel or setting to look at first." href="a7-when-it-looks-wrong/#2-something-looks-wrong-check-this-first">Something looks wrong? Check this first</a></td>
+<td><span class="tks-min">6 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 3 · <a data-tip="Open an older project and Takes asks one question about the animation, worlds and cameras it found. Keep It All leaves everything as it was. Decide One by One lets you sort each item." href="a7-when-it-looks-wrong/#3-use-takes-on-a-file-you-already-have">Use Takes on a file you already have</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 4 · <a data-tip="Takes keeps a safety copy of your groups, tags and rules on disk. If the tree goes flat or the panel locks, answer the restore question before you change anything." href="a7-when-it-looks-wrong/#4-panel-locked-or-takes-gone-how-to-recover">Panel locked or takes gone? How to recover</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="a8-getting-help/"><span class="tks-id">A8</span> · Getting help</a> — Fixes, bug reports, and where to ask</th>
+<th><span class="tks-min">5 <span class="tks-min__u">videos</span></span> <span class="tks-min">22 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="A render that did not start, a red row in the list, keyframes that vanish. The problems people hit most, each with the one thing to check." href="a8-getting-help/#1-common-problems-and-their-quick-fixes">Common problems and their quick fixes</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="Open Help, then Report a Problem, and work down the steps: answer three questions, pick the topic, show the problem, then send the email. Takes records what it does, so the cause can be found." href="a8-getting-help/#2-how-to-report-a-bug-so-it-gets-fixed">How to report a bug so it gets fixed</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 3 · <a data-tip="The Switch Profiler times every step of a switch. The Process Monitor shows what runs in the background. Preload builds shots ahead, so the first switch is quick." href="a8-getting-help/#3-blender-feels-slow-find-out-why">Blender feels slow? Find out why</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 4 · <a data-tip="The changelog in plain words, the release downloads, the public roadmap and the community. Where each one lives, and which to check first." href="a8-getting-help/#4-where-to-see-what-is-new-and-what-is-coming">Where to see what is new and what is coming</a></td>
+<td><span class="tks-min">3 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 5 · <a data-tip="Takes is in active development, and user ideas shape the roadmap. How to send an idea so it can be built, and the ways to support the work." href="a8-getting-help/#5-suggest-an-idea-and-support-the-work">Suggest an idea, and support the work</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<details class="info">
+<summary>Stage B · Set up cameras, lights and looks — 20 videos · 1 h 36</summary>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="b1-cameras-and-lighting/"><span class="tks-id">B1</span> · Cameras and lighting</a> — Each shot gets its own camera and light</th>
+<th><span class="tks-min">5 <span class="tks-min__u">videos</span></span> <span class="tks-min">23 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="Click the camera icon on a row to pick a camera, or make a new one right there. Set it on a View Layer Group, and every shot inside shares that angle." href="b1-cameras-and-lighting/#1-give-every-shot-its-own-camera">Give every shot its own camera</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="Isolate keeps on screen the camera in use (Single Camera), or every camera a take uses (Multi Camera). Find it with Shift and right-click on any tree row. The other cameras hide only with Hide Other Cameras on. Find it in the preferences under Workflow &gt; Automations &gt; Cameras, with Show Advanced on. It is gray until Isolate is on." href="b1-cameras-and-lighting/#2-hide-the-cameras-you-are-not-using">Hide the cameras you are not using</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 3 · <a data-tip="Multi-Cam gives each take its own list of cuts, each a frame and a camera. Blender switches at every cut, in the viewport, in playback and in the render." href="b1-cameras-and-lighting/#3-cut-between-cameras-inside-one-shot">Cut between cameras inside one shot</a></td>
+<td><span class="tks-min">6 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 4 · <a data-tip="Give each View Layer, or a whole group of them, its own world. Switch shots and the lighting and background change with them." href="b1-cameras-and-lighting/#4-three-lighting-setups-in-one-file">Three lighting setups in one file</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 5 · <a data-tip="Preview draws a small picture of every shot in the tree. Preload is a different thing: it builds shots ahead of time, so the first switch to each one is fast." href="b1-cameras-and-lighting/#5-shot-thumbnails-and-instant-switching">Shot thumbnails and instant switching</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="b2-looks-swap-then-variants/"><span class="tks-id">B2</span> · Materials and finishes</a> — Change the look without copying objects</th>
+<th><span class="tks-min">5 <span class="tks-min__u">videos</span></span> <span class="tks-min">25 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="Select an object, add it to the Swap List, and pick another material for any slot. Each take keeps its own swaps. Good for a quick change before you need full variants." href="b2-looks-swap-then-variants/#1-swap-a-material-in-one-click-the-swap-list">Swap a material in one click: the Swap List</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="A Product is the whole thing. Parts are its pieces, each with a pool of materials. A State is one named look that picks a material for every Part at once." href="b2-looks-swap-then-variants/#2-variants-explained-product-part-pool-state">Variants explained: Product, Part, Pool, State</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 3 · <a data-tip="Make the Product, split it into Parts, fill each material pool, then save one State per finish. Every step on screen, on one product." href="b2-looks-swap-then-variants/#3-build-three-finishes-of-one-product">Build three finishes of one product</a></td>
+<td><span class="tks-min">7 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 4 · <a data-tip="Pick a finish on any level of the tree with the variant icon, just like a camera or a world. Then one batch render makes all of them." href="b2-looks-swap-then-variants/#4-render-every-finish-in-one-go">Render every finish in one go</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 5 · <a data-tip="Two kinds of conflict: one object wearing two materials from the same pool, or one object shared by two Products. The Variants warning icon shows either one before it bites." href="b2-looks-swap-then-variants/#5-a-swap-changed-the-wrong-thing-here-is-why">A swap changed the wrong thing? Here is why</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="b3-animation-variants/"><span class="tks-id">B3</span> · Several animations in one file</a> — Different motions of the same product, side by side</th>
+<th><span class="tks-min">2 <span class="tks-min__u">videos</span></span> <span class="tks-min">9 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="Make one View Layer per motion, like a spin, a tilt and an exploded view. Each gets its own action, and the object returns to rest between them." href="b3-animation-variants/#1-several-animations-of-one-object-in-one-file">Several animations of one object in one file</a></td>
+<td><span class="tks-min">6 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="Put the animation shots in one group, give the group its render settings, and render them all with one click. Each shot keeps its own camera and motion." href="b3-animation-variants/#2-render-a-group-of-shots-at-once">Render a group of shots at once</a></td>
+<td><span class="tks-min">3 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="b4-presets/"><span class="tks-id">B4</span> · Render presets</a> — Save render settings once, use them everywhere</th>
+<th><span class="tks-min">3 <span class="tks-min__u">videos</span></span> <span class="tks-min">14 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="Nine kinds of presets, from render quality to camera lens to world. Seven of them attach to any level of the tree, and every shot below uses them. Material and Bookmark presets do not." href="b4-presets/#1-save-render-settings-once-reuse-them-anywhere">Save render settings once, reuse them anywhere</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="The preset is now marked as changed. Accept saves your change into it, Revert puts the saved value back, and Alt+click updates every scene that uses it." href="b4-presets/#2-changed-a-setting-after-a-preset-what-to-do">Changed a setting after a preset? What to do</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 3 · <a data-tip="Four places: Add-on, Project, Shared and Local. Project travels with the .blend, Shared is for a team, Local is only yours. Pick one per kind of preset." href="b4-presets/#3-where-your-presets-are-saved">Where your presets are saved</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="b5-tags-and-rules/"><span class="tks-id">B5</span> · Tags and rules</a> — Labels that sort, filter and set things for you</th>
+<th><span class="tks-min">3 <span class="tks-min__u">videos</span></span> <span class="tks-min">13 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="Make coloured tags, put them on scenes and View Layers, and filter the tree to one tag. Select Tag in the render menu renders only the View Layers that carry the tag themselves. A scene's or group's tag does not count." href="b5-tags-and-rules/#1-tag-your-shots-then-render-only-some">Tag your shots, then render only some</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="A rule is a tag that carries presets. Put an Output rule on a group, and its render, output, file and colour settings all apply at once." href="b5-tags-and-rules/#2-rules-one-tag-a-whole-set-of-settings">Rules: one tag, a whole set of settings</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 3 · <a data-tip="A Camera rule picks the camera and its lens preset. A World rule picks the world. Tag a shot, and its camera and lighting follow the tag." href="b5-tags-and-rules/#3-let-a-tag-pick-the-camera-and-the-lighting">Let a tag pick the camera and the lighting</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="b6-which-tool-for-this-job/"><span class="tks-id">B6</span> · Which tool for this job?</a> — What you want to change decides the tool</th>
+<th><span class="tks-min">2 <span class="tks-min__u">videos</span></span> <span class="tks-min">12 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="Take, View Layer, Variant, Preset or World. Ask one question, what actually changes, and the answer points at the right one." href="b6-which-tool-for-this-job/#1-five-ways-to-make-a-variation-which-one">Five ways to make a variation: which one?</a></td>
+<td><span class="tks-min">6 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="Three finishes, three lighting setups, three environments, draft and final quality, and a client note. The right tool for each, and the tempting wrong one." href="b6-which-tool-for-this-job/#2-five-real-jobs-and-the-right-tool-for-each">Five real jobs, and the right tool for each</a></td>
+<td><span class="tks-min">6 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<details class="info">
+<summary>Stage C · Render and deliver — 16 videos · 1 h 17</summary>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="c1-names/"><span class="tks-id">C1</span> · Automatic file names</a> — Your render files name and sort themselves</th>
+<th><span class="tks-min">5 <span class="tks-min__u">videos</span></span> <span class="tks-min">23 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="Smart Output fills render paths from tokens like the scene, the take, the camera and the frame. Write the pattern once, and every shot names its own file." href="c1-names/#1-automatic-render-file-names">Automatic render file names</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="Build Syntax opens a grid of tokens. Click them into order, check the live preview, and apply. A red field tells you what is wrong before you render." href="c1-names/#2-build-a-file-path-without-typing">Build a file path without typing</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 3 · <a data-tip="Add a version number like v002, a separator that stays tidy, and the bracket style you like. Change the style later, and one click per field converts it. Or turn on Fix Brackets on Change first, under Preferences &gt; Workflow &gt; Render with Show Advanced on." href="c1-names/#3-version-numbers-in-your-file-names">Version numbers in your file names</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 4 · <a data-tip="Takes names the actions, slots and takes it creates from templates. Edit a template to match your studio's naming. Existing links never break." href="c1-names/#4-change-how-takes-names-new-things">Change how Takes names new things</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 5 · <a data-tip="A built-in token already writes the lens length, as 50mm. Make your own token for other scene data, like the view transform, or for the bare number. You build it in the preferences, with no scripting." href="c1-names/#5-your-own-name-pieces-like-the-lens-length">Your own name pieces, like the lens length</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="c2-batch-render/"><span class="tks-id">C2</span> · Batch render: every shot at once</a> — One click renders every shot</th>
+<th><span class="tks-min">5 <span class="tks-min__u">videos</span></span> <span class="tks-min">23 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="Batch render follows the render icon on each row, not what is selected or active. Shift+click a View Layer icon to switch its whole group at once." href="c2-batch-render/#1-a-shot-did-not-render-the-switch-that-decides">A shot did not render? The switch that decides</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="In Blender shows every frame but locks Blender until it finishes. In Background saves the file once and renders out of sight, so you keep working." href="c2-batch-render/#2-render-in-the-background-and-keep-working">Render in the background and keep working</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 3 · <a data-tip="The render menu offers this scene, all scenes, one chosen scene, or one tag. These render finished shots again. To continue a stopped run, choose Resume — Skip Done under Other." href="c2-batch-render/#3-render-only-some-shots-or-only-the-failed-ones">Render only some shots, or only the failed ones</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 4 · <a data-tip="Every shot shows its status, from Pending to Done or Failed. The queue also warns about shots with no camera before the long render starts." href="c2-batch-render/#4-the-render-queue-and-a-time-estimate-you-can-trust">The render queue, and a time estimate you can trust</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 5 · <a data-tip="Put the version and sub-version tokens in your file name, and the numbers go into it. Add a note about what changed. Lock a version as final, so Takes never picks that number by itself. A render set to that number still overwrites it." href="c2-batch-render/#5-stop-new-renders-overwriting-old-ones">Stop new renders overwriting old ones</a></td>
+<td><span class="tks-min">6 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="c3-project-and-team/"><span class="tks-id">C3</span> · Share a project with a team</a> — Your setup travels with the file</th>
+<th><span class="tks-min">3 <span class="tks-min__u">videos</span></span> <span class="tks-min">12 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="Save the file and set Save Mode to Project under Preferences &gt; Data &gt; Add-on. Then click Initialize Project Preferences. It makes a presets folder beside the .blend. Send that folder along with the file. Your teammate sets Save Mode to Project too." href="c3-project-and-team/#1-keep-your-settings-with-the-project">Keep your settings with the project</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="Point the Shared folder at a place everyone can reach. Lock Shared Folder is on by default, so nobody overwrites the studio standard by accident." href="c3-project-and-team/#2-share-presets-with-your-team">Share presets with your team</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 3 · <a data-tip="Which settings live in the .blend, which in the project folder, and which in your own user folder. The storage legend in the preferences shows whether a preference is saved to the settings file, belongs to this computer, or is temporary." href="c3-project-and-team/#3-where-your-settings-are-saved">Where your settings are saved</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="c4-capstone/"><span class="tks-id">C4</span> · A full project, start to finish</a> — Everything from the course, on one product</th>
+<th><span class="tks-min">3 <span class="tks-min__u">videos</span></span> <span class="tks-min">19 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="Three finishes, two lighting setups, two environments, two cameras and a turntable, all in one file. Everything from stages A and B, used together." href="c4-capstone/#1-build-a-product-shot-from-an-empty-file">Build a product shot from an empty file</a></td>
+<td><span class="tks-min">8 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="The client sends notes. Write them on the take, start a new take, work them in, and click back and forth to compare before you send it back." href="c4-capstone/#2-take-it-through-a-round-of-client-feedback">Take it through a round of client feedback</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 3 · <a data-tip="Named files, the right presets on every shot, one click to render it all, and a versioned folder you can hand over as it is." href="c4-capstone/#3-render-and-deliver-the-finished-files">Render and deliver the finished files</a></td>
+<td><span class="tks-min">6 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<details class="info">
+<summary>Stage D · Work faster — 7 videos · 33 min</summary>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="d1-working-fast/"><span class="tks-id">D1</span> · Hotkeys and pie menus</a> — Keep your hands on the keyboard</th>
+<th><span class="tks-min">4 <span class="tks-min__u">videos</span></span> <span class="tks-min">18 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="The keys that work in the Takes sidebar, and what Shift, Ctrl and Alt do when you click a tree row or an icon." href="d1-working-fast/#1-hotkeys-and-what-shift-and-ctrl-clicks-do">Hotkeys, and what Shift and Ctrl clicks do</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="Navigation, render, modes, keyframes and more, each opening under your cursor with eight slots you fill yourself. Only the Navigation pie is on at first." href="d1-working-fast/#2-the-six-pie-menus">The six pie menus</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 3 · <a data-tip="Right-click any property and bookmark it. It then shows in the Inspector when you select its object, material or world, ready to edit or keyframe." href="d1-working-fast/#3-keep-hard-to-find-settings-at-hand">Keep hard-to-find settings at hand</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 4 · <a data-tip="Turn on Multiselect, pick the rows you want, and push a tag to all of them at once. To clear tags, pick -- None -- on each row." href="d1-working-fast/#4-change-many-shots-at-once">Change many shots at once</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="d2-beyond-the-viewport/"><span class="tks-id">D2</span> · Takes in other editors</a> — The video editor and your tools follow the shot</th>
+<th><span class="tks-min">2 <span class="tks-min__u">videos</span></span> <span class="tks-min">9 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="A scene strip only shows whichever take is live. With the video editor open, Takes applies the take of the strip under the playhead, so the preview matches the render." href="d2-beyond-the-viewport/#1-video-editor-shows-the-wrong-shot-the-fix">Video editor shows the wrong shot? The fix</a></td>
+<td><span class="tks-min">5 <span class="tks-min__u">min</span></span></td>
+</tr>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 2 · <a data-tip="Blender keeps snap, pivot and similar tool settings per scene. Viewport Sync copies a change to every scene, so switching never swaps your tools." href="d2-beyond-the-viewport/#2-stop-snap-and-pivot-resetting-when-you-switch">Stop snap and pivot resetting when you switch</a></td>
+<td><span class="tks-min">4 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tks-lessons" markdown="1">
+<table>
+<thead>
+<tr>
+<th><a href="d3-ai-assistant/"><span class="tks-id">D3</span> · Use an AI assistant with Takes</a> — Let a script or assistant drive Takes safely</th>
+<th><span class="tks-min">1 <span class="tks-min__u">videos</span></span> <span class="tks-min">6 <span class="tks-min__u">min</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tks-live tks-live--off" role="img" aria-label="Video not online yet"></span> 1 · <a data-tip="An assistant connected over MCP can read your project, switch takes and set overrides, each as one undo step. Why it must go through Takes, not write Blender settings directly." href="d3-ai-assistant/#1-let-an-ai-assistant-work-in-your-file-safely">Let an AI assistant work in your file safely</a></td>
+<td><span class="tks-min">6 <span class="tks-min__u">min</span></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details></div></div></article>
+<nav class="vz" aria-label="Previous and next page"><a href="../getting_started/getting_help/"><span class="pf zr">←</span><small>Previous</small><span class="vt">Getting Help</span></a><a href="a1-why-takes/"><small>Next</small><span class="vt">A1 · Why Takes exists</span><span class="pf">→</span></a></nav>
+</main><aside class="tf" hidden><button type="button" class="nd" data-nadelr aria-pressed="true" aria-label="Unpin"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.500 3.500h7M9.500 3.500v6.500L6 14h12l-3.500-4V3.500"/><path class="bl" d="M12 14v7"/></svg></button><div class="tl"><strong>On this page</strong><div class="lb"><a href="#takes-is-growing-on-purpose" data-anker="1">Takes is growing, on purpose</a><a href="#the-four-stages" data-anker="1">The four stages</a></div></div></aside><div class="sr"><div class="sc"><button type="button" data-tocr aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.500h14V21H5z"/><g class="bl"><path d="M8.500 8.500h7M8.500 12.500h7M8.500 16.500h4"/></g></svg><span>On this page</span></button></div></div><div class="tp" hidden><button type="button" class="nd" data-nadelr aria-pressed="false" aria-label="Keep open"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.500 3.500h7M9.500 3.500v6.500L6 14h12l-3.500-4V3.500"/><path class="bl" d="M12 14v7"/></svg></button><div class="tl"><strong>On this page</strong><div class="lb"><a href="#takes-is-growing-on-purpose" data-anker="1">Takes is growing, on purpose</a><a href="#the-four-stages" data-anker="1">The four stages</a></div></div></div></div><footer><div class="rn"><a href="https://niwo.eu/" class="lo" aria-label="NIWO"><svg class="nlo" width="38" height="38" viewBox="2.2 2.2 241.6 241.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="lfg"><path class="lf bx" style="--w:6.2" d="M38 5.3H208A32.700 32.700 0 0 1 240.700 38V208A32.700 32.700 0 0 1 208 240.700H38A32.700 32.700 0 0 1 5.300 208V38A32.700 32.700 0 0 1 38 5.300Z"/><path class="lf ze" style="--w:6" d="M177.500 178.500 104.500 67.500Q101.500 63 96 63H79.500C71 63 62.300 72 62.300 80.500V163.500C62.300 172 71 181 79.500 181H96Q101.500 181 104.500 176.500L140.500 122"/><path class="lfk ze" d="M143.200 119.600L183.200 177.600Q179 186 172.200 181.800L137.600 128.500Z"/><path class="lf ze" style="--w:11.5" d="M177.500 66V178.500"/></g></svg></a><nav><a href="https://niwo.eu/contact/">Support</a><a href="https://niwo.eu/impresum/">Impressum</a><a href="https://niwo.eu/datenschutzerklaerung/">Datenschutz</a></nav><span class="ve">© 2027 NIWO</span></div></footer><div class="dk"><button type="button" data-hilfe aria-haspopup="dialog" aria-expanded="false" aria-label="Accessibility"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="bl" cx="12" cy="4.6" r="1.9"/><path d="M4.5 8.8c2.4.9 4.9 1.3 7.5 1.3s5.1-.4 7.5-1.3M12 10.1v4.4M12 14.5l-3.2 7M12 14.5l3.2 7"/></svg></button><button type="button" role="switch" data-dunkel aria-checked="false" aria-label="Dark mode"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="mond"><path d="M19.6 14.1A7.9 7.9 0 0 1 9.9 4.4a7.9 7.9 0 1 0 9.7 9.7z"/><path class="bl" d="M17.6 3.6v3.6M15.8 5.400h3.600"/></g><g class="sonne"><circle cx="12" cy="12" r="4.2"/><path class="bl" d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.800 5.200l-1.600 1.600M6.800 17.200l-1.600 1.600"/></g></svg></button><button type="button" role="switch" data-dk-ui aria-checked="true" aria-label="Dark Blender UI" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 4.500h17v15h-17z"/><path d="M3.500 8.500h17"/><g class="ui-d"><path class="bl" d="M12 8.500v11M15 11.500h2.500M15 14h2.500M15 16.500h2.500"/></g><path class="ui-v" fill="currentColor" stroke="none" d="M4.250 9.250h7v9.500h-7z"/></svg></button><button type="button" class="ho-b" data-hoch aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l7-7 7 7"/><path class="bl" d="M12 4.500V20"/></svg></button><button type="button" class="nur-h" data-tocr2 aria-label="On this page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><path class="bl" stroke-width="2.6" d="M3.500 6h.01M3.500 12h.01M3.500 18h.01"/></svg></button></div><div class="tipp" aria-hidden="true"></div><div class="hi-f" role="dialog" aria-label="Accessibility" hidden><button type="button" role="switch" aria-checked="true" data-haupt>Accessibility<i></i></button><button type="button" role="switch" aria-checked="false" data-sicht="gr">Larger text<i></i></button><button type="button" role="switch" aria-checked="false" data-sicht="kt">More contrast<i></i></button><button type="button" role="switch" aria-checked="false" data-sicht="ru">No animations<i></i></button><button type="button" role="switch" aria-checked="false" data-sicht="li">Buttons on the left<i></i></button></div></div>
+<script src="../javascripts/niwo.js?v=a1b574b4"></script><i id="nw-da" hidden></i>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.path", "navigation.top", "navigation.indexes", "navigation.footer", "navigation.tracking", "navigation.tooltip", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/manual-target-mark.js?v=0f814f5a"></script>
+      
+        <script src="../javascripts/roadmap-sort.js?v=7951b612"></script>
+      
+        <script src="../javascripts/roadmap-tooltip.js?v=35e87aba"></script>
+      
+    
+  </body>
+</html>

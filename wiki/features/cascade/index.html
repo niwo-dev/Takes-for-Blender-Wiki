@@ -1,0 +1,698 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Non-destructive scene states in Blender: set a camera, world or action once and let every shot below inherit it.">
+      
+      
+        <meta name="author" content="Nikolaj Woroschilow">
+      
+      
+        <link rel="canonical" href="https://niwo-dev.github.io/Takes-for-Blender-Wiki/wiki/features/cascade/">
+      
+      
+        <link rel="prev" href="../vl_versions/">
+      
+      
+        <link rel="next" href="../value_order/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>The Cascade - Takes for Blender — Shot & Scene Manager</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    <link rel="expect" href="#nw-da" blocking="render">
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=7b4c0863">
+    
+      <link rel="stylesheet" href="../../stylesheets/niwo.css?v=ccd52b54">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cascade-system" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+<div data-echt="1" class="pg vF vC pT" data-dk="n" data-seite="text" data-s="How it works" data-p="The Cascade">
+<script>(function(w,b){var d=matchMedia('(prefers-color-scheme: dark)').matches,u=true;try{if(localStorage.nwdk)d=localStorage.nwdk==='y';u=localStorage.nwdu!=='n'}catch(e){}w.dataset.dk=d?'y':'n';w.dataset.du=u?'y':'n';b.setAttribute('data-md-color-scheme',d?'slate':'default');if(!u)b.setAttribute('data-ui-theme','light')})(document.currentScript.parentNode,document.body)</script>
+<header class="hk"><div class="rn ko"><button type="button" class="mb" data-mobil aria-expanded="false" aria-label="Menu"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.40" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 18h18"/><g class="bl"><path d="M3 12h11"/></g></svg><svg class="ic ix-x" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14"/><path class="bl" d="M19 5L5 19"/></svg></button><a href="../.." class="lo" data-home aria-label="NIWO Docs"><svg class="nlo" width="83" height="38" viewBox="2.2 2.2 532.8 241.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="lfg"><path class="lf bx" style="--w:6.2" d="M38 5.3H208A32.700 32.700 0 0 1 240.700 38V208A32.700 32.700 0 0 1 208 240.700H38A32.700 32.700 0 0 1 5.300 208V38A32.700 32.700 0 0 1 38 5.300Z"/><path class="lf ze" style="--w:6" d="M177.500 178.500 104.500 67.500Q101.500 63 96 63H79.500C71 63 62.300 72 62.300 80.500V163.500C62.300 172 71 181 79.500 181H96Q101.500 181 104.500 176.500L140.500 122"/><path class="lfk ze" d="M143.200 119.600L183.200 177.600Q179 186 172.200 181.800L137.600 128.500Z"/><path class="lf ze" style="--w:11.5" d="M177.500 66V178.500"/><path class="lf" style="--w:5.6" d="M297.400 101.800V154.600"/><path class="lf" style="--w:5.6" d="M297.400 128C297.400 111 309 100 323.500 100C335 100 340.800 107.500 340.800 118.500V154.600"/><path class="lf" style="--w:5.6" d="M365.200 101.800V154.600"/><path class="lf" style="--w:7.2" d="M365.200 78.600V81.600"/><path class="lf" style="--w:5.6" d="M382.400 101.800 402.700 154.300 423.400 101.800 444.100 154.300 464.400 101.800"/><path class="lf" style="--w:5.6" d="M504.600 100.300A27.600 27.600 0 1 1 504.590 100.300Z"/></g></svg></a><div class="pw"><a class="pw-1" href="../.."><span class="pn"><b>Takes</b><small>v0.8.9</small></span></a></div><div class="su" data-md-component="header"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path class="bl" d="M15.5 15.5L21 21"/></svg><div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div><input type="text" data-suche hidden><div class="er" hidden></div><a class="ge" href="https://niwo.eu/">Get Takes <span class="pf" aria-hidden="true">→</span></a><button type="button" class="lu" data-lupe aria-expanded="false" aria-label="Search"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.40" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><g class="bl"><path d="M15.5 15.5L21 21"/></g></svg><svg class="ic ix-x" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14"/><path class="bl" d="M19 5L5 19"/></svg></button></div></header>
+<div class="mm" hidden><div class="mm-o"><button type="button" data-mobil aria-label="Close"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14"/><path class="bl" d="M19 5L5 19"/></svg></button><b>Takes</b></div><details data-sec="Start here"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v5.500h16V15"/><g class="bl"><path d="M12 3.500v12M7.500 11l4.500 4.500 4.500-4.500"/></g></svg><span>Start here</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><ul><li><a href="../../getting_started/installation/" class="" data-p="Install Takes" data-s="Start here"><span>Install Takes</span></a></li><li><a href="../../getting_started/first_steps/" class="" data-p="The Six Levels" data-s="Start here"><span>The Six Levels</span></a></li><li><a href="../../getting_started/first_take/" class="" data-p="Your First Take" data-s="Start here"><span>Your First Take</span></a></li><li><a href="../../getting_started/first_batch_render/" class="" data-p="Your First Batch Render" data-s="Start here"><span>Your First Batch Render</span></a></li><li><a href="../../getting_started/getting_help/" class="" data-p="Getting Help" data-s="Start here"><span>Getting Help</span></a></li></ul></div></details><details data-sec="Course"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><g class="bl"><path d="M10 8.500l5.500 3.500-5.500 3.500z"/></g></svg><span>Course</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><ul><li><a href="../../course/" class="" data-p="Overview" data-s="Course"><span>Overview</span></a></li></ul></div><div class=gr><p>Stage A · Learn the basics</p><ul><li><a href="../../course/a1-why-takes/" class="" data-p="Why Takes exists" data-s="Course"><span>Why Takes exists</span></a></li><li><a href="../../course/a2-install-and-look-around/" class="" data-p="Install and look around" data-s="Course"><span>Install and look around</span></a></li><li><a href="../../course/a3-your-first-take/" class="" data-p="Your first take" data-s="Course"><span>Your first take</span></a></li><li><a href="../../course/a4-the-cascade/" class="" data-p="Set it once: the Cascade" data-s="Course"><span>Set it once: the Cascade</span></a></li><li><a href="../../course/a5-actions-slots-managed-pinned/" class="" data-p="Animation when you switch shots" data-s="Course"><span>Animation when you switch shots</span></a></li><li><a href="../../course/a6-frame-0-is-home/" class="" data-p="Modes that keep your scene steady" data-s="Course"><span>Modes that keep your scene steady</span></a></li><li><a href="../../course/a7-when-it-looks-wrong/" class="" data-p="When something looks wrong" data-s="Course"><span>When something looks wrong</span></a></li><li><a href="../../course/a8-getting-help/" class="" data-p="Getting help" data-s="Course"><span>Getting help</span></a></li></ul></div><div class=gr><p>Stage B · Set up cameras, lights and looks</p><ul><li><a href="../../course/b1-cameras-and-lighting/" class="" data-p="Cameras and lighting" data-s="Course"><span>Cameras and lighting</span></a></li><li><a href="../../course/b2-looks-swap-then-variants/" class="" data-p="Materials and finishes" data-s="Course"><span>Materials and finishes</span></a></li><li><a href="../../course/b3-animation-variants/" class="" data-p="Several animations in one file" data-s="Course"><span>Several animations in one file</span></a></li><li><a href="../../course/b4-presets/" class="" data-p="Render presets" data-s="Course"><span>Render presets</span></a></li><li><a href="../../course/b5-tags-and-rules/" class="" data-p="Tags and rules" data-s="Course"><span>Tags and rules</span></a></li><li><a href="../../course/b6-which-tool-for-this-job/" class="" data-p="Which tool for this job?" data-s="Course"><span>Which tool for this job?</span></a></li></ul></div><div class=gr><p>Stage C · Render and deliver</p><ul><li><a href="../../course/c1-names/" class="" data-p="Automatic file names" data-s="Course"><span>Automatic file names</span></a></li><li><a href="../../course/c2-batch-render/" class="" data-p="Batch render: every shot at once" data-s="Course"><span>Batch render: every shot at once</span></a></li><li><a href="../../course/c3-project-and-team/" class="" data-p="Share a project with a team" data-s="Course"><span>Share a project with a team</span></a></li><li><a href="../../course/c4-capstone/" class="" data-p="A full project, start to finish" data-s="Course"><span>A full project, start to finish</span></a></li></ul></div><div class=gr><p>Stage D · Work faster</p><ul><li><a href="../../course/d1-working-fast/" class="" data-p="Hotkeys and pie menus" data-s="Course"><span>Hotkeys and pie menus</span></a></li><li><a href="../../course/d2-beyond-the-viewport/" class="" data-p="Takes in other editors" data-s="Course"><span>Takes in other editors</span></a></li><li><a href="../../course/d3-ai-assistant/" class="" data-p="Use an AI assistant with Takes" data-s="Course"><span>Use an AI assistant with Takes</span></a></li></ul></div></details><details data-sec="Guides"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.500h14V21H5z"/><g class="bl"><path d="M8.500 8.500h7M8.500 12.500h7M8.500 16.500h4"/></g></svg><span>Guides</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><p>Working with Takes</p><ul><li><a href="../../workflows/switch_takes/" class="" data-p="Switch Between Takes" data-s="Guides"><span>Switch Between Takes</span></a></li><li><a href="../../workflows/keep_an_objects_own_animation/" class="" data-p="Keep an Object&#x27;s Own Animation" data-s="Guides"><span>Keep an Object&#x27;s Own Animation</span></a></li><li><a href="../../workflows/lock_a_value/" class="" data-p="Lock a Value" data-s="Guides"><span>Lock a Value</span></a></li><li><a href="../../workflows/show_one_camera/" class="" data-p="Show One Camera at a Time" data-s="Guides"><span>Show One Camera at a Time</span></a></li></ul></div><div class=gr><p>Looks &amp; Variants</p><ul><li><a href="../../workflows/material_variants/" class="" data-p="Make Material Variants" data-s="Guides"><span>Make Material Variants</span></a></li><li><a href="../../workflows/animation_variants/" class="" data-p="Make Animation Variants" data-s="Guides"><span>Make Animation Variants</span></a></li><li><a href="../../workflows/tag_and_filter/" class="" data-p="Tag &amp; Filter Takes" data-s="Guides"><span>Tag &amp; Filter Takes</span></a></li></ul></div><div class=gr><p>Rendering</p><ul><li><a href="../../workflows/batch_rendering/" class="" data-p="Batch Render Your Takes" data-s="Guides"><span>Batch Render Your Takes</span></a></li><li><a href="../../workflows/name_output_files/" class="" data-p="Name Your Output Files" data-s="Guides"><span>Name Your Output Files</span></a></li><li><a href="../../workflows/use_render_presets/" class="" data-p="Use Render Presets" data-s="Guides"><span>Use Render Presets</span></a></li></ul></div><div class=gr><p>Getting Around</p><ul><li><a href="../../workflows/bookmark_a_property/" class="" data-p="Bookmark a Property" data-s="Guides"><span>Bookmark a Property</span></a></li></ul></div><div class=gr><p>Project &amp; Recovery</p><ul><li><a href="../../workflows/set_up_a_project_for_a_team/" class="" data-p="Set Up a Project for a Team" data-s="Guides"><span>Set Up a Project for a Team</span></a></li><li><a href="../../workflows/recover_take_organisation/" class="" data-p="Recover Your Take Organisation" data-s="Guides"><span>Recover Your Take Organisation</span></a></li></ul></div></details><details data-sec="How it works"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.500v15h6M6 10h6"/><g class="bl"><rect x="12" y="7.5" width="8" height="5"/><rect x="12" y="16" width="8" height="5"/></g></svg><span>How it works</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><ul><li><a href="../takes/" class="" data-p="The Takes System" data-s="How it works"><span>The Takes System</span></a></li><li><a href="../vl_versions/" class="" data-p="Takes &amp; the Review Loop" data-s="How it works"><span>Takes &amp; the Review Loop</span></a></li><li><a href="./" class="" data-p="The Cascade" data-s="How it works"><span>The Cascade</span></a></li><li><a href="../value_order/" class="" data-p="The Value Order" data-s="How it works"><span>The Value Order</span></a></li><li><a href="../actions/" class="" data-p="Actions, Managed and Pinned" data-s="How it works"><span>Actions, Managed and Pinned</span></a></li><li><a href="../rest_state/" class="" data-p="Rest State" data-s="How it works"><span>Rest State</span></a></li><li><a href="../diff_state/" class="" data-p="Diff State" data-s="How it works"><span>Diff State</span></a></li><li><a href="../modes/" class="" data-p="The Modes" data-s="How it works"><span>The Modes</span></a></li><li><a href="../which_tool/" class="" data-p="Which Tool for the Job" data-s="How it works"><span>Which Tool for the Job</span></a></li><li><a href="../../comparisons/" class="" data-p="Takes vs Other Tools" data-s="How it works"><span>Takes vs Other Tools</span></a></li></ul></div></details><details data-sec="Look it up"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><g class="bl"><path d="M15.5 15.5L21 21"/></g></svg><span>Look it up</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><p>Panels</p><ul><li><a href="../../interface/navigation_panel/" class="" data-p="Navigation Panel" data-s="Look it up"><span>Navigation Panel</span></a></li><li><a href="../../interface/inspector_panel/" class="" data-p="Inspector Panel" data-s="Look it up"><span>Inspector Panel</span></a></li><li><a href="../../interface/context_properties/" class="" data-p="Context Properties" data-s="Look it up"><span>Context Properties</span></a></li><li><a href="../../interface/variant_tree/" class="" data-p="Variant Tree" data-s="Look it up"><span>Variant Tree</span></a></li><li><a href="../globals/" class="" data-p="Globals Panel" data-s="Look it up"><span>Globals Panel</span></a></li><li><a href="../../interface/hotkeys/" class="" data-p="Keyboard Shortcuts" data-s="Look it up"><span>Keyboard Shortcuts</span></a></li></ul></div><div class=gr><p>Features</p><ul><li><a href="../variant_switch/" class="" data-p="Variant Switch" data-s="Look it up"><span>Variant Switch</span></a></li><li><a href="../render_presets/" class="" data-p="Render Presets" data-s="Look it up"><span>Render Presets</span></a></li><li><a href="../tags/" class="" data-p="Tag Library" data-s="Look it up"><span>Tag Library</span></a></li><li><a href="../rules/" class="" data-p="Rules" data-s="Look it up"><span>Rules</span></a></li><li><a href="../smart_output/" class="" data-p="Smart Output" data-s="Look it up"><span>Smart Output</span></a></li><li><a href="../custom_tokens/" class="" data-p="Custom Tokens" data-s="Look it up"><span>Custom Tokens</span></a></li><li><a href="../batch_render/" class="" data-p="Batch Render" data-s="Look it up"><span>Batch Render</span></a></li><li><a href="../pie_menus/" class="" data-p="Pie Menus" data-s="Look it up"><span>Pie Menus</span></a></li><li><a href="../bookmarks/" class="" data-p="Bookmarks" data-s="Look it up"><span>Bookmarks</span></a></li><li><a href="../vl_preview/" class="" data-p="View Layer Preview" data-s="Look it up"><span>View Layer Preview</span></a></li><li><a href="../viewport_sync/" class="" data-p="Viewport Sync" data-s="Look it up"><span>Viewport Sync</span></a></li><li><a href="../still_mode/" class="" data-p="Still Mode" data-s="Look it up"><span>Still Mode</span></a></li><li><a href="../value_lock/" class="" data-p="Value Lock" data-s="Look it up"><span>Value Lock</span></a></li><li><a href="../multi_cam/" class="" data-p="Multi-Cam" data-s="Look it up"><span>Multi-Cam</span></a></li><li><a href="../sequencer/" class="" data-p="Video Sequencer" data-s="Look it up"><span>Video Sequencer</span></a></li><li><a href="../process_monitor/" class="" data-p="Process Monitor" data-s="Look it up"><span>Process Monitor</span></a></li><li><a href="../external_files/" class="" data-p="External Files" data-s="Look it up"><span>External Files</span></a></li><li><a href="../ai_assistant/" class="" data-p="AI Assistant" data-s="Look it up"><span>AI Assistant</span></a></li><li><a href="../prompts/" class="" data-p="Prompts" data-s="Look it up"><span>Prompts</span></a></li></ul></div><div class=gr><p>Preferences</p><ul><li><a href="../../preferences/" class="" data-p="Overview" data-s="Look it up"><span>Overview</span></a></li><li><a href="../../preferences/workflow/" class="" data-p="Workflow" data-s="Look it up"><span>Workflow</span></a></li><li><a href="../../preferences/ui/" class="" data-p="Interface" data-s="Look it up"><span>Interface</span></a></li><li><a href="../../preferences/data/" class="" data-p="Data" data-s="Look it up"><span>Data</span></a></li><li><a href="../../preferences/debug/" class="" data-p="Developer" data-s="Look it up"><span>Developer</span></a></li><li><a href="../../preferences/advanced/" class="" data-p="Advanced" data-s="Look it up"><span>Advanced</span></a></li></ul></div></details><details data-sec="Help"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><g class="bl"><path d="M9.500 9.700a2.600 2.600 0 1 1 3.900 2.200c-1 .6-1.400 1-1.400 2M12 16.700v.1"/></g></svg><span>Help</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><ul><li><a href="../../troubleshooting/" class="" data-p="Troubleshooting" data-s="Help"><span>Troubleshooting</span></a></li><li><a href="../../faq/" class="" data-p="FAQ" data-s="Help"><span>FAQ</span></a></li></ul></div></details><details data-sec="What&#x27;s new"><summary><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.500h14V21H5z"/><g class="bl"><path d="M12 7.500v4M10 9.500h4M8.500 14h7M8.500 17h5"/></g></svg><span>What&#x27;s new</span><svg class="ch" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 4.500L6 8l3.500-3.500"/></svg></summary><div class=gr><ul><li><a href="../../whats_new/" class="" data-p="What’s New" data-s="What&#x27;s new"><span>What’s New</span></a></li><li><a href="../../changelog/" class="" data-p="Changelog" data-s="What&#x27;s new"><span>Changelog</span></a></li><li><a href="../../changelog/dev/" class="" data-p="Changelog (Dev)" data-s="What&#x27;s new"><span>Changelog (Dev)</span></a></li><li><a href="../../roadmap/" class="" data-p="Feature Tracker" data-s="What&#x27;s new"><span>Feature Tracker</span></a></li></ul></div></details><div class="mm-z"><button type="button" role="switch" data-dunkel aria-checked="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="mond"><path d="M19.6 14.1A7.9 7.9 0 0 1 9.9 4.4a7.9 7.9 0 1 0 9.7 9.7z"/><path class="bl" d="M17.6 3.6v3.6M15.8 5.400h3.600"/></g><g class="sonne"><circle cx="12" cy="12" r="4.2"/><path class="bl" d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.800 5.200l-1.600 1.600M6.800 17.200l-1.600 1.600"/></g></svg>Dark mode</button><button type="button" role="switch" data-dk-ui aria-checked="true" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 4.500h17v15h-17z"/><path d="M3.500 8.500h17"/><g class="ui-d"><path class="bl" d="M12 8.500v11M15 11.500h2.500M15 14h2.500M15 16.500h2.500"/></g><path class="ui-v" fill="currentColor" stroke="none" d="M4.250 9.250h7v9.500h-7z"/></svg>Dark Blender UI</button><button type="button" data-hilfe aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="bl" cx="12" cy="4.6" r="1.9"/><path d="M4.5 8.8c2.4.9 4.9 1.3 7.5 1.3s5.1-.4 7.5-1.3M12 10.1v4.4M12 14.5l-3.2 7M12 14.5l3.2 7"/></svg>Accessibility</button></div><a class="bt mm-k" href="https://niwo.eu/">Get Takes <span class="pf" aria-hidden="true">→</span></a></div>
+<div class="rn mi"><div class="sa"><nav class="sc" aria-label="Docs"><button type="button" data-sch="Start here" data-sec="Start here" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v5.500h16V15"/><g class="bl"><path d="M12 3.500v12M7.500 11l4.500 4.500 4.500-4.500"/></g></svg><span>Start here</span></button><button type="button" data-sch="Course" data-sec="Course" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><g class="bl"><path d="M10 8.500l5.500 3.500-5.500 3.500z"/></g></svg><span>Course</span></button><button type="button" data-sch="Guides" data-sec="Guides" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.500h14V21H5z"/><g class="bl"><path d="M8.500 8.500h7M8.500 12.500h7M8.500 16.500h4"/></g></svg><span>Guides</span></button><button type="button" data-sch="How it works" data-sec="How it works" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.500v15h6M6 10h6"/><g class="bl"><rect x="12" y="7.5" width="8" height="5"/><rect x="12" y="16" width="8" height="5"/></g></svg><span>How it works</span></button><button type="button" data-sch="Look it up" data-sec="Look it up" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><g class="bl"><path d="M15.5 15.5L21 21"/></g></svg><span>Look it up</span></button><button type="button" data-sch="Help" data-sec="Help" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><g class="bl"><path d="M9.500 9.700a2.600 2.600 0 1 1 3.900 2.200c-1 .6-1.400 1-1.400 2M12 16.700v.1"/></g></svg><span>Help</span></button><button type="button" data-sch="What&#x27;s new" data-sec="What&#x27;s new" aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.500h14V21H5z"/><g class="bl"><path d="M12 7.500v4M10 9.500h4M8.500 14h7M8.500 17h5"/></g></svg><span>What&#x27;s new</span></button><a data-team hidden rel="nofollow" href="../../elements/"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/><g class="bl"><circle cx="17" cy="7" r="3.5"/><path d="M7 13.500l3.500 7h-7z"/></g></svg><span>Elements</span></a></nav></div><div class="po" hidden><button type="button" class="nd" data-nadel aria-pressed="false" aria-label="Keep open"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.500 3.500h7M9.500 3.500v6.500L6 14h12l-3.500-4V3.500"/><path class="bl" d="M12 14v7"/></svg></button><div class="li" data-sec="Start here" hidden><strong>Start here</strong><div class="lb"><div><div><ul><li><a href="../../getting_started/installation/" class="" data-p="Install Takes" data-s="Start here"><span>Install Takes</span></a></li><li><a href="../../getting_started/first_steps/" class="" data-p="The Six Levels" data-s="Start here"><span>The Six Levels</span></a></li><li><a href="../../getting_started/first_take/" class="" data-p="Your First Take" data-s="Start here"><span>Your First Take</span></a></li><li><a href="../../getting_started/first_batch_render/" class="" data-p="Your First Batch Render" data-s="Start here"><span>Your First Batch Render</span></a></li><li><a href="../../getting_started/getting_help/" class="" data-p="Getting Help" data-s="Start here"><span>Getting Help</span></a></li></ul></div></div></div></div><div class="li" data-sec="Course" hidden><strong>Course</strong><div class="lb"><div><div><ul><li><a href="../../course/" class="" data-p="Overview" data-s="Course"><span>Overview</span></a></li></ul></div><div><p>Stage A · Learn the basics</p><ul><li><a href="../../course/a1-why-takes/" class="" data-p="Why Takes exists" data-s="Course"><span>Why Takes exists</span></a></li><li><a href="../../course/a2-install-and-look-around/" class="" data-p="Install and look around" data-s="Course"><span>Install and look around</span></a></li><li><a href="../../course/a3-your-first-take/" class="" data-p="Your first take" data-s="Course"><span>Your first take</span></a></li><li><a href="../../course/a4-the-cascade/" class="" data-p="Set it once: the Cascade" data-s="Course"><span>Set it once: the Cascade</span></a></li><li><a href="../../course/a5-actions-slots-managed-pinned/" class="" data-p="Animation when you switch shots" data-s="Course"><span>Animation when you switch shots</span></a></li><li><a href="../../course/a6-frame-0-is-home/" class="" data-p="Modes that keep your scene steady" data-s="Course"><span>Modes that keep your scene steady</span></a></li><li><a href="../../course/a7-when-it-looks-wrong/" class="" data-p="When something looks wrong" data-s="Course"><span>When something looks wrong</span></a></li><li><a href="../../course/a8-getting-help/" class="" data-p="Getting help" data-s="Course"><span>Getting help</span></a></li></ul></div><div><p>Stage B · Set up cameras, lights and looks</p><ul><li><a href="../../course/b1-cameras-and-lighting/" class="" data-p="Cameras and lighting" data-s="Course"><span>Cameras and lighting</span></a></li><li><a href="../../course/b2-looks-swap-then-variants/" class="" data-p="Materials and finishes" data-s="Course"><span>Materials and finishes</span></a></li><li><a href="../../course/b3-animation-variants/" class="" data-p="Several animations in one file" data-s="Course"><span>Several animations in one file</span></a></li><li><a href="../../course/b4-presets/" class="" data-p="Render presets" data-s="Course"><span>Render presets</span></a></li><li><a href="../../course/b5-tags-and-rules/" class="" data-p="Tags and rules" data-s="Course"><span>Tags and rules</span></a></li><li><a href="../../course/b6-which-tool-for-this-job/" class="" data-p="Which tool for this job?" data-s="Course"><span>Which tool for this job?</span></a></li></ul></div><div><p>Stage C · Render and deliver</p><ul><li><a href="../../course/c1-names/" class="" data-p="Automatic file names" data-s="Course"><span>Automatic file names</span></a></li><li><a href="../../course/c2-batch-render/" class="" data-p="Batch render: every shot at once" data-s="Course"><span>Batch render: every shot at once</span></a></li><li><a href="../../course/c3-project-and-team/" class="" data-p="Share a project with a team" data-s="Course"><span>Share a project with a team</span></a></li><li><a href="../../course/c4-capstone/" class="" data-p="A full project, start to finish" data-s="Course"><span>A full project, start to finish</span></a></li></ul></div><div><p>Stage D · Work faster</p><ul><li><a href="../../course/d1-working-fast/" class="" data-p="Hotkeys and pie menus" data-s="Course"><span>Hotkeys and pie menus</span></a></li><li><a href="../../course/d2-beyond-the-viewport/" class="" data-p="Takes in other editors" data-s="Course"><span>Takes in other editors</span></a></li><li><a href="../../course/d3-ai-assistant/" class="" data-p="Use an AI assistant with Takes" data-s="Course"><span>Use an AI assistant with Takes</span></a></li></ul></div></div></div></div><div class="li" data-sec="Guides" hidden><strong>Guides</strong><div class="lb"><div><div><p>Working with Takes</p><ul><li><a href="../../workflows/switch_takes/" class="" data-p="Switch Between Takes" data-s="Guides"><span>Switch Between Takes</span></a></li><li><a href="../../workflows/keep_an_objects_own_animation/" class="" data-p="Keep an Object&#x27;s Own Animation" data-s="Guides"><span>Keep an Object&#x27;s Own Animation</span></a></li><li><a href="../../workflows/lock_a_value/" class="" data-p="Lock a Value" data-s="Guides"><span>Lock a Value</span></a></li><li><a href="../../workflows/show_one_camera/" class="" data-p="Show One Camera at a Time" data-s="Guides"><span>Show One Camera at a Time</span></a></li></ul></div><div><p>Looks &amp; Variants</p><ul><li><a href="../../workflows/material_variants/" class="" data-p="Make Material Variants" data-s="Guides"><span>Make Material Variants</span></a></li><li><a href="../../workflows/animation_variants/" class="" data-p="Make Animation Variants" data-s="Guides"><span>Make Animation Variants</span></a></li><li><a href="../../workflows/tag_and_filter/" class="" data-p="Tag &amp; Filter Takes" data-s="Guides"><span>Tag &amp; Filter Takes</span></a></li></ul></div><div><p>Rendering</p><ul><li><a href="../../workflows/batch_rendering/" class="" data-p="Batch Render Your Takes" data-s="Guides"><span>Batch Render Your Takes</span></a></li><li><a href="../../workflows/name_output_files/" class="" data-p="Name Your Output Files" data-s="Guides"><span>Name Your Output Files</span></a></li><li><a href="../../workflows/use_render_presets/" class="" data-p="Use Render Presets" data-s="Guides"><span>Use Render Presets</span></a></li></ul></div><div><p>Getting Around</p><ul><li><a href="../../workflows/bookmark_a_property/" class="" data-p="Bookmark a Property" data-s="Guides"><span>Bookmark a Property</span></a></li></ul></div><div><p>Project &amp; Recovery</p><ul><li><a href="../../workflows/set_up_a_project_for_a_team/" class="" data-p="Set Up a Project for a Team" data-s="Guides"><span>Set Up a Project for a Team</span></a></li><li><a href="../../workflows/recover_take_organisation/" class="" data-p="Recover Your Take Organisation" data-s="Guides"><span>Recover Your Take Organisation</span></a></li></ul></div></div></div></div><div class="li" data-sec="How it works" hidden><strong>How it works</strong><div class="lb"><div><div><ul><li><a href="../takes/" class="" data-p="The Takes System" data-s="How it works"><span>The Takes System</span></a></li><li><a href="../vl_versions/" class="" data-p="Takes &amp; the Review Loop" data-s="How it works"><span>Takes &amp; the Review Loop</span></a></li><li><a href="./" class="" data-p="The Cascade" data-s="How it works"><span>The Cascade</span></a></li><li><a href="../value_order/" class="" data-p="The Value Order" data-s="How it works"><span>The Value Order</span></a></li><li><a href="../actions/" class="" data-p="Actions, Managed and Pinned" data-s="How it works"><span>Actions, Managed and Pinned</span></a></li><li><a href="../rest_state/" class="" data-p="Rest State" data-s="How it works"><span>Rest State</span></a></li><li><a href="../diff_state/" class="" data-p="Diff State" data-s="How it works"><span>Diff State</span></a></li><li><a href="../modes/" class="" data-p="The Modes" data-s="How it works"><span>The Modes</span></a></li><li><a href="../which_tool/" class="" data-p="Which Tool for the Job" data-s="How it works"><span>Which Tool for the Job</span></a></li><li><a href="../../comparisons/" class="" data-p="Takes vs Other Tools" data-s="How it works"><span>Takes vs Other Tools</span></a></li></ul></div></div></div></div><div class="li" data-sec="Look it up" hidden><strong>Look it up</strong><div class="lb"><div><div><p>Panels</p><ul><li><a href="../../interface/navigation_panel/" class="" data-p="Navigation Panel" data-s="Look it up"><span>Navigation Panel</span></a></li><li><a href="../../interface/inspector_panel/" class="" data-p="Inspector Panel" data-s="Look it up"><span>Inspector Panel</span></a></li><li><a href="../../interface/context_properties/" class="" data-p="Context Properties" data-s="Look it up"><span>Context Properties</span></a></li><li><a href="../../interface/variant_tree/" class="" data-p="Variant Tree" data-s="Look it up"><span>Variant Tree</span></a></li><li><a href="../globals/" class="" data-p="Globals Panel" data-s="Look it up"><span>Globals Panel</span></a></li><li><a href="../../interface/hotkeys/" class="" data-p="Keyboard Shortcuts" data-s="Look it up"><span>Keyboard Shortcuts</span></a></li></ul></div><div><p>Features</p><ul><li><a href="../variant_switch/" class="" data-p="Variant Switch" data-s="Look it up"><span>Variant Switch</span></a></li><li><a href="../render_presets/" class="" data-p="Render Presets" data-s="Look it up"><span>Render Presets</span></a></li><li><a href="../tags/" class="" data-p="Tag Library" data-s="Look it up"><span>Tag Library</span></a></li><li><a href="../rules/" class="" data-p="Rules" data-s="Look it up"><span>Rules</span></a></li><li><a href="../smart_output/" class="" data-p="Smart Output" data-s="Look it up"><span>Smart Output</span></a></li><li><a href="../custom_tokens/" class="" data-p="Custom Tokens" data-s="Look it up"><span>Custom Tokens</span></a></li><li><a href="../batch_render/" class="" data-p="Batch Render" data-s="Look it up"><span>Batch Render</span></a></li><li><a href="../pie_menus/" class="" data-p="Pie Menus" data-s="Look it up"><span>Pie Menus</span></a></li><li><a href="../bookmarks/" class="" data-p="Bookmarks" data-s="Look it up"><span>Bookmarks</span></a></li><li><a href="../vl_preview/" class="" data-p="View Layer Preview" data-s="Look it up"><span>View Layer Preview</span></a></li><li><a href="../viewport_sync/" class="" data-p="Viewport Sync" data-s="Look it up"><span>Viewport Sync</span></a></li><li><a href="../still_mode/" class="" data-p="Still Mode" data-s="Look it up"><span>Still Mode</span></a></li><li><a href="../value_lock/" class="" data-p="Value Lock" data-s="Look it up"><span>Value Lock</span></a></li><li><a href="../multi_cam/" class="" data-p="Multi-Cam" data-s="Look it up"><span>Multi-Cam</span></a></li><li><a href="../sequencer/" class="" data-p="Video Sequencer" data-s="Look it up"><span>Video Sequencer</span></a></li><li><a href="../process_monitor/" class="" data-p="Process Monitor" data-s="Look it up"><span>Process Monitor</span></a></li><li><a href="../external_files/" class="" data-p="External Files" data-s="Look it up"><span>External Files</span></a></li><li><a href="../ai_assistant/" class="" data-p="AI Assistant" data-s="Look it up"><span>AI Assistant</span></a></li><li><a href="../prompts/" class="" data-p="Prompts" data-s="Look it up"><span>Prompts</span></a></li></ul></div><div><p>Preferences</p><ul><li><a href="../../preferences/" class="" data-p="Overview" data-s="Look it up"><span>Overview</span></a></li><li><a href="../../preferences/workflow/" class="" data-p="Workflow" data-s="Look it up"><span>Workflow</span></a></li><li><a href="../../preferences/ui/" class="" data-p="Interface" data-s="Look it up"><span>Interface</span></a></li><li><a href="../../preferences/data/" class="" data-p="Data" data-s="Look it up"><span>Data</span></a></li><li><a href="../../preferences/debug/" class="" data-p="Developer" data-s="Look it up"><span>Developer</span></a></li><li><a href="../../preferences/advanced/" class="" data-p="Advanced" data-s="Look it up"><span>Advanced</span></a></li></ul></div></div></div></div><div class="li" data-sec="Help" hidden><strong>Help</strong><div class="lb"><div><div><ul><li><a href="../../troubleshooting/" class="" data-p="Troubleshooting" data-s="Help"><span>Troubleshooting</span></a></li><li><a href="../../faq/" class="" data-p="FAQ" data-s="Help"><span>FAQ</span></a></li></ul></div></div></div></div><div class="li" data-sec="What&#x27;s new" hidden><strong>What&#x27;s new</strong><div class="lb"><div><div><ul><li><a href="../../whats_new/" class="" data-p="What’s New" data-s="What&#x27;s new"><span>What’s New</span></a></li><li><a href="../../changelog/" class="" data-p="Changelog" data-s="What&#x27;s new"><span>Changelog</span></a></li><li><a href="../../changelog/dev/" class="" data-p="Changelog (Dev)" data-s="What&#x27;s new"><span>Changelog (Dev)</span></a></li><li><a href="../../roadmap/" class="" data-p="Feature Tracker" data-s="What&#x27;s new"><span>Feature Tracker</span></a></li></ul></div></div></div></div></div><div class="fp" hidden><button type="button" class="nd" data-nadel aria-pressed="true" aria-label="Unpin"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.500 3.500h7M9.500 3.500v6.500L6 14h12l-3.500-4V3.500"/><path class="bl" d="M12 14v7"/></svg></button><div class="li" data-sec="Start here" hidden><strong>Start here</strong><div class="lb"><div><div><ul><li><a href="../../getting_started/installation/" class="" data-p="Install Takes" data-s="Start here"><span>Install Takes</span></a></li><li><a href="../../getting_started/first_steps/" class="" data-p="The Six Levels" data-s="Start here"><span>The Six Levels</span></a></li><li><a href="../../getting_started/first_take/" class="" data-p="Your First Take" data-s="Start here"><span>Your First Take</span></a></li><li><a href="../../getting_started/first_batch_render/" class="" data-p="Your First Batch Render" data-s="Start here"><span>Your First Batch Render</span></a></li><li><a href="../../getting_started/getting_help/" class="" data-p="Getting Help" data-s="Start here"><span>Getting Help</span></a></li></ul></div></div></div></div><div class="li" data-sec="Course" hidden><strong>Course</strong><div class="lb"><div><div><ul><li><a href="../../course/" class="" data-p="Overview" data-s="Course"><span>Overview</span></a></li></ul></div><div><p>Stage A · Learn the basics</p><ul><li><a href="../../course/a1-why-takes/" class="" data-p="Why Takes exists" data-s="Course"><span>Why Takes exists</span></a></li><li><a href="../../course/a2-install-and-look-around/" class="" data-p="Install and look around" data-s="Course"><span>Install and look around</span></a></li><li><a href="../../course/a3-your-first-take/" class="" data-p="Your first take" data-s="Course"><span>Your first take</span></a></li><li><a href="../../course/a4-the-cascade/" class="" data-p="Set it once: the Cascade" data-s="Course"><span>Set it once: the Cascade</span></a></li><li><a href="../../course/a5-actions-slots-managed-pinned/" class="" data-p="Animation when you switch shots" data-s="Course"><span>Animation when you switch shots</span></a></li><li><a href="../../course/a6-frame-0-is-home/" class="" data-p="Modes that keep your scene steady" data-s="Course"><span>Modes that keep your scene steady</span></a></li><li><a href="../../course/a7-when-it-looks-wrong/" class="" data-p="When something looks wrong" data-s="Course"><span>When something looks wrong</span></a></li><li><a href="../../course/a8-getting-help/" class="" data-p="Getting help" data-s="Course"><span>Getting help</span></a></li></ul></div><div><p>Stage B · Set up cameras, lights and looks</p><ul><li><a href="../../course/b1-cameras-and-lighting/" class="" data-p="Cameras and lighting" data-s="Course"><span>Cameras and lighting</span></a></li><li><a href="../../course/b2-looks-swap-then-variants/" class="" data-p="Materials and finishes" data-s="Course"><span>Materials and finishes</span></a></li><li><a href="../../course/b3-animation-variants/" class="" data-p="Several animations in one file" data-s="Course"><span>Several animations in one file</span></a></li><li><a href="../../course/b4-presets/" class="" data-p="Render presets" data-s="Course"><span>Render presets</span></a></li><li><a href="../../course/b5-tags-and-rules/" class="" data-p="Tags and rules" data-s="Course"><span>Tags and rules</span></a></li><li><a href="../../course/b6-which-tool-for-this-job/" class="" data-p="Which tool for this job?" data-s="Course"><span>Which tool for this job?</span></a></li></ul></div><div><p>Stage C · Render and deliver</p><ul><li><a href="../../course/c1-names/" class="" data-p="Automatic file names" data-s="Course"><span>Automatic file names</span></a></li><li><a href="../../course/c2-batch-render/" class="" data-p="Batch render: every shot at once" data-s="Course"><span>Batch render: every shot at once</span></a></li><li><a href="../../course/c3-project-and-team/" class="" data-p="Share a project with a team" data-s="Course"><span>Share a project with a team</span></a></li><li><a href="../../course/c4-capstone/" class="" data-p="A full project, start to finish" data-s="Course"><span>A full project, start to finish</span></a></li></ul></div><div><p>Stage D · Work faster</p><ul><li><a href="../../course/d1-working-fast/" class="" data-p="Hotkeys and pie menus" data-s="Course"><span>Hotkeys and pie menus</span></a></li><li><a href="../../course/d2-beyond-the-viewport/" class="" data-p="Takes in other editors" data-s="Course"><span>Takes in other editors</span></a></li><li><a href="../../course/d3-ai-assistant/" class="" data-p="Use an AI assistant with Takes" data-s="Course"><span>Use an AI assistant with Takes</span></a></li></ul></div></div></div></div><div class="li" data-sec="Guides" hidden><strong>Guides</strong><div class="lb"><div><div><p>Working with Takes</p><ul><li><a href="../../workflows/switch_takes/" class="" data-p="Switch Between Takes" data-s="Guides"><span>Switch Between Takes</span></a></li><li><a href="../../workflows/keep_an_objects_own_animation/" class="" data-p="Keep an Object&#x27;s Own Animation" data-s="Guides"><span>Keep an Object&#x27;s Own Animation</span></a></li><li><a href="../../workflows/lock_a_value/" class="" data-p="Lock a Value" data-s="Guides"><span>Lock a Value</span></a></li><li><a href="../../workflows/show_one_camera/" class="" data-p="Show One Camera at a Time" data-s="Guides"><span>Show One Camera at a Time</span></a></li></ul></div><div><p>Looks &amp; Variants</p><ul><li><a href="../../workflows/material_variants/" class="" data-p="Make Material Variants" data-s="Guides"><span>Make Material Variants</span></a></li><li><a href="../../workflows/animation_variants/" class="" data-p="Make Animation Variants" data-s="Guides"><span>Make Animation Variants</span></a></li><li><a href="../../workflows/tag_and_filter/" class="" data-p="Tag &amp; Filter Takes" data-s="Guides"><span>Tag &amp; Filter Takes</span></a></li></ul></div><div><p>Rendering</p><ul><li><a href="../../workflows/batch_rendering/" class="" data-p="Batch Render Your Takes" data-s="Guides"><span>Batch Render Your Takes</span></a></li><li><a href="../../workflows/name_output_files/" class="" data-p="Name Your Output Files" data-s="Guides"><span>Name Your Output Files</span></a></li><li><a href="../../workflows/use_render_presets/" class="" data-p="Use Render Presets" data-s="Guides"><span>Use Render Presets</span></a></li></ul></div><div><p>Getting Around</p><ul><li><a href="../../workflows/bookmark_a_property/" class="" data-p="Bookmark a Property" data-s="Guides"><span>Bookmark a Property</span></a></li></ul></div><div><p>Project &amp; Recovery</p><ul><li><a href="../../workflows/set_up_a_project_for_a_team/" class="" data-p="Set Up a Project for a Team" data-s="Guides"><span>Set Up a Project for a Team</span></a></li><li><a href="../../workflows/recover_take_organisation/" class="" data-p="Recover Your Take Organisation" data-s="Guides"><span>Recover Your Take Organisation</span></a></li></ul></div></div></div></div><div class="li" data-sec="How it works" hidden><strong>How it works</strong><div class="lb"><div><div><ul><li><a href="../takes/" class="" data-p="The Takes System" data-s="How it works"><span>The Takes System</span></a></li><li><a href="../vl_versions/" class="" data-p="Takes &amp; the Review Loop" data-s="How it works"><span>Takes &amp; the Review Loop</span></a></li><li><a href="./" class="" data-p="The Cascade" data-s="How it works"><span>The Cascade</span></a></li><li><a href="../value_order/" class="" data-p="The Value Order" data-s="How it works"><span>The Value Order</span></a></li><li><a href="../actions/" class="" data-p="Actions, Managed and Pinned" data-s="How it works"><span>Actions, Managed and Pinned</span></a></li><li><a href="../rest_state/" class="" data-p="Rest State" data-s="How it works"><span>Rest State</span></a></li><li><a href="../diff_state/" class="" data-p="Diff State" data-s="How it works"><span>Diff State</span></a></li><li><a href="../modes/" class="" data-p="The Modes" data-s="How it works"><span>The Modes</span></a></li><li><a href="../which_tool/" class="" data-p="Which Tool for the Job" data-s="How it works"><span>Which Tool for the Job</span></a></li><li><a href="../../comparisons/" class="" data-p="Takes vs Other Tools" data-s="How it works"><span>Takes vs Other Tools</span></a></li></ul></div></div></div></div><div class="li" data-sec="Look it up" hidden><strong>Look it up</strong><div class="lb"><div><div><p>Panels</p><ul><li><a href="../../interface/navigation_panel/" class="" data-p="Navigation Panel" data-s="Look it up"><span>Navigation Panel</span></a></li><li><a href="../../interface/inspector_panel/" class="" data-p="Inspector Panel" data-s="Look it up"><span>Inspector Panel</span></a></li><li><a href="../../interface/context_properties/" class="" data-p="Context Properties" data-s="Look it up"><span>Context Properties</span></a></li><li><a href="../../interface/variant_tree/" class="" data-p="Variant Tree" data-s="Look it up"><span>Variant Tree</span></a></li><li><a href="../globals/" class="" data-p="Globals Panel" data-s="Look it up"><span>Globals Panel</span></a></li><li><a href="../../interface/hotkeys/" class="" data-p="Keyboard Shortcuts" data-s="Look it up"><span>Keyboard Shortcuts</span></a></li></ul></div><div><p>Features</p><ul><li><a href="../variant_switch/" class="" data-p="Variant Switch" data-s="Look it up"><span>Variant Switch</span></a></li><li><a href="../render_presets/" class="" data-p="Render Presets" data-s="Look it up"><span>Render Presets</span></a></li><li><a href="../tags/" class="" data-p="Tag Library" data-s="Look it up"><span>Tag Library</span></a></li><li><a href="../rules/" class="" data-p="Rules" data-s="Look it up"><span>Rules</span></a></li><li><a href="../smart_output/" class="" data-p="Smart Output" data-s="Look it up"><span>Smart Output</span></a></li><li><a href="../custom_tokens/" class="" data-p="Custom Tokens" data-s="Look it up"><span>Custom Tokens</span></a></li><li><a href="../batch_render/" class="" data-p="Batch Render" data-s="Look it up"><span>Batch Render</span></a></li><li><a href="../pie_menus/" class="" data-p="Pie Menus" data-s="Look it up"><span>Pie Menus</span></a></li><li><a href="../bookmarks/" class="" data-p="Bookmarks" data-s="Look it up"><span>Bookmarks</span></a></li><li><a href="../vl_preview/" class="" data-p="View Layer Preview" data-s="Look it up"><span>View Layer Preview</span></a></li><li><a href="../viewport_sync/" class="" data-p="Viewport Sync" data-s="Look it up"><span>Viewport Sync</span></a></li><li><a href="../still_mode/" class="" data-p="Still Mode" data-s="Look it up"><span>Still Mode</span></a></li><li><a href="../value_lock/" class="" data-p="Value Lock" data-s="Look it up"><span>Value Lock</span></a></li><li><a href="../multi_cam/" class="" data-p="Multi-Cam" data-s="Look it up"><span>Multi-Cam</span></a></li><li><a href="../sequencer/" class="" data-p="Video Sequencer" data-s="Look it up"><span>Video Sequencer</span></a></li><li><a href="../process_monitor/" class="" data-p="Process Monitor" data-s="Look it up"><span>Process Monitor</span></a></li><li><a href="../external_files/" class="" data-p="External Files" data-s="Look it up"><span>External Files</span></a></li><li><a href="../ai_assistant/" class="" data-p="AI Assistant" data-s="Look it up"><span>AI Assistant</span></a></li><li><a href="../prompts/" class="" data-p="Prompts" data-s="Look it up"><span>Prompts</span></a></li></ul></div><div><p>Preferences</p><ul><li><a href="../../preferences/" class="" data-p="Overview" data-s="Look it up"><span>Overview</span></a></li><li><a href="../../preferences/workflow/" class="" data-p="Workflow" data-s="Look it up"><span>Workflow</span></a></li><li><a href="../../preferences/ui/" class="" data-p="Interface" data-s="Look it up"><span>Interface</span></a></li><li><a href="../../preferences/data/" class="" data-p="Data" data-s="Look it up"><span>Data</span></a></li><li><a href="../../preferences/debug/" class="" data-p="Developer" data-s="Look it up"><span>Developer</span></a></li><li><a href="../../preferences/advanced/" class="" data-p="Advanced" data-s="Look it up"><span>Advanced</span></a></li></ul></div></div></div></div><div class="li" data-sec="Help" hidden><strong>Help</strong><div class="lb"><div><div><ul><li><a href="../../troubleshooting/" class="" data-p="Troubleshooting" data-s="Help"><span>Troubleshooting</span></a></li><li><a href="../../faq/" class="" data-p="FAQ" data-s="Help"><span>FAQ</span></a></li></ul></div></div></div></div><div class="li" data-sec="What&#x27;s new" hidden><strong>What&#x27;s new</strong><div class="lb"><div><div><ul><li><a href="../../whats_new/" class="" data-p="What’s New" data-s="What&#x27;s new"><span>What’s New</span></a></li><li><a href="../../changelog/" class="" data-p="Changelog" data-s="What&#x27;s new"><span>Changelog</span></a></li><li><a href="../../changelog/dev/" class="" data-p="Changelog (Dev)" data-s="What&#x27;s new"><span>Changelog (Dev)</span></a></li><li><a href="../../roadmap/" class="" data-p="Feature Tracker" data-s="What&#x27;s new"><span>Feature Tracker</span></a></li></ul></div></div></div></div></div><main>
+
+<article class="ar"><div class="ar-t md-content__inner" data-md-component="content"><p class="kr"><a href="../..">Takes</a> / <button type="button" data-krs>How it works</button></p><div class="md-typeset"><h1 id="cascade-system">Cascade System<a class="headerlink" href="#cascade-system" title="Permanent link">&para;</a></h1>
+<p>The cascade gives every shot a non-destructive scene state. It decides which camera, world, action, compositor and presets a take uses.</p>
+<p>You set a value on any level. Deeper levels win over higher ones.</p>
+<pre class="mermaid"><code>graph LR
+    Global[Global] --&gt; SceneGrp[Scene Group]
+    SceneGrp --&gt; Scene[Scene]
+    Scene --&gt; LayerGroup[View Layer Group]
+    LayerGroup --&gt; Layer[View Layer]
+    Layer --&gt; Take[Take]
+
+    style Take stroke:#1359de,stroke-width:3px</code></pre>
+<p>The arrows show who contains whom. Winning runs the other way: a Take beats everything above it.</p>
+<h2 id="override-tiers"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="8" height="5"/><path d="M7 8.500v5h3M14 18.500v2.500"/><g class="nb"><rect x="10" y="11" width="8" height="5"/><path d="M14 16v3h3"/></g></svg>
+</span> Override Tiers<a class="headerlink" href="#override-tiers" title="Permanent link">&para;</a></h2>
+<p>Six levels, from widest to narrowest.</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Covers</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Global</strong></td>
+<td>Everything</td>
+<td>Default camera and world</td>
+</tr>
+<tr>
+<td><strong>Scene Group</strong></td>
+<td>Every scene in the group</td>
+<td>Shared exterior lighting</td>
+</tr>
+<tr>
+<td><strong>Scene</strong></td>
+<td>Every View Layer in the scene</td>
+<td>Scene compositor</td>
+</tr>
+<tr>
+<td><strong>View Layer Group</strong></td>
+<td>Every View Layer in the group</td>
+<td>Shared camera angle</td>
+</tr>
+<tr>
+<td><strong>View Layer</strong></td>
+<td>One View Layer</td>
+<td>Per-shot camera, action, world</td>
+</tr>
+<tr>
+<td><strong>Take</strong></td>
+<td>One saved review round</td>
+<td>Tweaks between review rounds</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Which properties cascade</summary>
+<p>Two resolvers run side by side over the same six tiers.</p>
+<p><strong>Single-value properties.</strong> Each gets its own icon on every tree row.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Resolves to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Camera</strong></td>
+<td>The camera object used for rendering.</td>
+</tr>
+<tr>
+<td><strong>World</strong></td>
+<td>The world environment.</td>
+</tr>
+<tr>
+<td><strong>Compositor</strong></td>
+<td>The node tree that drives compositing.</td>
+</tr>
+<tr>
+<td><strong>Action</strong></td>
+<td>The action pushed onto managed objects on this View Layer.</td>
+</tr>
+<tr>
+<td><strong>Output Rule</strong></td>
+<td>The automation rule driving the five output preset slots.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Preset slots and rules.</strong> Each cascades on its own, so a Scene-level Render
+preset can win while a View Layer Color Management preset overrides it.</p>
+<table>
+<thead>
+<tr>
+<th>Slot / rule</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Render preset</strong></td>
+<td>Engine, samples, resolution.</td>
+</tr>
+<tr>
+<td><strong>Output preset</strong></td>
+<td>Container, dimensions, frame range.</td>
+</tr>
+<tr>
+<td><strong>File Output preset</strong></td>
+<td>Format, colour depth, compression, Smart Output paths.</td>
+</tr>
+<tr>
+<td><strong>View Layer preset</strong></td>
+<td>Active passes, light groups, holdouts.</td>
+</tr>
+<tr>
+<td><strong>Color Management preset</strong></td>
+<td>View transform, look, exposure.</td>
+</tr>
+<tr>
+<td><strong>Camera preset</strong></td>
+<td>Focal length, sensor, depth of field.</td>
+</tr>
+<tr>
+<td><strong>World preset</strong></td>
+<td>Background, strength, mist.</td>
+</tr>
+<tr>
+<td><strong>Camera Rule</strong></td>
+<td>Tag-based automatic camera choice.</td>
+</tr>
+<tr>
+<td><strong>World Rule</strong></td>
+<td>Tag-based automatic world choice.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2 id="setting-overrides"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.200-4.800L16 4.400l3.600 3.600L8.800 18.800z"/><g class="nb"><path d="M13.500 7l3.500 3.500"/></g></svg>
+</span> Setting Overrides<a class="headerlink" href="#setting-overrides" title="Permanent link">&para;</a></h2>
+<p>Click a cascade icon on any tree row. Set a value to override, or clear it to inherit again.</p>
+<p>A <strong>bright</strong> icon means the value is set here. A <strong>dimmed</strong> icon means it came from above.</p>
+<p>The Context Properties panel shows every override for the active View Layer in one place.</p>
+<details class="tip">
+<summary>Modifier clicks on a cascade icon</summary>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Click</td>
+<td>Open the quick list and pick a value.</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-shift">Shift</kbd></span> + click</td>
+<td>Open the full popover, with <strong>+</strong>, rename and inherited value.</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-alt">Alt</kbd></span> + click</td>
+<td>Clear the override at this tier.</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-alt">Alt</kbd></span> + click</td>
+<td>Clear this tier <strong>and</strong> every tier below it.</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-alt">Alt</kbd></span> + click</td>
+<td>Delete the datablock — see <a href="#deleting-assigned-data">Deleting Assigned Data</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>Hover any icon to see which tier the current value came from.
+Datablock pickers follow the same rules. Full list on
+<a href="../../interface/hotkeys/">Keyboard Shortcuts</a>.</p>
+</details>
+<h3 id="creating-datablocks-per-tier"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><g class="nb"><path d="M12 8v8M8 12h8"/></g></svg>
+</span> Creating Datablocks per Tier<a class="headerlink" href="#creating-datablocks-per-tier" title="Permanent link">&para;</a></h3>
+<p>The Action, World, Camera and Compositor popovers each have a <strong>+</strong> button.</p>
+<p>It makes a new datablock, names it from your <a href="../smart_output/">Smart Output</a> template, protects it from cleanup, and assigns it here — in one click.</p>
+<p>For an Action, the <strong>+</strong> first opens a list of names. See <a href="#pick-the-actions-name">Pick the Action's Name</a>.</p>
+<details class="info">
+<summary>Which tiers offer a + button</summary>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Creates and assigns to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>New Action</strong></td>
+<td>A new Action on the <strong>Global</strong>, <strong>Scene Group</strong>, <strong>View Layer Group</strong>, <strong>Scene</strong>, <strong>View Layer</strong> or <strong>Take</strong> tier.</td>
+</tr>
+<tr>
+<td><strong>New Global World</strong></td>
+<td>A new World on the <strong>Global</strong> tier.</td>
+</tr>
+<tr>
+<td><strong>New World</strong></td>
+<td>A new World on a <strong>Scene Group</strong>, <strong>View Layer Group</strong>, or <strong>Take</strong>.</td>
+</tr>
+<tr>
+<td><strong>New World</strong></td>
+<td>A new World on the <strong>Scene</strong> tier.</td>
+</tr>
+<tr>
+<td><strong>New World</strong></td>
+<td>A new World on the <strong>View Layer</strong> tier.</td>
+</tr>
+<tr>
+<td><strong>New Global Camera</strong></td>
+<td>A new Camera on the <strong>Global</strong> tier.</td>
+</tr>
+<tr>
+<td><strong>New Camera</strong></td>
+<td>A new Camera on a <strong>Scene Group</strong> or <strong>View Layer Group</strong>.</td>
+</tr>
+<tr>
+<td><strong>New Camera</strong></td>
+<td>A new Camera on the <strong>Scene</strong> tier.</td>
+</tr>
+<tr>
+<td><strong>New Camera</strong></td>
+<td>A new Camera on the <strong>View Layer</strong> tier.</td>
+</tr>
+<tr>
+<td><strong>New Global Compositor</strong></td>
+<td>A new compositor node tree on the <strong>Global</strong> tier.</td>
+</tr>
+<tr>
+<td><strong>New Compositor</strong></td>
+<td>A new node tree on a <strong>Scene Group</strong>, <strong>View Layer Group</strong>, or <strong>Take</strong>.</td>
+</tr>
+<tr>
+<td><strong>New Compositor</strong></td>
+<td>A new node tree on the <strong>Scene</strong> tier.</td>
+</tr>
+<tr>
+<td><strong>New Compositor</strong></td>
+<td>A new node tree on the <strong>View Layer</strong> tier.</td>
+</tr>
+<tr>
+<td><strong>New Rest Action</strong></td>
+<td>A new Action set as the <strong>Rest Action</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>New Rest Action</strong> sits on the Rest State popover, not on a cascade tier. The
+Rest Action is what <em>unkeyed</em> properties fall back to. Creating one here gives
+you an empty action to pose into as your neutral baseline.</p>
+</details>
+<h3 id="pick-the-actions-name"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.200-4.800L16 4.400l3.600 3.600L8.800 18.800z"/><g class="nb"><path d="M13.500 7l3.500 3.500"/></g></svg>
+</span> Pick the Action's Name<a class="headerlink" href="#pick-the-actions-name" title="Permanent link">&para;</a></h3>
+<p><strong>New Action</strong> opens a list of names for the new action. Click a name to create the action and assign it to the row.</p>
+<p>You find the list in two places:</p>
+<ul>
+<li>Click a row's action icon in the Takes tree, then point at <strong>New Action</strong>.</li>
+<li><span class="keys"><kbd class="key-shift">Shift</kbd></span> + click the action icon, then click the <strong>+</strong> in the popover.</li>
+</ul>
+<p>The action is named after the row you clicked, not after the active View Layer.</p>
+<details class="info" open="open">
+<summary>The lines in the list</summary>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your standard (filled dot)</td>
+<td>Always first. Pick it in <a href="../../preferences/workflow/#action-name-patterns">Action Name Patterns</a>.</td>
+</tr>
+<tr>
+<td>The tier's template</td>
+<td>The tier's own <a href="../../preferences/workflow/#action-templates">Action Template</a>.</td>
+</tr>
+<tr>
+<td>Your name patterns</td>
+<td>One line per pattern you keep in Preferences.</td>
+</tr>
+<tr>
+<td><strong>Custom Name…</strong></td>
+<td>Opens a small box with a name field, already filled in. Type a name, then click <strong>Create</strong> or <strong>Cancel</strong>.</td>
+</tr>
+<tr>
+<td><strong>Edit Name Patterns…</strong></td>
+<td>Opens <em>Preferences ▸ Workflow ▸ Syntax</em> with <strong>Action Name Patterns</strong> open.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="info">
+<summary>Greyed lines</summary>
+<p>A greyed line cannot name this row. Point at it to see why. Example:
+a pattern with <code>{take}</code> on a View Layer row.</p>
+<p>If your standard cannot name the row, the tier's template moves to the top
+and gets the filled dot instead.</p>
+</details>
+<h3 id="renaming-without-breaking-anything"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.200-4.800L16 4.400l3.600 3.600L8.800 18.800z"/><g class="nb"><path d="M13.500 7l3.500 3.500"/></g></svg>
+</span> Renaming Without Breaking Anything<a class="headerlink" href="#renaming-without-breaking-anything" title="Permanent link">&para;</a></h3>
+<p>Assignments are stored by name. Renaming in Blender's own UI would orphan them.</p>
+<p>So rename it with Takes: click the cascade icon on the level that holds it and pick <strong>Rename '&lt;name&gt;'</strong>. It renames the datablock <em>and</em> fixes every reference to it, everywhere, in one step. Many popovers also have a pencil button for this.</p>
+<h3 id="deleting-assigned-data"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7l1 14h10l1-14M4 7h16"/><g class="nb"><path d="M9 7V3.500h6V7M10.500 11v6M13.500 11v6"/></g></svg>
+</span> Deleting Assigned Data<a class="headerlink" href="#deleting-assigned-data" title="Permanent link">&para;</a></h3>
+<p><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-alt">Alt</kbd></span>-click any cascade icon to delete that datablock from the file.</p>
+<p>The three-key chord stops accidents. A dialog lists the full blast radius first.</p>
+<details class="warning">
+<summary>What the dialog tells you</summary>
+<p>It names every cascade slot the datablock is assigned to, how many users it has
+in the file, and whether fake-user protection will be overridden. For a camera
+it notes that only the object is deleted — the camera data stays.</p>
+<p>Confirming unassigns it everywhere, then deletes it.</p>
+</details>
+<h2 id="managing-the-cascade-action"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 20c0-4 2.800-6 6.500-6s6.500 2 6.500 6M16 14.300c3.200.2 5.500 2 5.500 5.700"/><g class="nb"><circle cx="9" cy="8" r="3.5"/><path d="M15.500 4.800a3.500 3.500 0 0 1 0 6.400"/></g></svg>
+</span> Managing the Cascade Action<a class="headerlink" href="#managing-the-cascade-action" title="Permanent link">&para;</a></h2>
+<p>The Action cascade is special. It does not just point at an action — it pushes that action onto every watched object on the View Layer.</p>
+<p>Three buttons keep it in sync.</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Re-apply Cascade Action</strong></td>
+<td>Puts the resolved action back on every watched object. Use it after hand-editing an object's animation. The <strong>Slot Names</strong> warning has it at the top, as <strong>Re-apply Cascade</strong>.</td>
+</tr>
+<tr>
+<td><strong>Pin Action</strong></td>
+<td>Remembers the object's current action as its own. Takes uses it when the cascade finds nothing to give. It is a fallback, not a block — to keep the cascade off an object for good, pin the object in the <a href="../../interface/inspector_panel/">Inspector</a>.</td>
+</tr>
+<tr>
+<td><strong>Push to Selected</strong></td>
+<td>Copies the value of the tier you press it on to every selected View Layer. Every cascade popover below Global has it, group and Take popovers too. Appears only during a multi-selection.</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Two more, from operator search only</summary>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Update Name</strong></td>
+<td>Renames the assigned cascade action to match the current naming template. Useful when names go stale after renaming a scene or View Layer.</td>
+</tr>
+<tr>
+<td><strong>Unlink Action</strong></td>
+<td>Clears the scene's Scene-tier action assignment. The action itself stays in the file. The popover's <span class="keys"><kbd class="key-alt">Alt</kbd></span>-click is the everyday route.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bulk tip.</strong> Select several View Layers, set the value once, then
+<strong>Push to Selected</strong> to fan it out. Handy for giving a batch of shots the same
+camera or world.</p>
+</details>
+<h2 id="parent-borrow"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v5.500h16V15"/><g class="nb"><path d="M12 3.500v12M7.500 11l4.500 4.500 4.500-4.500"/></g></svg>
+</span> Borrow a Parent's Action<a class="headerlink" href="#parent-borrow" title="Permanent link">&para;</a></h2>
+<p>A take can hold its own action while a tier above it holds another. Parent Borrow lets you reach that one from the row you are standing in.</p>
+<ol>
+<li>Open the take row's action popover.</li>
+<li>Click the chain icon on the parent's row.</li>
+<li>Adjust and key it. The parent's action is the live one now.</li>
+<li>Click the back-arrow icon on that row to let it go.</li>
+</ol>
+<p>Switching view layer ends the borrow, and so does turning on Rest State Mode. A file you open always starts with nothing borrowed.</p>
+<details class="info">
+<summary>Solo or Cascade</summary>
+<p>While a parent is borrowed, a <strong>View</strong> row appears in the popover. <strong>Solo</strong> shows that parent alone. <strong>Cascade</strong> shows it with the tiers above it still applying.
+The borrowing row wears a chain-link icon on its action button in the tree.</p>
+</details>
+<details class="info">
+<summary>What to know before you borrow</summary>
+<ul>
+<li>Each parent row lists the action of one tier above this row. A tier that holds no action has no row.</li>
+<li>You can borrow only on the take you are standing in. From another take the button is greyed out, and a click there asks you to switch to that take first.</li>
+<li>The row's own action is silenced and its assignment is locked until you release the parent or switch take.</li>
+<li>Only one parent is borrowed at a time. The other rows dim while one is borrowed.</li>
+</ul>
+</details>
+<h2 id="cross-scene-camera-linking"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.500h11.500v10H3z"/><g class="nb"><path d="M14.500 11l6-3v9l-6-3"/></g></svg>
+</span> Cross-Scene Camera Linking<a class="headerlink" href="#cross-scene-camera-linking" title="Permanent link">&para;</a></h2>
+<p>A camera set at <strong>Global</strong> or <strong>Scene Group</strong> must exist in every scene that tier covers.</p>
+<p>If it does not, those takes are quietly skipped. Picking still assigns — the gap is flagged afterwards, not blocked by a dialog.</p>
+<p>You will see it in three places: a red camera flag on the tree row, the <strong>Camera Links</strong> warning in the Navigation panel, and the camera picker itself.</p>
+<details class="info">
+<summary>Fixing it</summary>
+<p>All three run the same repair, which links the camera into the missing scenes.
+Nothing is duplicated — it stays one camera object.</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Where</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The chain icon</td>
+<td>A scene row in the Camera Links warning</td>
+<td>That one scene.</td>
+</tr>
+<tr>
+<td><strong>Link into all missing scenes</strong></td>
+<td>Footer of a camera's entry</td>
+<td>Every scene the tier covers. Scenes that already have it are skipped.</td>
+</tr>
+<tr>
+<td><strong>Link '&lt;camera&gt;' into this scene</strong></td>
+<td>The cascade camera picker</td>
+<td>The scene you are in.</td>
+</tr>
+</tbody>
+</table>
+<p>The warning clears once every covered scene can resolve the camera.</p>
+<p><strong>Three camera problems, three warnings.</strong> Camera Links means the camera exists
+but cannot reach some scenes. A <a href="#broken-assignments">broken assignment</a> means the
+camera is gone. <a href="#cascade-preset-drift">Drift</a> means the live one no longer matches the cascade.</p>
+</details>
+<h2 id="version-variants"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v4l6 5.500V21M9 18l3 3 3-3"/><g class="nb"><path d="M18 4v4l-6 5.500"/></g></svg>
+</span> Take Variants<a class="headerlink" href="#version-variants" title="Permanent link">&para;</a></h2>
+<p>A <a href="#override-tiers">take</a> can choose which <strong>variant</strong> of a product shows.</p>
+<p>This is the top tier of the <a href="../variant_switch/">Variant Switch</a> cascade, so it beats everything below.</p>
+<p>In the take row's <strong>Variant</strong> popover, click the variant to pin it. A product that no level has set lists all its variants. Click <strong>X</strong> to let the product inherit again. Both apply live if the take is active.</p>
+<h2 id="broken-assignments"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-45 12 12)"><path d="M8.500 8H6.500a4 4 0 0 0 0 8h2M15.500 8h2a4 4 0 0 1 0 8h-2"/></g><g class="nb"><path d="M6 6l12 12"/></g></svg>
+</span> Broken Assignments<a class="headerlink" href="#broken-assignments" title="Permanent link">&para;</a></h2>
+<p>An assignment <strong>breaks</strong> when the thing behind it is gone — deleted, or renamed outside the <a href="#renaming-without-breaking-anything">rename tool</a>.</p>
+<p>A warning in the Navigation panel lists every broken reference, and repairs them.</p>
+<details class="info">
+<summary>The repair buttons</summary>
+<ul>
+<li><strong>X</strong> empties the stale reference to that one datablock. A type row's
+  <strong>Empty all</strong> clears every broken reference of that type.</li>
+<li>The <strong>magnifier</strong> reopens that tier's popover so you can pick a replacement
+  instead of clearing.</li>
+<li><strong>Clear All</strong> empties every broken assignment in the file at once.</li>
+</ul>
+<p>Clearing only empties the stored reference — nothing is deleted. The warning
+goes away once everything resolves again.</p>
+</details>
+<h2 id="needed-rows"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><g class="nb"><path d="M12 10v5M12 17.500v.1"/></g></svg>
+</span> Camera or World Needed<a class="headerlink" href="#needed-rows" title="Permanent link">&para;</a></h2>
+<p>This is the other half of a broken assignment: nothing is assigned <em>anywhere</em>, and the scene has no camera or world to fall back on.</p>
+<p>The Navigation panel says so, in a warning row. Its <strong>▾</strong> menu fixes it on the spot. The camera row also has a <strong>+</strong> button.</p>
+<p>The world row is off by default. To see it, switch on <strong>Warn When No World</strong> under <em>Preferences ▸ Workflow ▸ Automations ▸ World</em>, with <a href="../../preferences/#show-advanced">Show Advanced</a> on.</p>
+<p>The camera row's menu has three ways to fix a missing camera.</p>
+<p><link rel="stylesheet" href="../../assets/ui/kit.css?v=a225dd25"><span class="tks-replica" data-tks-move="" data-search-exclude=""><span class="howto is-tour" data-howto="tour" data-tl="{&quot;moves&quot;:[[300,900],[3000,3600],[5700,6300]],&quot;points&quot;:[[900,1200,3000],[3600,3900,5700],[6300,6600,8400]],&quot;ends&quot;:[2700,5400,8100],&quot;dur&quot;:8400,&quot;targets&quot;:[&quot;tour-1&quot;,&quot;tour-2&quot;,&quot;tour-3&quot;],&quot;read&quot;:[600,240]}"><span class="wiki-view" role="img" aria-label="Resolve Missing Camera menu: One take"><span class="howto-view"><span class="ds-compare is-menu"><span class="ds-box"><span class="menu-block"><span class="el-label"><span class="text" data-t="Resolve Missing Camera" style="--ls:0.1129"></span></span><span class="el-separator" style="--factor:1"></span><span class="row"><span class="el-menu-item" data-node="tour-1"><span class="icon" data-icon="LOOP_BACK"></span><span class="text" data-t="Reapply Inherited Camera" style="--ls:0.1031"></span></span></span><span class="el-menu-item" data-node="tour-2"><span class="icon" data-icon="VIEWZOOM"></span><span class="text" data-t="Select Existing Camera..." style="--ls:0.1355"></span></span><span class="el-menu-item" data-node="tour-3"><span class="icon" data-icon="ADD"></span><span class="text" data-t="New Camera" style="--ls:-0.0725"></span></span></span></span></span><span class="tour-frame"></span><span class="ui-mark tour-mark" data-ui-mark="1">1</span><span class="ui-mark tour-mark" data-ui-mark="2">2</span><span class="ui-mark tour-mark" data-ui-mark="3">3</span><span class="pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 22"><path class="pointer-shape" d="M1 1V17L5 13.2L8 20.5L10.6 19.4L7.6 12.2H13Z"/></svg></span></span></span><span class="hbar"><button type="button" class="hb" data-act="back" aria-label="Previous step"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 5V19L7 12ZM5 5H7V19H5Z" fill="currentColor"/></svg></button><button type="button" class="hb" data-act="play" aria-label="Replay"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 5V19L19 12Z" fill="currentColor"/></svg></button><button type="button" class="hb" data-act="next" aria-label="Next step"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 5V19L17 12ZM17 5H19V19H17Z" fill="currentColor"/></svg></button></span></span></span><script src="../../assets/ui/player.js?v=fa4e5249"></script></p>
+<details class="ui-notes">
+<summary>What the numbers mean</summary>
+<ol>
+<li><strong>Reapply Inherited Camera</strong> puts back the camera it had. Greyed when there is none.</li>
+<li><strong>Select Existing Camera…</strong> opens the <em>Assign Camera</em> search. Your pick goes to the adopt tier.</li>
+<li><strong>New Camera</strong> creates one, assigns it and aligns it to your view. <strong>+</strong> does the same.</li>
+</ol>
+</details>
+<p>The world row's menu offers the same three for worlds: <strong>Reapply Inherited World</strong>, <strong>Select Existing World…</strong> and <strong>New World</strong>.</p>
+<details class="info">
+<summary>Which tier the chips write to</summary>
+<p>Not fixed. It follows the <strong>Adopt To</strong> setting for cameras and worlds under
+<em>Preferences ▸ Workflow ▸ Automations</em> (see <a href="../globals/">Globals</a>). A studio that manages everything on the Scene tier
+and one that works per View Layer both get a button that lands in the right place.</p>
+<p>When the row appears because a camera was <em>removed</em> rather than never assigned,
+it also names what was removed, so you can put the same one back.</p>
+</details>
+<h2 id="cascade-preset-drift"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="7" height="16"/><rect x="13.5" y="4" width="7" height="16"/><g class="nb"><path d="M5.500 9h3M15.500 9h3M5.500 13h3M15.500 13h3"/></g></svg>
+</span> Cascade &amp; Preset Drift<a class="headerlink" href="#cascade-preset-drift" title="Permanent link">&para;</a></h2>
+<p><strong>Drift</strong> is the opposite problem. The assignment is fine, but the live value no longer matches it.</p>
+<p>By default, a camera, world or compositor you pick in Blender goes into the cascade at once. No drift row shows. Takes writes it on the Scene level, or on a deeper level that already sets one.</p>
+<p>A drift row shows when:</p>
+<ul>
+<li>You pick one in Blender and <strong>When Unassigned</strong> is set to <strong>Keep</strong>.</li>
+<li>You edit settings owned by a preset slot.</li>
+</ul>
+<p>It can also show when you remove a camera or world in Blender.</p>
+<p>Each mismatch gets a ✓ / ↩ pair. <strong>✓</strong> keeps your change and writes it into the cascade. <strong>↩</strong> throws it away and re-applies the cascade value.</p>
+<p>For a camera or world you picked, <strong>✓</strong> opens a menu. It asks which tier should keep the value.</p>
+<details class="tip">
+<summary>Which one to click</summary>
+<p><strong>✓</strong> when the change was deliberate and should stick to this shot.
+<strong>↩</strong> when it was an accidental edit in the wrong panel.</p>
+<p>Don't confuse drift with a preset's <em>dirty state</em>. Drift is about <em>which</em>
+preset or datablock is assigned. Dirty state is about edited values <em>inside</em>
+an assigned preset — see <a href="../render_presets/#dirty-state">Render Presets</a>.</p>
+</details>
+<h2 id="overflow-icon"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" class="nw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><g class="nb"><path stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01"/></g></svg>
+</span> Overflow Icon<a class="headerlink" href="#overflow-icon" title="Permanent link">&para;</a></h2>
+<p>On a narrow panel the row icons collapse behind one <strong>overflow</strong> dot.</p>
+<p>Click it to open the editor for a property.</p>
+<p><span class="keys"><kbd class="key-alt">Alt</kbd></span>-click an icon in the list to clear <strong>everything</strong> for that property at that tier — the value, its rule, and its preset slot together.</p>
+<p><span class="tks-replica" data-tks-move="" data-search-exclude=""><span class="howto is-tour" data-howto="tour" data-tl="{&quot;moves&quot;:[[300,900],[3000,3600],[5700,6300],[8400,9000]],&quot;points&quot;:[[900,1200,3000],[3600,3900,5700],[6300,6600,8400],[9000,9300,11100]],&quot;ends&quot;:[2700,5400,8100,10800],&quot;dur&quot;:11100,&quot;targets&quot;:[&quot;tour-1&quot;,&quot;tour-2&quot;,&quot;tour-3&quot;,&quot;tour-4&quot;],&quot;read&quot;:[600,240]}"><span class="wiki-view" role="img" aria-label="Cascade overrides pop-over: Example: Camera · Example: Camera"><span class="howto-view"><span class="ds-compare is-menu"><span class="ds-box"><span class="popover-block is-popup" style="--units-x:21.55"><span class="el-label" data-node="tour-1"><span class="icon" data-icon="RENDERLAYERS"></span><span class="text" data-t="View Layer: Detail" style="--ls:0.0519"></span></span><span class="split aligned has-factor" style="--factor:0.2553"><span class="column aligned"><span class="template_list join-right"><span class="el-list-row"><span class="row aligned align-left is-inactive"><span class="el-plain-button icon-only"><span class="icon" data-icon="TAG"></span></span><span class="el-label"><span class="text" data-t="Tag" style="--ls:0.0996"></span></span></span></span><span class="el-list-row"><span class="row aligned align-left is-inactive"><span class="el-plain-button icon-only"><span class="icon" data-icon="PREVIEW_RANGE"></span></span><span class="el-label"><span class="text" data-t="Still Mode" style="--ls:0.1991"></span></span></span></span><span class="el-list-row"><span class="row aligned align-left is-inactive"><span class="el-plain-button icon-only"><span class="icon" data-icon="UV_SYNC_SELECT"></span></span><span class="el-label"><span class="text" data-t="Variant" style="--ls:0.3022"></span></span></span></span><span class="el-list-row" data-node="tour-2"><span class="row aligned align-left"><span class="el-plain-button icon-only"><span class="icon" data-icon="ACTION"></span></span><span class="el-label"><span class="text" data-t="Action" style="--ls:0.4193"></span></span></span></span><span class="el-list-row"><span class="row aligned align-left is-inactive"><span class="el-plain-button icon-only"><span class="icon" data-icon="NODE_COMPOSITING"></span></span><span class="el-label"><span class="text" data-t="Compositor" style="--ls:0.3617"></span></span></span></span><span class="el-list-row"><span class="row aligned align-left is-inactive"><span class="el-plain-button icon-only" data-node="tour-4"><span class="icon" data-icon="WORLD"></span></span><span class="el-label"><span class="text" data-t="World" style="--ls:0.2673"></span></span></span></span><span class="el-list-row is-active"><span class="row aligned align-left"><span class="el-plain-button icon-only"><span class="icon" data-icon="CAMERA_DATA"></span></span><span class="el-label"><span class="text" data-t="Camera" style="--ls:-0.0132"></span></span></span></span><span class="el-list-row"><span class="row aligned align-left is-inactive"><span class="el-plain-button icon-only"><span class="icon" data-icon="SETTINGS"></span></span><span class="el-label"><span class="text" data-t="Output Rule" style="--ls:0.2492"></span></span></span></span><span class="el-list-row"><span class="row aligned align-left is-inactive"><span class="el-plain-button icon-only"><span class="icon" data-icon="DOCUMENTS"></span></span><span class="el-label"><span class="text" data-t="Prompt" style="--ls:0.3385"></span></span></span></span><span class="el-list-row"><span class="row aligned align-left"><span class="el-plain-button icon-only"><span class="icon" data-icon="RESTRICT_RENDER_OFF"></span></span><span class="el-label"><span class="text" data-t="Render" style="--ls:0.0293"></span></span></span></span><span class="list-strip"><span class="icon list-toggle" data-icon="DISCLOSURE_TRI_RIGHT"></span><span class="icon list-grip" data-icon="GRIP"></span></span></span></span><span class="column aligned"><span class="box"><span class="el-label" data-node="tour-3"><span class="icon" data-icon="RENDERLAYERS"></span><span class="text" data-t="Camera Override for &#x27;Detail&#x27;" style="--ls:0.0286"></span></span><span class="el-separator line" style="--factor:1"></span><span class="row aligned"><span class="el-text-field"><span class="icon" data-icon="CAMERA_DATA"></span><span class="text" data-t="Cam Close" style="--ls:0.0993"></span></span><span class="el-icon-toggle icon-only join-right"><span class="icon" data-icon="CON_CAMERASOLVER"></span></span><span class="el-push-button icon-only join-left join-right"><span class="icon" data-icon="GREASEPENCIL"></span></span><span class="row aligned has-units-x" style="--units-x:1"><span class="el-push-button icon-only join-left"><span class="icon" data-icon="UNLOCKED"></span></span></span></span><span class="el-separator" style="--factor:0.05"></span><span class="box"><span class="row aligned"><span class="w-held row align-right has-units-x" style="--least:4.9;--part:0.7101;--units-x:4.9"><span class="el-label"><span class="text" data-t="Preset" style="--ls:0.0582"></span></span><span class="el-label icon-only"><span class="icon" data-icon="CAMERA_DATA"></span></span></span><span class="w-share row aligned" style="--asked:10;--part:0.2899"><span class="w-share el-push-button" style="--asked:10"><span class="text" data-t="-" style="--ls:-0.1221"></span></span></span></span><span class="row aligned"><span class="w-held row align-right has-units-x" style="--least:4.9;--part:0.7101;--units-x:4.9"><span class="el-label"><span class="text" data-t="Locks" style="--ls:0.1146"></span></span><span class="el-label icon-only"><span class="icon" data-icon="BLANK1"></span></span></span><span class="w-share row aligned" style="--asked:11;--part:0.2899"><span class="w-share el-push-button join-right" style="--asked:10;--part:0.6667"><span class="text" data-t="-" style="--ls:-0.1221"></span></span><span class="w-held el-push-button icon-only join-left" style="--least:1;--part:0.3333"><span class="icon" data-icon="DOWNARROW_HLT"></span></span></span></span></span></span></span></span></span></span></span><span class="tour-frame"></span><span class="ui-mark tour-mark" data-ui-mark="1">1</span><span class="ui-mark tour-mark" data-ui-mark="2">2</span><span class="ui-mark tour-mark" data-ui-mark="3">3</span><span class="ui-mark tour-mark" data-ui-mark="4">4</span><span class="pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 22"><path class="pointer-shape" d="M1 1V17L5 13.2L8 20.5L10.6 19.4L7.6 12.2H13Z"/></svg></span></span></span><span class="hbar"><button type="button" class="hb" data-act="back" aria-label="Previous step"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 5V19L7 12ZM5 5H7V19H5Z" fill="currentColor"/></svg></button><button type="button" class="hb" data-act="play" aria-label="Replay"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 5V19L19 12Z" fill="currentColor"/></svg></button><button type="button" class="hb" data-act="next" aria-label="Next step"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 5V19L17 12ZM17 5H19V19H17Z" fill="currentColor"/></svg></button></span></span></span></p>
+<details class="ui-notes">
+<summary>What the numbers mean</summary>
+<ol>
+<li><strong>The title</strong> names the row you clicked.</li>
+<li><strong>The list</strong> holds the properties. A bright one is set at this tier.</li>
+<li><strong>The editor</strong> of the picked property stands on the right.</li>
+<li><strong>An icon in the list</strong> takes <span class="keys"><kbd class="key-alt">Alt</kbd></span>-click to clear everything for its property.</li>
+</ol>
+</details></div></div></article>
+<nav class="vz" aria-label="Previous and next page"><a href="../vl_versions/"><span class="pf zr">←</span><small>Previous</small><span class="vt">Takes & the Review Loop</span></a><a href="../value_order/"><small>Next</small><span class="vt">The Value Order</span><span class="pf">→</span></a></nav>
+</main><aside class="tf" hidden><button type="button" class="nd" data-nadelr aria-pressed="true" aria-label="Unpin"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.500 3.500h7M9.500 3.500v6.500L6 14h12l-3.500-4V3.500"/><path class="bl" d="M12 14v7"/></svg></button><div class="tl"><strong>On this page</strong><div class="lb"><a href="#override-tiers" data-anker="1">Override Tiers</a><a href="#setting-overrides" data-anker="1">Setting Overrides</a><a href="#managing-the-cascade-action" data-anker="1">Managing the Cascade Action</a><a href="#parent-borrow" data-anker="1">Borrow a Parent's Action</a><a href="#cross-scene-camera-linking" data-anker="1">Cross-Scene Camera Linking</a><a href="#version-variants" data-anker="1">Take Variants</a><a href="#broken-assignments" data-anker="1">Broken Assignments</a><a href="#needed-rows" data-anker="1">Camera or World Needed</a><a href="#cascade-preset-drift" data-anker="1">Cascade &amp; Preset Drift</a><a href="#overflow-icon" data-anker="1">Overflow Icon</a></div></div></aside><div class="sr"><div class="sc"><button type="button" data-tocr aria-expanded="false"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.500h14V21H5z"/><g class="bl"><path d="M8.500 8.500h7M8.500 12.500h7M8.500 16.500h4"/></g></svg><span>On this page</span></button></div></div><div class="tp" hidden><button type="button" class="nd" data-nadelr aria-pressed="false" aria-label="Keep open"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.500 3.500h7M9.500 3.500v6.500L6 14h12l-3.500-4V3.500"/><path class="bl" d="M12 14v7"/></svg></button><div class="tl"><strong>On this page</strong><div class="lb"><a href="#override-tiers" data-anker="1">Override Tiers</a><a href="#setting-overrides" data-anker="1">Setting Overrides</a><a href="#managing-the-cascade-action" data-anker="1">Managing the Cascade Action</a><a href="#parent-borrow" data-anker="1">Borrow a Parent's Action</a><a href="#cross-scene-camera-linking" data-anker="1">Cross-Scene Camera Linking</a><a href="#version-variants" data-anker="1">Take Variants</a><a href="#broken-assignments" data-anker="1">Broken Assignments</a><a href="#needed-rows" data-anker="1">Camera or World Needed</a><a href="#cascade-preset-drift" data-anker="1">Cascade &amp; Preset Drift</a><a href="#overflow-icon" data-anker="1">Overflow Icon</a></div></div></div></div><footer><div class="rn"><a href="https://niwo.eu/" class="lo" aria-label="NIWO"><svg class="nlo" width="38" height="38" viewBox="2.2 2.2 241.6 241.6" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="lfg"><path class="lf bx" style="--w:6.2" d="M38 5.3H208A32.700 32.700 0 0 1 240.700 38V208A32.700 32.700 0 0 1 208 240.700H38A32.700 32.700 0 0 1 5.300 208V38A32.700 32.700 0 0 1 38 5.300Z"/><path class="lf ze" style="--w:6" d="M177.500 178.500 104.500 67.500Q101.500 63 96 63H79.500C71 63 62.300 72 62.300 80.500V163.500C62.300 172 71 181 79.500 181H96Q101.500 181 104.500 176.500L140.500 122"/><path class="lfk ze" d="M143.200 119.600L183.200 177.600Q179 186 172.200 181.800L137.600 128.500Z"/><path class="lf ze" style="--w:11.5" d="M177.500 66V178.500"/></g></svg></a><nav><a href="https://niwo.eu/contact/">Support</a><a href="https://niwo.eu/impresum/">Impressum</a><a href="https://niwo.eu/datenschutzerklaerung/">Datenschutz</a></nav><span class="ve">© 2027 NIWO</span></div></footer><div class="dk"><button type="button" data-hilfe aria-haspopup="dialog" aria-expanded="false" aria-label="Accessibility"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="bl" cx="12" cy="4.6" r="1.9"/><path d="M4.5 8.8c2.4.9 4.9 1.3 7.5 1.3s5.1-.4 7.5-1.3M12 10.1v4.4M12 14.5l-3.2 7M12 14.5l3.2 7"/></svg></button><button type="button" role="switch" data-dunkel aria-checked="false" aria-label="Dark mode"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="mond"><path d="M19.6 14.1A7.9 7.9 0 0 1 9.9 4.4a7.9 7.9 0 1 0 9.7 9.7z"/><path class="bl" d="M17.6 3.6v3.6M15.8 5.400h3.600"/></g><g class="sonne"><circle cx="12" cy="12" r="4.2"/><path class="bl" d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.800 5.200l-1.600 1.600M6.800 17.200l-1.600 1.600"/></g></svg></button><button type="button" role="switch" data-dk-ui aria-checked="true" aria-label="Dark Blender UI" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 4.500h17v15h-17z"/><path d="M3.500 8.500h17"/><g class="ui-d"><path class="bl" d="M12 8.500v11M15 11.500h2.500M15 14h2.500M15 16.500h2.500"/></g><path class="ui-v" fill="currentColor" stroke="none" d="M4.250 9.250h7v9.500h-7z"/></svg></button><button type="button" class="ho-b" data-hoch aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l7-7 7 7"/><path class="bl" d="M12 4.500V20"/></svg></button><button type="button" class="nur-h" data-tocr2 aria-label="On this page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><path class="bl" stroke-width="2.6" d="M3.500 6h.01M3.500 12h.01M3.500 18h.01"/></svg></button></div><div class="tipp" aria-hidden="true"></div><div class="hi-f" role="dialog" aria-label="Accessibility" hidden><button type="button" role="switch" aria-checked="true" data-haupt>Accessibility<i></i></button><button type="button" role="switch" aria-checked="false" data-sicht="gr">Larger text<i></i></button><button type="button" role="switch" aria-checked="false" data-sicht="kt">More contrast<i></i></button><button type="button" role="switch" aria-checked="false" data-sicht="ru">No animations<i></i></button><button type="button" role="switch" aria-checked="false" data-sicht="li">Buttons on the left<i></i></button></div></div>
+<script src="../../javascripts/niwo.js?v=a1b574b4"></script><i id="nw-da" hidden></i>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.path", "navigation.top", "navigation.indexes", "navigation.footer", "navigation.tracking", "navigation.tooltip", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/manual-target-mark.js?v=0f814f5a"></script>
+      
+        <script src="../../javascripts/roadmap-sort.js?v=7951b612"></script>
+      
+        <script src="../../javascripts/roadmap-tooltip.js?v=35e87aba"></script>
+      
+    
+  </body>
+</html>

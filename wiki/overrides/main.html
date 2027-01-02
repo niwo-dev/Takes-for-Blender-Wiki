@@ -1,0 +1,20 @@
+{#- The NIWO page frame. Its parts come from hooks/niwo_theme.py. Without that hook in mkdocs.yml the plain theme shows. -#}
+{% extends "base.html" %}
+{% block styles %}{{ super() }}{% if niwo is defined and niwo.hidden %}<meta name="robots" content="noindex">{% endif %}{% if niwo is defined %}<link rel="expect" href="#nw-da" blocking="render">{% endif %}{% endblock %}
+{% block header %}{% if niwo is defined %}
+<div data-echt="1" class="pg vF vC pT" data-dk="n" data-seite="{{ 'home' if page.is_homepage else 'text' }}" data-s="{{ niwo.section | e }}" data-p="{{ niwo.page | e }}">
+{#- Light or dark before the first paint: the reader's choice, else the system. Drawn panels start dark. #}
+<script>(function(w,b){var d=matchMedia('(prefers-color-scheme: dark)').matches,u=true;try{if(localStorage.nwdk)d=localStorage.nwdk==='y';u=localStorage.nwdu!=='n'}catch(e){}w.dataset.dk=d?'y':'n';w.dataset.du=u?'y':'n';b.setAttribute('data-md-color-scheme',d?'slate':'default');if(!u)b.setAttribute('data-ui-theme','light')})(document.currentScript.parentNode,document.body)</script>
+{{ niwo.header[0] }}<div class="su" data-md-component="header"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path class="bl" d="M15.5 15.5L21 21"/></svg>{% include "partials/search.html" %}</div><input type="text" data-suche hidden><div class="er" hidden></div>{{ niwo.header[1] }}
+<div class="mm" hidden>{{ niwo.menu }}</div>
+<div class="rn mi">{{ niwo.rail }}<main>
+{% if niwo.missing %}<article class="ar"><div class="ar-t md-content__inner"><div class="md-typeset"><h1>This page does not exist</h1><p>The address may be old or have a typing mistake. <strong>Search</strong> at the top, or go to the <a href="{{ '.' | url }}">start page</a>.</p></div></div></article>{% elif page.is_homepage %}<div class="ho hF">{{ niwo.home }}</div>{% else %}
+<article class="ar"><div class="ar-t md-content__inner" data-md-component="content"><p class="kr"><a href="{{ '.' | url }}">Takes</a>{% if niwo.section %} / <button type="button" data-krs>{{ niwo.section }}</button>{% endif %}</p><div class="md-typeset">{{ page.content }}</div></div></article>{% endif %}
+{% if not niwo.missing %}<nav class="vz" aria-label="Previous and next page">{% if page.previous_page %}<a href="{{ page.previous_page.url | url }}"><span class="pf zr">←</span><small>Previous</small><span class="vt">{{ page.previous_page.title }}</span></a>{% else %}<a style="visibility:hidden"></a>{% endif %}{% if page.next_page %}<a href="{{ page.next_page.url | url }}"><small>Next</small><span class="vt">{{ page.next_page.title }}</span><span class="pf">→</span></a>{% endif %}</nav>{% endif %}
+</main>{% if not niwo.missing and not page.is_homepage %}{{ niwo.toc }}{% endif %}</div>{{ niwo.footer }}</div>
+<script src="{{ niwo.script | url }}"></script><i id="nw-da" hidden></i>
+{% else %}{{ super() }}{% endif %}{% endblock %}
+{% block tabs %}{% if niwo is not defined %}{{ super() }}{% endif %}{% endblock %}
+{% block site_nav %}{% if niwo is not defined %}{{ super() }}{% endif %}{% endblock %}
+{% block container %}{% if niwo is not defined %}{{ super() }}{% endif %}{% endblock %}
+{% block footer %}{% if niwo is not defined %}{{ super() }}{% endif %}{% endblock %}
