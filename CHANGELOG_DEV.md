@@ -116,7 +116,7 @@ generators, CI. Page wording and content edits are not logged in either file.
    `dev/test_ui_macros.py`: 16 passed. `dev/wiki_gate.py` passes against the
    add-on's main of 2027-01-01.
 
-5. 🔴 **The NIWO page frame.** `hooks/niwo_theme.py` builds header, rail, pinned
+5. 🟢 **The NIWO page frame.** `hooks/niwo_theme.py` builds header, rail, pinned
    columns, home page and footer from the nav in `mkdocs.yml`;
    `docs/overrides/main.html` places them, `docs/stylesheets/niwo.css` and
    `docs/javascripts/niwo.js` give look and behaviour. Drawings, buttons and
@@ -138,12 +138,14 @@ generators, CI. Page wording and content edits are not logged in either file.
    `toc-popover.js`.
 
    The 404 page is drawn by `on_template_context` with full paths.
-6. 🔴 **Light and dark.** Without a choice the page follows
+   Confirmed by the owner on the live site 2027-01-02.
+6. 🟢 **Light and dark.** Without a choice the page follows
    `prefers-color-scheme`; a choice is kept in `localStorage` (`nwdk`, drawn
    panels `nwdu`). `assets/ui/kit.css` ties the panels to the page mode;
    `on_post_build` cuts that tie in the built file, so the generated source
-   stays as it is.
-7. 🔴 **Accessibility switches** in `niwo.js`, kept in `localStorage` (`nwsicht`).
+   stays as it is. Confirmed by the owner on the live site 2027-01-02.
+7. 🟢 **Accessibility switches** in `niwo.js`, kept in `localStorage` (`nwsicht`).
+   Confirmed by the owner on the live site 2027-01-02.
 8. 🟢 **Hidden Elements page** at `elements/`, generated from
    `hooks/niwo/elements.md`. Not in the menu, the search or the sitemap, and
    `noindex`. Its button appears only in a browser that has opened the page
@@ -162,8 +164,8 @@ generators, CI. Page wording and content edits are not logged in either file.
    `#roadmap` stay. Live proof 2027-01-02: title, heading and menu show the
    new name at the old address and anchor.
 2. 🔴 **Own icons** in headings, cards and on the tracker page.
-3. 🔴 **The band after the pop-up** goes away on a press outside it or Esc
-   (`dismiss()` in `manual-target-mark.js`).
+3. 🟢 **The band after the pop-up** goes away on a press outside it or Esc
+   (`dismiss()` in `manual-target-mark.js`). Confirmed by the owner on the live site 2027-01-02.
 4. 🔴 **Fixed versions.** `requirements.txt` pins MkDocs 1.6.1, Material 9.8.3,
    macros 1.5.0, pymdown-extensions 14.1 and Markdown 3.11.5. The workflow used
    to install the newest of each on every run, the nightly one included. MkDocs 2
