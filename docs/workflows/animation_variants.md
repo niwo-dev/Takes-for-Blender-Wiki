@@ -13,15 +13,17 @@ Animation variations in one file: when every animation needs its own View Layer 
 Create one View Layer per animation state:
 
 1. Open the Takes Tree.
-2. For each animation, click the **Scene** row, then **+** → **View Layer → New**.
+2. For each animation, click **+** → **View Layer → New**.
 3. Name them descriptively: "Spin", "Tilt", "Explode".
 
 {{ ui_howto('first-batch-layer') }}
 
 ### 2. Group Them
 1. Select the first View Layer.
-2. Click **+** → **View Layer Group**, or press ++ctrl+g++. Rename the group "Animations" with ++f2++.
-3. Move the other View Layers into this group with **{{ op('tks.global_retarget').bl_label }}** (++ctrl+t++).
+2. Click **+** → **View Layer Group**, or press ++ctrl+g++.
+3. Click the **New Group** row.
+4. Press ++f2++ and type "Animations".
+5. Move the other View Layers into this group with **{{ op('tks.global_retarget').bl_label }}** (++ctrl+t++).
 
 {{ ui_howto('layers-group') }}
 
@@ -37,9 +39,9 @@ Each animation usually needs its own angle:
 ## :material-animation: Animating
 
 ### 4. Animate Per View Layer
-1. Click "Spin" in the tree to switch to it.
+1. Click the marker at the left of the "Spin" row to switch to it.
 2. Animate your objects. The cascade gives this View Layer its own action, and your keyframes go into it.
-3. Switch to "Tilt". The objects snap back to their Rest State.
+3. Click the marker of the "Tilt" row. The objects snap back to their Rest State.
 4. Animate a different motion here.
 
 ??? tip "Rest State"
@@ -47,13 +49,16 @@ Each animation usually needs its own angle:
     an animated View Layer. It happens on its own — nothing to set up.
 
 ### 5. Render All Animations
-1. Enable **{{ op('tks.multiselect').bl_label }}** in the tree's statistics row. It puts a checkbox on every row.
-2. Tick all animation View Layers.
-3. Click the Render button.
+1. Click the render button beside the tree.
+2. Under **All Layers**, click **This Scene**.
+
+Every View Layer of the scene renders. You do not need to select anything first.
 
 {{ ui_howto('layers-render') }}
 
 Smart Output names each file after its View Layer.
+
+To leave one animation out, switch off the photo camera icon in its row. Then click **This Scene** under **Selected Layers** instead.
 
 ## :material-check-circle: Result
 

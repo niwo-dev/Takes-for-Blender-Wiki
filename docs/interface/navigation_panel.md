@@ -14,7 +14,7 @@ One row sits at the top. Its left side holds the modes. Its right side holds war
 
 The three-dots drop-down lists the modes that are not buttons{{ ui_mark(1) }}. A button switches its mode on or off{{ ui_mark(2) }}. A red button appears when something needs your attention{{ ui_mark(3) }}. The panel drop-down names your panel; pick another one there{{ ui_mark(4) }}.
 
-{{ ui_view('top-strip-fresh-warnings', marks=['TKS_MT_EditorModes', 'tks.value_lock_toggle', 'TKS_MT_EditorWarnings', 'Context']) }}
+{{ ui_view('top-strip-warnings-closed', marks=['TKS_MT_EditorModes', 'tks.value_lock_toggle', 'TKS_MT_EditorWarnings', 'Context']) }}
 
 ??? info "The mode buttons"
     | Control | Description |
@@ -24,7 +24,7 @@ The three-dots drop-down lists the modes that are not buttons{{ ui_mark(1) }}. A
     | **Value Lock** (padlock) | Protects the scene's unkeyed values while you work — see [Value Lock](../features/value_lock.md). Mutually exclusive with Autokey. |
     | **Autokey** | Toggles Blender's auto-keying across all scenes at once. Blender 5.2 ships *Only Insert Available* enabled, which makes auto-keying silently skip channels that were never keyed — the state every fresh take starts in. Takes offers to manage that preference for you: enabling Autokey turns it off, disabling Autokey restores it. You are asked once — see [Autokey Is Being Blocked](#autokey-is-being-blocked). |
     | **Timeline Mode** | Chooses what the timeline drives. Click it to switch it on or off. ++shift++ + click picks the mode. ++alt++ + click opens the settings behind it. **Frame Sync** keeps every take on the same frame. **Scene Follow** lets the window move with your mouse between a sequencer and a viewport — see [Sequencer](../features/sequencer.md). **Viewport Preview** plays the shot under the playhead in the 3D viewport — see [Viewport Preview](../features/sequencer.md#viewport-preview). Only Frame Sync is greyed out while Still Mode is on: the two pull the playhead in opposite directions. |
-    | **Variant Live** (sync arrows) | Shows the [variant](../features/variant_switch.md) state you are editing live in the viewport. Switching it off restores what the take assigns. ++alt++ + click arms it *and* opens the Variants list. It is a **mode**, listed beside the mode it excludes: arming Live switches Autokey off, and arming Autokey switches Live off. Greyed out when the file has no products. |
+    | **Variant Live** (sync arrows) | Shows the [variant](../features/variant_switch.md) state you are editing live in the viewport. Switching it off restores what the take assigns. ++alt++ + click arms it *and* opens the Variants list. It is a **mode**, listed beside the mode it excludes: arming Live switches Autokey off, and Autokey stays greyed until you switch Live off. Greyed out when the file has no products. |
     | **Diff State** (bounding box) | Colours objects by the state they are in — keyed, or drifted from their rest baseline. Click it to switch it on or off. ++shift++ + click picks the state: **Take State**, **Drift State** or **All** — see [Diff State](../features/diff_state.md). It only looks at the scene, so nothing else ever holds it off. |
 
     A mode switched back on comes back in the kind you last picked. Change that, or pick which modes are buttons, under *Preferences ▸ Interface ▸ Overlay ▸ Mode Row*. A mode that is on also shows as a button. Every mode is in the [Mode Pie](../features/pie_menus.md#mode-pie) too.
@@ -69,12 +69,12 @@ Choose **Window ▸ New Takes Window** to open the Takes panels in a window of t
 
 ## :material-file-tree: The Takes Tree
 
-One list for your whole project. Five tiers live in the tree.
+One list for your whole project. Six tiers live in the tree.
 
-The sixth, **Global**, is an implicit root you edit from the [Globals](../features/globals.md) panel.
+The top one, **Global**, is the first row of the tree. Set its values with the icons on that row.
 
 ```
-🌐 Global                       ← edited in the Globals panel
+🌐 Global                       ← first row of the tree
 └─ 📁 Scene Group
    └─ 🎬 Scene
       └─ 📂 View Layer Group
@@ -100,7 +100,7 @@ Here the **Animation** set is on, picked in the tree title{{ ui_mark(1) }}. Each
     - **Camera** — Camera assignment
     - **Automation Rule** — Output tag/rule
     - **Prompts** — Assigned prompt
-    - **Render** — Render preset
+    - **Render** — Render on or off for this row
 
 Double-click a row's icon to fold or unfold that row. Double-clicking the name still renames it.
 
@@ -135,14 +135,13 @@ The **funnel** icon in the tree's side column filters the tree by tag.
 
 Click it to open **{{ op('tks.tag_filter_popover').bl_label }}**, then pick a tag. Only rows carrying it stay — and a Scene stays visible when any of its View Layers matches.
 
-At the top of the popover, under **Action**, the **Same as Active View Layer** toggle keeps only the rows that share the active View Layer's action.
+In the popover, under **Action**, the **Same as Active View Layer** toggle keeps only the rows that share the active View Layer's action.
 
 ??? info "Details"
     The popover lists only tags that are actually assigned somewhere, plus a
-    **-- Show All --** row that clears the filter. The funnel stays highlighted
-    while any filter is active, so you can see why rows are missing.
+    **-- Show All --** row that clears the filter.
 
-    A filter button in the tree's stats row, **{{ op('tks.clear_tree_filters').bl_label }}**, switches every tree filter off at once. The same button clears a list's own search.
+    While a filter is on, a lit filter button shows in the tree's stats row, so you can see why rows are missing. It is **{{ op('tks.clear_tree_filters').bl_label }}**: it switches every tree filter off at once. The same button clears a list's own search.
 
     Filtering the *tree* is generous: a parent survives when a child matches.
     Filtering a *render* by tag is strict — the render menu's **Select Tag** scope
@@ -152,7 +151,7 @@ At the top of the popover, under **Action**, the **Same as Active View Layer** t
 
 The **up** and **down** arrows in the column right of the tree move the highlighted row one step.
 
-++shift++ + click an arrow to move **every ticked row** at once. The highlight leads the move, then settles back on the ticked rows, so your selection stays with them.
+To move ticked rows, highlight one of them and ++shift++ + click an arrow. The ticked rows of the same kind under the same parent move together. Groups move one at a time. The highlight leads the move, then settles back on the ticked rows, so your selection stays with them.
 
 ### :material-checkbox-marked-outline: Ticked Rows { #row-ticks }
 
@@ -167,7 +166,7 @@ Ticked rows are what these actions work on, instead of the highlighted row alone
 - Group, ungroup, and paste of View Layer settings.
 
 ??? info "Mixed ticks and skipped rows"
-    With different kinds of rows ticked, ++ctrl+g++ or ++alt+g++ opens a small dialog: **Several kinds of rows are ticked. Pick what to group.** It lists Scenes, Scene Groups, View Layers and View Layer Groups. View Layers are offered per scene, or as one group per scene.
+    With different kinds of rows ticked, ++ctrl+g++ or ++alt+g++ opens a small dialog that asks what to group (++ctrl+g++) or ungroup (++alt+g++). It lists Scenes, Scene Groups, View Layers and View Layer Groups. View Layers are offered per scene, or as one group per scene.
 
     Paste, **Push to Selected** and **Push Tag to Selected** use only ticks that count: the list is in multi-select and no type filter hides the row. Their last message ends with how many ticked rows they skipped, for example "Skipped 3 ticked rows that are hidden."
 
@@ -189,9 +188,9 @@ The **Tree** page of the preferences lists the sets, one per row{{ ui_mark(1) }}
 
 {{ ui_view('prefs-ui-tree', 700, marks=[('Animation', 'Tree'), ('hidden', 'Animation'), 'Drop-down']) }}
 
-Pick the set in the drop-down in the tree title. Each entry shows how many icons it has. **No Set** turns sets off.
+To change the set, open the drop-down in the tree title and pick one, e.g. **Lighting**. Each entry shows how many icons it has. **No Set** turns sets off.
 
-![tree title with the All and Used switches and the icon set drop-down](../assets/shots/interface_navigation-panel_display.png)
+{{ ui_howto('tree-icon-set') }}
 
 You can show the sets as buttons instead. Click the lit button to turn its set off. When the buttons do not fit, the drop-down comes back by itself.
 
@@ -287,14 +286,14 @@ Click the **✕** in the box's title to close it. Picking another warning replac
 A family is open in one place at a time: the 3D View sidebar, one Takes editor or one Takes window. Open it somewhere else and it moves there. While the panels are locked, and for a wrong naming token, it shows in every place.
 
 !!! warning "Panels greyed out?"
-    While Takes is waiting on a restore question, the whole panel locks — warning and mode buttons included. Answer the restore block and it unlocks. See [Snapshots & Recovery](../preferences/data.md#snapshots).
+    While Takes is waiting on a restore question, the panel locks. The mode buttons grey out, except **Diff State**. The red warning button still works and offers the **System** warnings, which hold the way out. Answer the restore block and the panel unlocks. See [Snapshots & Recovery](../preferences/data.md#snapshots).
 
 ??? info "Every family and the warnings inside it"
     | Family | Warning | Trigger | What it surfaces |
     |--------|---------|---------|------------------|
     | **Presets** | Preset Changes | One or more render-related presets are **dirty** (edited live, not saved). | Per-tier list of dirty preset types and Accept / Revert controls. |
     | **Presets** | Presets Follow the Value Order | You opened a file whose presets now resolve differently, because a rule on a nearer level beats a preset on a farther one. | A card that lists each take, slot, old and new preset, and where the answer comes from. **Got it** closes it. **List all takes** lists every take. |
-    | **Presets** | Missing Presets | One or more cascade preset references point to a JSON file that no longer exists. | Missing-preset list with file paths so you can re-import or re-create. |
+    | **Presets** | Missing Presets | One or more cascade preset references point to a JSON file that no longer exists. | The missing preset names and where they are used, each with a clear button and a preset picker. |
     | **Cascade** | Rest Drift | The Rest Action is drifting from the current values for one or more managed objects. | Rest-drift list with per-property snap controls. |
     | **Cascade** | Slot Names | A slot rename is pending — a slot's name no longer matches its template. | Slot-mismatch list with rename actions. |
     | **System** | Preview Renames | One or more View Layer preview thumbnails have a pending rename after a Scene / VL rename. | Pending-preview-rename list with apply / dismiss controls. |
@@ -338,11 +337,9 @@ Some rows may be listed as **Without a match**. Their scene or view layer is gon
 
 ### :material-folder-alert-outline: Output Path Faults { #output-path-faults }
 
-This **System** warning lists every Output path that would go to the wrong place or be refused. Each row has a **{{ op('tks.fix_output_fault').bl_label }}** button. **{{ op('tks.fix_output_faults').bl_label }}** repairs a scene or the whole file.
+This **System** warning lists every Output path that would go to the wrong place or be refused. Each row has a **{{ op('tks.fix_output_fault').bl_label }}** button. **Fix All** repairs one scene or the whole file.
 
 Each scene has its own box that you can fold. A fault row shows the old path and the new one, with a refresh-icon button (**{{ op('tks.fix_output_fault').bl_label }}**) and a pencil button (**{{ op('tks.edit_output_fault').bl_label }}**) to edit it by hand. The warning lists faults even while the **Output** tab is closed.
-
-**{{ op('tks.show_output_settings').bl_label }}** takes you to the scene with the fault. It opens the **Output** tab of the Properties editor, where the red fields are.
 
 ### Animation That Came With the File { #adopted }
 
@@ -423,7 +420,6 @@ Every switch that changes what this panel shows.
     | **Order** | The order of the icons in every tree row. Render always stays last |
     | **{{ pref('default_tree_line_strength').label }}** | How strong the plain tree lines and the divider read, in percent |
     | **Refresh Interval** | Seconds between auto-refresh reads |
-    | **Show Cache Version Warning** | Show details about the cache version mismatch between this file and the running add-on |
     | **Show Category** (Process Monitor) | Show category column |
     | **Show Category** (Debug Console) | Show category column (e.g. CORE) |
     | **Show Detail** | Show the reason or the state behind each step |

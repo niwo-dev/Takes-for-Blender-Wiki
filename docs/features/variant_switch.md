@@ -37,8 +37,10 @@ A State remembers one pool entry per Materials row. Picking a State applies all 
 
 1. Open the **Globals** panel. In the panel menu, choose **Globals → Variant**.
 2. Click **+** and choose **Add Product**, or press ++ctrl+n++.
-3. Expand the Materials row and drop a material into its empty pool slot.
-4. Add a State for each finish you need, such as "Gold".
+3. Click the collection icon on the Product row and pick its collection.
+4. Click the collection icon on the Materials row and pick its collection.
+5. Expand the Materials row and drop a material into its empty pool slot.
+6. Add a State for each finish you need, such as "Gold".
 
 {{ ui_howto('variants-product') }}
 
@@ -49,8 +51,8 @@ The tree's **+**, **−** and **▲ / ▼** buttons add, delete and reorder rows
     State named **default**, and one Materials row with an empty pool slot.
 
     Assign a material to the last empty slot and a fresh empty slot appears below
-    it, so the pool grows as you work. The material field is Blender's own, so
-    **New**, **Duplicate** and **Unlink** behave exactly as you expect.
+    it, so the pool grows as you work. The slot is a material search field. Pick
+    an existing material, or clear it with its **X**.
 
 ### :material-eye: Previewing Variants
 
@@ -64,14 +66,14 @@ The viewport only follows your picks while **Live** is on. With Live off, the ta
 
 **Live** is off until you switch it on. Turn it on and the viewport follows whatever State you pick.
 
-The switch is the **Variant Live** toggle in the Navigation panel header — see [Navigation Panel](../interface/navigation_panel.md).
+The switch is **Variant Live** in the **Modes** drop-down of the Navigation panel header. Pin it in Preferences to keep it as a button — see [Navigation Panel](../interface/navigation_panel.md).
 
 While Live is on, Takes turns **autokey off** and gives it back when you switch Live off. Switching Live off also puts the take's assigned look back.
 
 | On a Product row | What it means |
 | ------------------ | --------------- |
 | **LIVE** label | This is the Product the viewport is following. |
-| Dimmed box | Another Product. Click it to hand Live over to that one. |
+| Dimmed arrows icon | Another Product. Click it to hand Live over to that one. |
 | **Link** icon with a number | How many places in the Takes tree use this Product. No number means nothing uses it, so there is nothing to snap back to. |
 
 ### :material-folder-outline: Linking a Part to a Collection
@@ -99,11 +101,11 @@ Each Variant stores one pool position per Materials row. Switching applies those
 
 ## :material-content-duplicate: Duplicating a Product
 
-**{{ op('tks.vsw_duplicate_product').bl_label }}** copies a Product whole — every Part, every pool and every State.
+**{{ op('tks.vsw_duplicate_product').bl_label }}** copies every Part, pool and State of a Product, but no collection links. Link the new collections before you switch.
 
-To build a near-identical product, duplicate it and swap only the materials that differ.
+To build a near-identical product, duplicate it, link its collections and swap only the materials that differ.
 
-The copy follows [Blender's own duplicate naming](tags.md#duplicate-names), so `Chair` becomes `Chair.001`.
+The copy of `Chair` is named `Chair Copy`, the next one `Chair Copy 2`.
 
 ## :material-alert-decagram: Conflicts {: #conflicts }
 
@@ -114,15 +116,15 @@ Takes warns you *before* that happens, through the **Variants** [warning icon](.
 ??? info "The two kinds of conflict"
     | Conflict | What it means |
     |----------|---------------|
-    | **Collapse** | One object carries **two or more different materials from the same pool**. A switch has only one pool position to apply, so both slots end up on one material and the difference is lost. The warning names the object, the slot, the material being replaced and the one replacing it. |
-    | **Shared object** | One object is reachable from **two different Products**, through their root collections, Part collections or pool collections. Whichever Product switches last wins, so the result depends on the order you clicked in. |
+    | **Flattened Surfaces** | One object carries **two or more different materials from the same pool**. A switch has only one pool position to apply, so both slots end up on one material and the difference is lost. The warning names the object, the slot, the material being replaced and the one replacing it. |
+    | **Shared Objects** | One object is reachable from **two different Products**, through their root collections, Part collections or pool collections. Whichever Product switches last wins, so the result depends on the order you clicked in. |
 
     | Button | Where it sits | What it does |
     | -------- | --------------- | -------------- |
-    | **{{ op('tks.vsw_conflicts_rescan').bl_label }}** | Top right of the whole warning. | Re-scans every pool and Product. Use it after changing material slots outside the addon. |
-    | **{{ op('tks.vsw_reveal_pool').bl_label }}** | On each **Collapse** entry. | Selects the offending pool in the Variants tree, so you land on the exact pool that needs fixing. |
+    | **Rescan** | Under the explanation box. | Re-scans every pool and Product. Use it after changing material slots outside the addon. |
+    | **{{ op('tks.vsw_reveal_pool').bl_label }}** (magnifier icon) | On each **Flattened Surfaces** entry. | Selects the offending pool in the Variants tree, so you land on the exact pool that needs fixing. |
 
-    **Shared object** entries carry no button. Fix those by taking the object out of one of the two Products.
+    **Shared Objects** entries carry no button. Fix those by taking the object out of one of the two Products.
 
 ??? note "Detection is scoped, not a file sweep"
     Reach is worked out from the Product's own collections only — never a sweep
@@ -132,7 +134,7 @@ Takes warns you *before* that happens, through the **Variants** [warning icon](.
 
 Variants resolve through the [cascade](cascade.md), so a scene, a shot or a single take can each demand a different look.
 
-Click the **variant** icon on any tree row to pick a State for that tier. The same six tiers apply, and the deeper one wins.
+Click the three dots at the end of a tree row and pick a State under **Variant**. Once a row has its own variant, its variant icon shows on that row. The same six tiers apply, and the deeper one wins.
 
 ??? info "Set and clear, tier by tier"
     Every tier from Global to View Layer is set and cleared from its row's variant picker.
@@ -160,6 +162,6 @@ Click the **variant** icon on any tree row to pick a State for that tier. The sa
 
 ## :material-keyboard: Hotkeys
 
-With the Variant Tree focused, ++ctrl+n++ adds the right thing for your selection, and ++f2++ renames it.
+With the Variant Tree focused, ++ctrl+n++ adds the right thing for your selection. ++f2++ renames a Product, State or Part. Double-click the name of a Materials row to rename it.
 
 Full list: [Keyboard Shortcuts](../interface/hotkeys.md)

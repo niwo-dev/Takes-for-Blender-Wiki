@@ -4,7 +4,7 @@ icon: material/tag-multiple
 
 # Tag Library
 
-Tags are colour-coded labels. You attach them to Scenes, View Layers, Variants and Objects, and they show up in the tree.
+Tags are colour-coded labels. You attach them to Scenes, View Layers, their groups and Variants, and they show up in the tree.
 
 A tag on a *rule* also does work for you. One tag then applies a whole set of presets through the cascade — see [Rules](rules.md).
 
@@ -15,6 +15,8 @@ Open the menu at the top right of the Takes tab. Pick **Tags** under **Globals**
 ## :material-tag-multiple: Categories
 
 Every tag lives in one category. Five categories drive automation rules. The other six are plain labels.
+
+**Tags** shows the six label categories. The five rule categories are under *Globals > [Rules](rules.md)*.
 
 ??? info "All eleven categories"
     | Category | Type | Purpose |
@@ -33,7 +35,7 @@ Every tag lives in one category. Five categories drive automation rules. The oth
 
 ## :material-view-grid-outline: Panel Anatomy
 
-The panel is a tree of all your tags, grouped by category{{ ui_mark(1) }}.
+The panel is a tree of your label tags, grouped by category{{ ui_mark(1) }}.
 
 Use **+**{{ ui_mark(2) }} and **−**{{ ui_mark(3) }} to add or remove a tag, and **↑ / ↓**{{ ui_mark(4) }} to reorder one. The **Filter** box narrows the list by name.
 
@@ -41,10 +43,12 @@ Use **+**{{ ui_mark(2) }} and **−**{{ ui_mark(3) }} to add or remove a tag, an
 
 ??? info "The rest of the panel"
     - **Multiselect** (☐) turns on bulk editing, so one action hits every picked tag.
-    - **{{ op('tks.tag_retarget_group').bl_label }}** (track icon) moves a tag into
-      another group. Same as ++ctrl+t++.
+    - **{{ op('tks.global_retarget').bl_label }}** (in the arrow menu beside the
+      list, or ++ctrl+t++) moves a tag into another group.
     - **{{ op('tks.rename_tag_item').bl_label }}** (++f2++), **{{ op('tks.delete_tag_item').bl_label }}** (++del++ or ++x++) and **{{ op('tks.move_tag').bl_label }}** (↑ / ↓) act on the active tag or group. Renaming opens a small dialog, **{{ op('tks.tag_rename_popup').bl_label }}**.
-    - The **stats row** counts tags per category, like `3/5 Output | 2/2 Camera`. It lists only the categories that hold tags.
+    - The **stats row** shows how many groups and tags you have, one number per
+      category icon. With **Multiselect** on, it shows ticked/total. It lists only
+      the categories that hold tags.
     - Every category header carries a **chevron** that runs **Toggle Expand**. It
       folds or unfolds that category.
     - ++shift++-click a chevron to fold or unfold **every** category at once. Handy
@@ -54,11 +58,16 @@ Use **+**{{ ui_mark(2) }} and **−**{{ ui_mark(3) }} to add or remove a tag, an
 
 1. Pick a category in the tree.
 2. Click **+**, then **Tag**.
-3. Give it a name and a colour. A new tag starts grey; pick its colour on the swatch beside the tag.
+
+{{ ui_howto('tags-create') }}
+
+A new tag starts grey and is called **New Tag**. Double-click the name{{ ui_mark(1) }} to change it. Click the swatch{{ ui_mark(2) }} to pick a colour.
+
+{{ ui_view('globals-tags-named', 460, marks=['Interior', 'color']) }}
 
 The colour paints a strip on the tree row. Under [*Preferences ▸ Interface ▸ Tree*](../preferences/ui.md#list-design), **Tag Color** switches it off and **Tag Strip Width** sets its width.
 
-To file it away, tick the tags you want, then press **+** → **Group**. The group is built from what you picked. To move a tag later, select it and use **Retarget**.
+To file it away, turn on **Multiselect**, tick the tags you want, then press **+** → **Group**. The group is built from what you picked. To move a tag later, select it and use **Retarget**.
 
 ### Duplicate names
 
@@ -78,7 +87,7 @@ Names do not have to be unique, and nothing is rejected for colliding. A second 
 
 Once a category holds more than a handful of tags, bundle them into **Tag Groups** — collapsible folders inside the category.
 
-Select the tags you want and press ++ctrl+g++. A new group appears with them inside. Press ++f2++ on its header to rename it.
+Turn on **Multiselect**, tick the tags you want and press ++ctrl+g++. A new group appears with them inside. Press ++f2++ on its header to rename it.
 
 ??? info "Working with groups"
     - **Create** — turn on **Multiselect** to pick several tags, then press
@@ -90,9 +99,10 @@ Select the tags you want and press ++ctrl+g++. A new group appears with them ins
       **{{ op('tks.tag_group_rename').bl_label }}** dialog. Group names must stay
       unique within their category.
     - **Reorder** — **↑ / ↓** move the group up or down within its category.
-    - **Move tags between groups** — **{{ op('tks.tag_retarget_group').bl_label }}**
-      (track icon, or ++ctrl+t++) opens a dialog with a target-group dropdown. It
-      moves the active tag, or your whole multi-selection.
+    - **Move tags between groups** — **{{ op('tks.global_retarget').bl_label }}**
+      (arrow menu beside the list, or ++ctrl+t++) opens the
+      **{{ op('tks.tag_retarget_group').bl_label }}** dialog with a target-group
+      dropdown. It moves the active tag, or your whole multi-selection.
     - That dropdown always opens on **Select a Group**. It lists only destinations
       that would actually move something, so the group the tags already sit in is
       left out. **Ungrouped** appears whenever at least one tag is inside a group.
@@ -108,7 +118,7 @@ Select the tags you want and press ++ctrl+g++. A new group appears with them ins
 
 ### :material-checkbox-marked-outline: Selected checkbox { #tag-selected }
 
-With **Multiselect** on, a group header or tag row shows a checkbox (**Selected**). Tick it to include that row in bulk actions such as ++ctrl+g++ (group) and **{{ op('tks.tag_retarget_group').bl_label }}**. Untick it to leave the row out.
+With **Multiselect** on, a group header or tag row shows a checkbox (**Selected**). Tick it to include that row in bulk actions such as ++ctrl+g++ (group) and **{{ op('tks.global_retarget').bl_label }}**. Untick it to leave the row out.
 
 ## :material-link-variant: Assigning Tags
 
@@ -119,17 +129,18 @@ Pick a tag from the tag selector on the row you want to label.
     |--------|-----|
     | Scene / View Layer / View Layer Group / Scene Group | The data-scoped tag selector on that tree row. |
     | Variant State | The **Variant** tag selector on the State row. |
-    | Object or collection | Custom tags, from the per-object controls. |
-    | Cascade rule (automatic presets) | Pick a tag in *Globals > Rules* mode — see [Rules](rules.md). |
+    | Cascade rule (automatic presets) | On a tree row: three dots, then **Output Rule**, or the gear icon if the row shows one. See [Rules](rules.md). |
 
 ### :material-arrow-expand-all: Push Tag to Selected
 
-Turn on **Multiselect** (☐), select the Scenes or View Layers you want, then use **Push Tag to Selected**.
+1. Turn on **Multiselect** (☐).
+2. Tick the Scenes or View Layers you want.
+3. Click the tag icon on one of the ticked rows.
+4. Under **Batch Apply**, pick **-> All Selected: *tag name***.
 
 ??? tip "What it does"
-    It writes your tag to every selected item in the active list, and reports how
-    many it updated. Push an empty tag to clear the whole selection, so it doubles
-    as a bulk un-tag.
+    It writes your tag to every ticked item of the same kind as the row you clicked: Scenes or View Layers. It reports how many it updated. To
+    clear the tag of one row, ++alt++ + click its tag icon.
 
 ### :material-link-off: Unlinking a Rule's Preset
 
@@ -141,11 +152,11 @@ When a tag drives a rule, each preset field on it shows an **X** once a preset i
 
 ## :material-folder-cog: Smart Output
 
-Tag names feed two [Smart Output](smart_output.md) tokens.
+Tag names feed one [Smart Output](smart_output.md) token, and a tag rule can steer a second.
 
 ??? info "The two tokens"
     - `{variant_tag}` — the active variant's tag name.
-    - `{preset}` — the active render preset name, often resolved through a tag rule.
+    - `{preset}` — the name of the scene's render preset, not a tag name. A rule can choose that preset.
 
 ## :material-keyboard: Hotkeys
 

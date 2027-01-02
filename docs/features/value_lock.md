@@ -21,12 +21,14 @@ Everything keyframed or driven stays fully editable.
 
 | Control | Location | Description |
 |---------|----------|-------------|
-| **{{ op('tks.value_lock_toggle').bl_label }}** | Navigation header, between the **Still Mode** and **Autokey** buttons. | Engages the lock and captures the unkeyed values of **every object in the scene** as the baseline. That includes their materials, object data, shape keys, the world, and anything else holding a static value. You do not need to select anything. Click again to release. Shift+Click to choose **Hard** or **Soft**. |
+| **{{ op('tks.value_lock_toggle').bl_label }}** | Navigation header, between the **Rest State** and **Autokey** buttons. | Engages the lock and captures the unkeyed values of **every object in the scene** as the baseline. That includes their materials, object data, shape keys, the world, and anything else holding a static value. You do not need to select anything. Click again to release. Shift+Click to choose **Hard** or **Soft**. |
 
 ## :material-shield-check: What's locked — and what isn't
 
 - **Locked:** unkeyed, undriven values in the whole scene at lock time — object
   transforms, material and node values, light and world settings.
+- **Snaps back:** a change on the selected and active objects, and on the world.
+  A change on an unselected object stays.
 - **Free:** anything with keyframes or drivers. Animated channels are the point
   of the workflow; the lock never touches them.
 - **Opting out:** inserting a key on a locked channel takes it out of the lock's
@@ -58,9 +60,9 @@ In Soft mode, the change counts as a *temporary change*. It applies to the selec
 ??? info "Renders and saving"
 
     - Saving writes the originals into the file. Your temporary changes stay live in the session.
-    - Every render uses the originals and gives your temporary changes back afterwards. This covers **F12**, **Ctrl+F12**, **Render Active View Layer**, the Ctrl+Click layer render and the batch render.
+    - These renders use the originals and then give your temporary changes back: **F12**, **Ctrl+F12**, **Render Active View Layer**, the Ctrl+Click layer render and the batch render.
     - A Ctrl+Click render of another view layer brings you back to your own layer.
-    - Known limit: **Render > Render Image** in the top menu and **Alt+F12** still render the temporary changes.
+    - Known limit: **Render > Render Image**, **Render > Render Animation** and **Alt+F12** still render the temporary changes.
 
 ## :material-alert-outline: Temporary changes { #temporary-changes }
 
@@ -68,9 +70,11 @@ While temporary changes exist, a **Temporary Changes** warning shows how many. E
 
 Handle a change from the warning:
 
-1. Press **Keep** to add a key in the current view layer. The Rest State keeps the original value.
-2. Press **Let Go** to put the original back now.
-3. Press **Make Global** to make the current value the new original.
+1. Press the key icon (**Keep**) on its row to add a key in the current view layer. The Rest State keeps the original value.
+2. Press the back-arrow icon (**Let Go**) to put the original back now.
+3. Press the world icon (**Make Global**) to make the current value the new original.
+
+**Keep All**, **Make Global** and **Let All Go** above the rows act on all changes.
 
 ??? info "Settings"
 

@@ -55,7 +55,7 @@ So Takes keeps a safety copy on disk, refreshed as you work. If the storage goes
     | Button | What it does |
     | -------- | -------------- |
     | **{{ op('tks.restore_store_snapshot').bl_label }}** | Puts the organisation back from the most recent matching copy, and reports how many stores it recovered. If several copies match this file, the block says so first. |
-    | **{{ op('tks.dismiss_store_notice').bl_label }}** | You meant to lose it. Accepts the thinner state as intended, so the safety copy starts tracking that from now on. |
+    | **Keep Current State** | You meant to lose it. Accepts the thinner state as intended, so the safety copy starts tracking that from now on. |
 
     An AI assistant driving Takes gets the same two choices, and every other
     action refuses while the offer stands — for exactly the reason above.
@@ -87,7 +87,7 @@ A default preset is the one a file starts with when it has not picked one of its
 
 ## :material-broom: Tools
 
-The **Tools** sub-tab cleans a file of the add-on's data. **Clear Add-on Data (tks_*)** removes every Takes property from the file, so use it before you uninstall. **Clear All Custom Properties** and **Clear by Pattern...** do the same for custom properties. The **Property Scanner** lists the patterns it finds, and **Clear** removes the ones you select. All of these reach every kind of data in the file.
+The **Tools** sub-tab cleans a file of the add-on's data. To see it, switch on [Show Advanced](index.md#show-advanced) in the **≡** menu. **Clear Add-on Data (tks_*)** removes every Takes property from the file, so use it before you uninstall. **Clear All Custom Properties** and **Clear by Pattern...** do the same for custom properties. The **Property Scanner** lists the patterns it finds, and **Clear** removes the ones you select. All of these reach every kind of data in the file.
 
 ### :material-filter: Filter the Pattern List { #pattern-filter }
 
@@ -105,10 +105,8 @@ Where the add-on keeps its own settings.
 | Setting | What it does |
 |---------|--------------|
 | **Save Mode** | Which tier the settings file goes to: **Add-on**, **Project**, **Shared** or **Local**. |
-| **Configuration File** | Which settings file to load. One picker per tier. |
+| **File Name** | Which settings file to load, for **Project**, **Shared** and **Local**. **Add-on** always uses `user_preferences.json`. Shows with [Show Advanced](index.md#show-advanced) on. |
 | **Autosave Preferences** | On. Saves half a second after your last change, and at once when you save the file or quit. Only the settings you changed are written. |
-| **Auto-Restart Dead Processes** | On. Restarts a background render process if it crashes. |
-| **Auto-migrate on File Load** | On. Updates data saved by an older add-on version when you open the file. |
 
 When you change **Save Mode**, the folder or the file, the new place may already hold a settings file. A note then asks what to do. Your settings stay where they were until you answer.
 
@@ -122,7 +120,13 @@ When you change **Save Mode**, the folder or the file, the new place may already
 
 If the file there cannot be read, only the last two answers show.
 
-A settings file that cannot be read is kept unchanged as a dated backup, and a popup tells you once. A save swaps the whole file in at once, so a crash mid-save never leaves half a file. Nothing is saved automatically until you choose **Save Preferences** or **Load Preferences**.
+A settings file that cannot be read is kept unchanged as a dated backup, and a popup tells you once. A save swaps the whole file in at once, so a crash mid-save never leaves half a file.
+
+After a file could not be read, nothing is saved automatically. To start saving again:
+
+1. Untick **Autosave Preferences**.
+2. Press **Save** to start a fresh file, or **Load** to read the file again.
+3. Tick **Autosave Preferences** again.
 
 Settings files carry a format number. A file from a newer version loads as far as this version understands it, and a popup tells you. The settings it does not know stay in the file.
 

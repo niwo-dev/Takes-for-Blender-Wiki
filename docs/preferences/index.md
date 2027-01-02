@@ -67,7 +67,7 @@ The **{{ pref('prefs_search').label }}** field in the header row filters every s
 Tabs and sub-tabs with no match go dim too, so you see at a glance where a setting lives. Empty the field to bring everything back.
 
 ??? info "More detail"
-    The field is not saved. It starts empty each time you open Preferences.
+    Closing Preferences does not empty the field. It is not saved in your settings file.
 
 ## :material-star-outline: Show Advanced { #show-advanced }
 
@@ -100,16 +100,16 @@ Off (the default), each section opens and closes on its own. On, opening a secti
 
 Your settings live in a config file. *Save Mode* on [*Data > Add-on*](data.md#add-on) picks the folder.
 
-Buttons beside the **Config File** picker on that same sub-tab manage the file and its siblings.
+Choose **Project**, **Shared** or **Local** as *Save Mode*, and switch on [Show Advanced](#show-advanced). The buttons by **File Name** then manage the file.
 
 ??? info "Every configuration button"
     | Button | What it does |
     | -------- | -------------- |
-    | **{{ op('tks.new_preference_config').bl_label }}** | Asks for a filename, then writes a fresh config full of default values into the current *Save Mode* folder (Add-on, Project, Shared or Local) and switches to it. It refuses to overwrite an existing file. |
-    | **{{ op('tks.init_project_prefs').bl_label }}** | One-click project setup. It creates a **presets** folder beside your saved `.blend`, links it through the scene's World, switches *Save Mode* to Project, and writes your current settings there. Save the `.blend` first. |
-    | **{{ op('tks.open_config_folder').bl_label }}** | Opens the folder holding the active config file in your system file browser. |
+    | **{{ op('tks.new_preference_config').bl_label }}** | Asks for a filename, then writes a fresh config full of default values into the current *Save Mode* folder (Project, Shared or Local) and switches to it. It refuses to overwrite an existing file. |
+    | **Initialize Project Preferences** | One-click project setup. Save the `.blend` and set *Save Mode* to Project first. The button shows while the project has no settings file. It creates a **presets** folder beside the `.blend`, links it through the scene's World and writes your current settings there. |
+    | **{{ op('tks.open_config_folder').bl_label }}** | The folder button in the **Configuration Inspector**, which needs [Show Advanced](#show-advanced). It opens the folder of the active settings file. |
     | **{{ op('tks.duplicate_preference_config').bl_label }}** | Copies the active config to a new file, with an editable name pre-filled, then switches to the copy. It refuses to overwrite an existing file. |
-    | **{{ op('tks.delete_preference_config').bl_label }}** | Deletes the active config file after a confirmation, gated by the *Override Persistence* setting. It then switches to the next config in that folder, if there is one. |
+    | **{{ op('tks.delete_preference_config').bl_label }}** | Deletes the active config file after a confirmation, gated by the *Reset Preferences / Delete Settings File* setting. It then switches to the next config in that folder, if there is one. |
     | **{{ op('tks.rename_project_prefs_file').bl_label }}** | Renames the current project preferences file on disk, in Project save mode. |
 
     **Project preferences travel with the .blend.** Because the folder is linked
@@ -118,14 +118,14 @@ Buttons beside the **Config File** picker on that same sub-tab manage the file a
 
 ### :material-content-save: Manual Save / Load / Reset
 
-With *Autosave Preferences* on — the default — you never touch these. Switch autosave off and a three-button row takes over.
+With *Autosave Preferences* on — the default — you never touch these. The three buttons stay greyed until you switch autosave off.
 
 ??? info "What the three buttons do"
     | Button | What it does |
     | -------- | -------------- |
-    | **{{ op('tks.save_preferences').bl_label }}** | Writes the portable settings to the active config file. Machine-specific values, like folder paths and save mode, go to a separate file that shared configs never overwrite. |
-    | **{{ op('tks.load_preferences').bl_label }}** | Re-reads the active config file from disk and replaces your current settings. |
-    | **{{ op('tks.reset_preferences').bl_label }}** | Puts every saveable preference back to its default, after a confirmation gated by the *Override Persistence* setting. |
+    | **Save** | Writes the portable settings to the active config file. Machine-specific values, like folder paths and save mode, go to a separate file that shared configs never overwrite. |
+    | **Load** | Re-reads the active config file from disk and replaces your current settings. |
+    | **Reset** | Puts every saveable preference back to its default, after a confirmation gated by the *Reset Preferences / Delete Settings File* setting. |
 
 ### :material-map-legend: Storage Legend
 
@@ -145,7 +145,7 @@ That icon tells you where the value is stored. Open the inspector's *Legend* to 
 
 The [naming templates](workflow.md#syntax) on *Workflow > Syntax* only accept tokens in `{curly}` braces. That sub-tab needs [Show Advanced](#show-advanced). Each template also accepts only its own tokens.
 
-When a field holds a bad token, a fix-up button appears in its ▾ row popover.
+When a field holds a bad token, a red fix button appears on its row, next to **▾**.
 
 ??? info "The two repair buttons"
     | Button | What it does |
@@ -163,15 +163,17 @@ Housekeeping buttons, each living on the tab it belongs to.
 
 They scan custom properties, tidy stale presets, and open the folders the add-on writes into.
 
+The first six buttons below are under *Data > Tools*. Switch on [Show Advanced](#show-advanced) to see that sub-tab.
+
 ??? info "Every maintenance button"
     | Button | What it does |
     | -------- | -------------- |
-    | **Scan Properties** | Scans your `.blend` for every custom-property key on objects, bones, scenes and the rest. It tags each as Blender-native or added by the add-on, then fills the cleanup list with counts and sample values. Run it before clearing anything. |
-    | **{{ op('tks.select_all_patterns').bl_label }}** | Ticks the keys in the cleanup list. ++shift++ ticks all, ++alt++ inverts, ++ctrl++ clears the ticks. |
-    | **{{ op('tks.clear_selected_patterns').bl_label }}** | Removes the ticked keys from the file. |
-    | **{{ op('tks.clear_custom_properties_by_pattern').bl_label }}** | Removes every key that matches a pattern you type. |
-    | **{{ op('tks.clear_all_custom_properties').bl_label }}** | Removes every custom property from the whole file. |
-    | **{{ op('tks.clear_addon_data').bl_label }}** | Removes all data this add-on stored in the file. Use it before uninstalling. |
+    | **Scan** | Scans your `.blend` for every custom-property key on objects, bones, scenes and the rest. It tags each as Blender-native or added by the add-on, then fills the cleanup list with counts and sample values. Run it before clearing anything. |
+    | **Select** | Ticks the keys in the cleanup list. ++shift++ ticks all, ++alt++ inverts, ++ctrl++ clears the ticks. |
+    | **Clear** | Removes the ticked keys from the file. |
+    | **Clear by Pattern...** | Removes every key that matches a pattern you type. |
+    | **Clear All Custom Properties** | Removes every custom property from the whole file. |
+    | **Clear Add-on Data (tks_*)** | Removes all data this add-on stored in the file. Use it before uninstalling. |
     | **{{ op('tks.cleanup_incompatible_presets').bl_label }}** | Quarantines render presets whose format no longer matches this add-on version, so they stop cluttering your preset lists — see [Render Presets](../features/render_presets.md). |
     | **{{ op('tks.open_addon_presets_folder').bl_label }}** / **{{ op('tks.open_project_presets_folder').bl_label }}** | Open the add-on-wide or per-project render-preset folder in your file browser. These are the two tiers under *Data > Storage*. |
     | **{{ op('tks.open_snapshots_folder').bl_label }}** | Opens the folder holding the safety copies of your take data. It sits beside the read-only path under *Data > Snapshots & Recovery* — see [Snapshots & Recovery](data.md#snapshots). |
@@ -180,7 +182,7 @@ They scan custom properties, tidy stale presets, and open the folders the add-on
 
 ## :material-lifebuoy: Support & Developer { #support-developer }
 
-Open the **≡** menu right of the **Search** field and choose **Developer**. The tab opens on its **Support** sub-tab. It shows a short note on how a problem report works and the **Report a Problem…** button.
+Open the **≡** menu right of the **Search** field and choose **Developer**. The tab opens on **Support** the first time, then on the sub-tab you used last. **Support** shows a short note on how a problem report works and the **Report a Problem…** button.
 
 **Report a Problem…** opens the step-by-step problem report in the 3D View sidebar, on the Takes tab. Nothing is sent until you press Send in your mail program.
 
@@ -192,5 +194,5 @@ The other sub-tabs are **Logging**, **Topics**, **Undo-Redo** and **Utilities**.
 
 ??? info "Where the related buttons are"
     - The play button for the render-completion sounds is in the *Workflow* tab, see [render sounds](workflow.md#render).
-    - **Rebuild Cache** clears the add-on's caches and reloads it, see [Rebuild Cache](advanced.md#rebuild-cache).
+    - **{{ op('tks.rebuild_cache').bl_label }}**, in *Data > Add-on > Maintenance*, clears the caches and restarts the add-on, see [Rebuild Cache](advanced.md#rebuild-cache).
     - Every step of the report is on [Getting Help](../getting_started/getting_help.md).

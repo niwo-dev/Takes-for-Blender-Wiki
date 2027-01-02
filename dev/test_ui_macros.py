@@ -45,6 +45,9 @@ def env(tmp_path, monkeypatch):
 def test_marks_give_a_file_of_their_own():
     plain = macros.ui_view_file("tab", 560)
     one = macros.ui_view_file("tab", 560, marks=["a", ("b", "c")])
+    ends = macros.ui_view_file("tab", 560, until=("b", "c"))
+    assert ends == macros.ui_view_file("tab", 560, until=["b", "c"])
+    assert ends not in (plain, macros.ui_view_file("tab", 560, until="b"))
     assert one == macros.ui_view_file("tab", 560, marks=["a", ["b", "c"]])
     assert one != plain
     assert one != macros.ui_view_file("tab", 560, marks=["a"])
@@ -119,6 +122,31 @@ def test_a_section_whose_numbers_do_not_match_fails(env, numbers, copies, told):
                *[copy_of(env, marks) for marks in copies])
     with pytest.raises(ValueError,
                        match="external_files.*section 'Wrong'.*" + told):
+        macros.on_post_page_macros(env)
+
+
+NOTES = """??? ui-notes "What the numbers mean"
+    1. **One.** Says one.
+    2. **Two.** Says two.
+       More of two.
+"""
+
+
+def test_a_list_of_notes_stands_for_the_numbers(env):
+    write_page(env, "## Parts", copy_of(env, ["a", "b"]), NOTES)
+    macros.on_post_page_macros(env)
+    env.page = Page()
+    # the text may still show a number, and only one the copy has
+    write_page(env, "## Parts", env.ui_mark(1), copy_of(env, ["a", "b"]), NOTES)
+    macros.on_post_page_macros(env)
+
+
+@pytest.mark.parametrize("marks, told", [
+    (["a"], "2 notes.*1 parts"), (["a", "b", "c"], "2 notes.*3 parts"),
+    (None, "notes but no marked copy")])
+def test_a_list_of_notes_that_does_not_match_fails(env, marks, told):
+    write_page(env, "## Parts", copy_of(env, marks), NOTES)
+    with pytest.raises(ValueError, match=told):
         macros.on_post_page_macros(env)
 
 

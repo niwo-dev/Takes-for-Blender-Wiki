@@ -45,10 +45,12 @@ The list of takes *is* your review history. Every row shows its slate number, li
 
 1. Build the shot and show it.
 2. Write down what the review asked for in the take's **note** — the :material-text: icon on the row.
-3. Click **New Take from Here**. The copy becomes the active take, with a fresh empty note.
-4. Work the notes in, show again. Repeat until approved.
+3. Turn on [**Split View**](../interface/context_properties.md#split-view) in the **down-arrow (⌄)** menu beside the tree.
+4. Click the row of the live take in the **Takes** list.
+5. Click **New Take from Here**, the duplicate icon beside that list. The copy becomes the active take, with a fresh empty note.
+6. Work the notes in, show again. Repeat until approved.
 
-Activate an earlier row any time to step back. To settle on one, leave it active.
+Click the checkbox of an earlier take any time to step back. To settle on one, leave it ticked.
 
 ??? info "Notes and slate numbers"
     **New Take from Here** copies everything: every override, rule, variant and
@@ -74,7 +76,7 @@ Anything you leave empty falls back to the parent View Layer.
 
 ## :material-swap-horizontal: Switching Takes
 
-Click a take row in the tree. Its overrides resolve and the viewport updates. Only one take of a View Layer is live at a time.
+Click the checkbox on a take row. Its overrides resolve and the viewport updates. Only one take of a View Layer is live at a time.
 
 ## :material-checkbox-blank-outline: Turning Every Take Off
 

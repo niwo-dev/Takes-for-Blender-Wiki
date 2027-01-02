@@ -16,7 +16,7 @@ Open **Help** → **Report a Problem…** in Blender's top bar. A **Problem Repo
 4. **Look for crash logs**: Takes finds Blender's last crash file.
 5. **Check the files**: untick any file you do not want to send.
 6. **External Files for Review**: paste a link to a big file, or press **Skip**.
-7. **Send the email**: press **Send by Email**, then press Send in your mail program.
+7. **Send the email**: tick the agreement, press **Send by Email**, then press Send in your mail program.
 
 Nothing leaves your computer until you press Send in your mail program. No .blend file goes into the report.
 
@@ -62,14 +62,17 @@ Nothing leaves your computer until you press Send in your mail program. No .blen
 
 The recording cannot catch a crash during start-up, so collect the files by hand.
 
-1. In **Preferences**, open the Takes add-on, go to the **Developer** tab and turn on **Enable Debug Logging**. Under **SYSTEM (Lifecycle & Background)**, tick **Init / Reloads**.
-2. Start Blender again so it writes the log.
-3. Open the Takes logs folder. Press the Windows key and R, paste `%APPDATA%\Blender Foundation\Blender\` and open your Blender version's folder, then `scripts\presets\takes_for_blender\logs`.
-4. Find Blender's crash file, the newest file ending in `.crash.txt` in your temp folder. Press the Windows key and R, then type `%TEMP%`.
-5. Email both files to support@niwo.eu.
+1. In **Preferences**, open the Takes add-on.
+2. Open the **≡** menu beside the search field, turn on **Show Advanced** and click **Developer**.
+3. On **Logging**, turn on **Enable Debug Logging**. Open **Console** and, under **Levels**, turn on **Info**.
+4. On **Topics**, tick **SYSTEM (Lifecycle & Background)**. Open it and tick **Init / Reloads**.
+5. Start Blender again so it writes the log.
+6. Open the Takes logs folder. Press the Windows key and R, paste `%APPDATA%\Blender Foundation\Blender\` and open your Blender version's folder, then `scripts\presets\takes_for_blender\logs`.
+7. Find Blender's crash file, the newest file ending in `.crash.txt` in your temp folder. Press the Windows key and R, then type `%TEMP%`.
+8. Email both files to support@niwo.eu.
 
 ??? info "If you set your own log folder"
-    A **Folder** set under **Enable Debug Logging** replaces the default path in step 3.
+    A **Folder** set under **Enable Debug Logging** replaces the default path in step 6.
 
 ## :material-forum: Community
 

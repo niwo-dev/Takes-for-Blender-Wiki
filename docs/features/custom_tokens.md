@@ -22,11 +22,12 @@ They live in **Preferences → Takes for Blender → Workflow → Token**, next 
 
 Let's build `[lens]`. It resolves to the active camera's focal length (`50`, `85`, …).
 
-1. Open **Preferences → Takes for Blender → Workflow → Token**.
-2. In **Custom Tokens**, click **Add › Category**. Name it `Camera Rig`, pick an icon, type `lens`, and confirm.
-3. Click the token's **pencil**. Set **Source** to `Camera`, **Reads** to `data.lens`, **Format** to `.0f`.
-4. Watch the **Now:** line under the fields. It resolves while you type. `Now: 50` means you are done.
-5. Type `[lens]` into any render output path, or click it in the **Build Syntax** popover.
+1. Open **Preferences → Takes for Blender → Workflow → Token** and switch on [Show Advanced](../preferences/index.md#show-advanced).
+2. In the preset row at the top, click **+**, choose **New Preset** and give it a name.
+3. In **Custom Tokens**, click **Add › Category**. Name it `Camera Rig`, pick an icon, type `lens`, and confirm.
+4. Click the token's **pencil**. Set **Source** to `Camera`, **Reads** to `data.lens`, **Format** to `.0f`.
+5. Watch the **Now:** line under the fields. It resolves while you type. `Now: 50` means you are done.
+6. Type `[lens]` into any render output path, or click it in the **Build Syntax** popover.
 
 The loop is always the same: category → token → source, reads, format → check **Now:** → use it.
 

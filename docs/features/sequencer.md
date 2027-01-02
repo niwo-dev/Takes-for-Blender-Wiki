@@ -25,7 +25,7 @@ Press ++n++ in the sequencer and open the **Takes** tab.
 
 It names the take this frame stands for, and — when they differ — the one you are actually looking at.
 
-{{ ui_view('sequencer-takes-came-from', 300, marks=['Scene Follow', 'Renders', 'Came from: Shot · ViewLayer']) }}
+{{ ui_view('sequencer-takes-sequencer-cache-kept-off', 300, marks=['Scene Follow', 'Renders', 'Came from: Shot · ViewLayer']) }}
 
 | Row | Meaning |
 |-----|---------|
@@ -86,7 +86,7 @@ Which gestures do the switching is yours to choose. ++alt++ + click the **Timeli
 
 **Viewport Preview** is the third mode on the **Timeline** button. The sequencer keeps the edit and plays its sound. The largest 3D viewport shows the shot under the playhead, in camera view, with its scene, view layer and take.
 
-The viewport runs at the shot's own frame and cuts on the edit's frames. Pick the mode with ++shift++ + click on the **Timeline** button, in the **Mode** pie, or fix it as the plain click with **Timeline** under **Click Turns On** in *Preferences ▸ Interface ▸ Viewport Overlay ▸ Mode Row*.
+The viewport runs at the shot's own frame and cuts on the edit's frames. Pick the mode with ++shift++ + click on the **Timeline** button, or in the **Mode** pie. To make it the plain click, turn on [Show Advanced](../preferences/index.md#show-advanced). Then set **Timeline** under **Click Turns On** in *Preferences ▸ Interface ▸ Overlay ▸ Mode Row*.
 
 While it runs, the sequencer's own preview and the 3D viewport's overlays are off. Stopping the mode puts the window, the sequencer and the 3D view back.
 
@@ -99,7 +99,7 @@ While it runs, the sequencer's own preview and the 3D viewport's overlays are of
 
 ## :material-keyboard-return: Going back {: #going-back }
 
-**{{ op('tks.sequencer_go_back').bl_label }}** returns the window to the scene *and view layer* it was taken from. So you land on the take you left.
+The **Came from** button in the sidebar returns the window to the scene *and view layer* it was taken from. So you land on the take you left.
 
 The return can also happen by itself, but it is **off by default**.
 
@@ -122,8 +122,8 @@ The sequencer caches rendered frames. A stored frame keeps the take it was rende
 **{{ op('tks.sequencer_cache_off').bl_label }}** turns the cache off for that timeline and invalidates what is already stored. A preference does it for you automatically.
 
 ??? warning "If you leave the cache on"
-    The sidebar warns you instead — *"Stored frames can show the wrong take"* —
-    rather than quietly serving a wrong frame.
+    The sidebar warns you instead that a strip can show an old camera,
+    animation or material briefly.
 
 ## :material-cog: Preferences
 

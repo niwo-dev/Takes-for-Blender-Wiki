@@ -52,15 +52,16 @@ description: "Quick answers about Takes for Blender: versions, render engines, s
     Alt+Click to clear an override.
 
 ??? question "Can I have different frame ranges per View Layer?"
-    Frame ranges are a Scene-level property in Blender. Use different
-    Scenes if you need different frame ranges.
+    Yes. Each take can have its own range, and so can a View Layer without takes.
+    Open the **⋮** menu on its row and pick **Still**. If the row already shows a Still icon,
+    ++shift++ + click that icon. Set **Mode** to
+    **Animate**, then set its **Range**.
 
 ## :material-magnify-scan: Inspector
 
 ??? question "Why is my list red?"
-    A red highlight in the watchlist indicates a **dangling action** warning —
-    an object has animation data that isn't managed by the cascade.
-    Pin the object or enable Auto-Assign to resolve it.
+    A red rename button on a slot row means the slot name does not match.
+    Click it to rename the slot.
 
 ??? question "What's the difference between Managed and Pinned?"
     **Managed** objects follow the cascade — their action is assigned
@@ -74,11 +75,12 @@ description: "Quick answers about Takes for Blender: versions, render engines, s
 
     1. The file is saved (required for background mode).
     2. A camera is assigned in the cascade.
-    3. The batch system isn't stuck (Alt+Click the Render button to reset).
+    3. No background render is stuck. ++alt++ + click the red **X** under the
+       Render button to reset it.
 
 ??? question "Can I render only specific View Layers?"
     Yes. The batch queue is built from each View Layer's **render-toggle icon**
-    (the camera icon at the right of its tree row) — enable it on the view layers you
+    (the photo camera icon just left of **⋮** in its tree row) — enable it on the view layers you
     want, then pick a *Selected Layers* scope in the render menu. Tree
     multi-select drives delete / group / preview operations and has no effect
     on the render queue.

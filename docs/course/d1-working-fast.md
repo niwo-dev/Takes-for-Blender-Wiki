@@ -20,16 +20,18 @@ Navigation, render, modes, keyframes and more, each opening under your cursor wi
 
 Read more: [Pie Menus](../features/pie_menus.md)
 
-## 3. Keep hard-to-find settings on one shelf <span class="tks-min">4 <span class="tks-min__u">min</span></span> { #3-keep-hard-to-find-settings-on-one-shelf }
-<div class="tks-video" data-video="D1.3">Bookmark any property and edit it from one shelf</div>
+<a id="3-keep-hard-to-find-settings-on-one-shelf"></a>
 
-Right-click any property and bookmark it. It then sits on the Bookmarks shelf in the Inspector, ready to edit or keyframe.
+## 3. Keep hard-to-find settings at hand <span class="tks-min">4 <span class="tks-min__u">min</span></span> { #3-keep-hard-to-find-settings-at-hand }
+<div class="tks-video" data-video="D1.3">Bookmark any property and edit it in the Inspector</div>
+
+Right-click any property and bookmark it. It then shows in the Inspector when you select its object, material or world, ready to edit or keyframe.
 
 Read more: [Bookmark a Property](../workflows/bookmark_a_property.md)
 
 ## 4. Change many shots at once <span class="tks-min">4 <span class="tks-min__u">min</span></span> { #4-change-many-shots-at-once }
 <div class="tks-video" data-video="D1.4">Change twelve layers at once: Multiselect and Push to Selected</div>
 
-Turn on Multiselect, pick the rows you want, and push a tag to all of them at once. Pushing an empty tag clears them in one go.
+Turn on Multiselect, pick the rows you want, and push a tag to all of them at once. To clear tags, pick **-- None --** on each row.
 
 Read more: [Tag Library](../features/tags.md#push-tag-to-selected)

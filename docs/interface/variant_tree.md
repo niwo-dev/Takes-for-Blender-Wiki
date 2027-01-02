@@ -14,21 +14,21 @@ It is one of five modes in the Globals panel. Switch to it with the menu at the 
 
 ```mermaid
 graph TD
-    P[Product] --> S1[State A]
-    P --> S2[State B]
-    S1 --> PA[Materials: Body]
-    S1 --> PB[Materials: Cap]
-    S2 --> PC[Materials: Body]
-    S2 --> PD[Materials: Cap]
-    PA --> M1[Material Pool]
-    PB --> M2[Material Pool]
+    P[Product] --> S[States]
+    P --> PT[Parts]
+    P --> MT[Materials]
+    S --> S1[State A]
+    S --> S2[State B]
+    PT --> P1[Cap]
+    MT --> M1[Body]
+    M1 --> MP[Material Pool]
 ```
 
 Product
-:   The top-level container ("Bottle", "Watch").
+:   The top-level container ("Bottle", "Watch"). It has three sections side by side: States, Parts and Materials.
 
 State
-:   A named variant of the product ("Gold", "Matte Black").
+:   A named variant of the product ("Gold", "Matte Black"). Each State picks its own Part visibility and material numbers.
 
 Part
 :   A component linked to a collection ("Body", "Cap").
@@ -82,9 +82,12 @@ In the Parts list, the **eye** icon on a Part row is **Disable in Viewports**. I
 Each variant keeps its own choice, so one variant can hide a Part that another shows.
 
 ??? info "Switching which product a row drives"
-    A tree row can be pointed at a different Product without rebuilding it.
-    Open the row's product menu and pick another one; the menu lists every
-    Product in the file by name.
+    You can point a row of the **Takes tree** at a different Product without
+    rebuilding it:
+
+    1. Click the variant icon on the row.
+    2. Click the Product's name in the popover. This works on the row that sets the Product, but not on a take row. A gray name comes from a level above.
+    3. Pick another Product from the list.
 
 ## :material-tag: Variant Tags
 

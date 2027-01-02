@@ -12,45 +12,56 @@ A handful of preferences only surface as side-effects of other operations:
 
 | Setting | Where | Purpose |
 |---------|-------|---------|
-| **Default Folder** (Smart Output) | Used when a fresh render preset is created. | Default starting path (`//`). |
+| **Default Folder** (Smart Output) | Used by **Reset to Default** on the render folder and file name fields. | Default starting path (`//`). |
 | **Default File Name** (Smart Output) | Same. | Default file name pattern (`[view_layer]_####.[file_format]`). |
 | Override flags (~25) | Internal state | Track which row heights and preset storage tiers you overrode. Auto-managed. |
 | Expansion flags (~50) | Internal state | Remember which collapsibles were left open. |
 
-??? note "No longer hidden: Smart Output Bracket Style"
+??? note "No longer hidden: Syntax Brackets"
     The token bracket style used to surface only when a new preset was created.
-    It is now a regular, visible preference in the *Render Output* section of
-    the [*Workflow* tab](workflow.md#render).
+    It is now **Syntax Brackets** in [*Workflow > Render*](workflow.md#render),
+    under **Render Output**. It shows with
+    [Show Advanced](index.md#show-advanced) on.
 
 ## :material-restore: Resetting Preferences
 
-The fastest way back to defaults: in *Preferences > Data > Add-on*, switch *Save Mode* to **ADDON**, then re-enable the add-on. Your custom config files in PROJECT / SHARED / LOCAL remain untouched.
+The fastest way back to defaults:
+
+1. Open *Preferences > Data > Add-on*.
+2. Untick **Autosave Preferences**.
+3. Press **Reset** and confirm.
+4. Change one setting after that. Only then does Takes write the reset to its settings file.
+
+Only the file that **Save Mode** points to gets the defaults. Your other config files stay untouched.
 
 ??? note "Where preferences live on disk"
     Preferences are stored as JSON in the directory chosen by *Save Mode*.
-    By default that's the addon's own folder. The active save mode is shown
-    at the top of the [*Data > Add-on*](data.md#add-on) sub-tab.
+    By default that is Blender's user scripts folder, in
+    `presets/takes_for_blender/config`. The active save mode is shown at the
+    top of the [*Data > Add-on*](data.md#add-on) sub-tab.
 
 ## :material-cached: Rebuild Cache { #rebuild-cache }
 
 Does the takes tree, a preset or the rest state look stale? **{{ op('tks.rebuild_cache').bl_label }}** clears everything and starts fresh in one step.
 
-Use it after the add-on warns that a file was last touched by a different version.
+The button is in *Preferences > Data > Add-on*, under **Maintenance**.
+
+Use it for a file saved by an older version. Never use it for a file saved by a newer version. Update Takes instead.
 
 ??? info "When the panels are held"
     A file saved by an older version can lock the panels until you rebuild, so
-    nothing shows you state from stale caches. The lock card carries two ways
-    out: **{{ op('tks.rebuild_cache').bl_label }}**, or
-    **{{ op('tks.cache_unlock').bl_label }}**, which unlocks without rebuilding.
-    The file stays marked, so the warning returns next time you open it.
-    Nothing in your file changes either way.
+    nothing shows you state from stale caches. This happens only with
+    **Rebuild Cache on Open** off. The lock card has
+    **{{ op('tks.rebuild_cache').bl_label }}** and the tick
+    **Rebuild automatically next time**.
 
-    A file from a *newer* version is different: rebuilding does not help, so
-    update Takes instead. **{{ op('tks.cache_unlock').bl_label }}** is its only
-    way out, because the panels are held while what they show may not match
-    what the file holds.
+    A file from a *newer* version also locks the panels. Rebuilding does not
+    help, so update Takes. The card's only button is
+    **{{ op('tks.cache_unlock').bl_label }}**. It unlocks the panels, but what
+    they show may not match the file. The warning returns each time you open
+    the file, until you save it.
 
-It is always available and safe. It only touches the add-on's own caches and the version stamp in the open file — your scene data is never rewritten.
+It is always available. It only touches the add-on's own caches and the version stamp in the open file. Your scene data is never rewritten.
 
 ??? info "What it does, step by step"
     1. Clears every in-memory cache the add-on owns: rest-state, preset files,

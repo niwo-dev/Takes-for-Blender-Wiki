@@ -110,7 +110,7 @@ The shot manager and scene organizer for Blender 5.2 LTS or newer. Keep every sh
 | :material-palette-swatch: **Render Presets** | Save render settings once and reuse them on any shot in the tree. |
 | :material-form-textbox: **Smart Output** | Build file names from tokens, so every render lands in the right folder. |
 | :material-ghost: **Rest State** | A neutral pose for unkeyed properties, so animation variations never drift. |
-| :material-image-multiple: **View Layer Preview** | A live thumbnail beside every row, so you can see which shot you pick. |
+| :material-image-multiple: **View Layer Preview** | An optional thumbnail on each View Layer row, so you can see which shot you pick. |
 | :material-earth: **Globals Panel** | One place for project-wide settings, presets, rules, tags and variants. |
 
 !!! tip "Which Blender do I need?"

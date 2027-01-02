@@ -8,12 +8,14 @@ A **Rule** is an automation tag: one named entity that bundles a set of preset a
 
 If [Tags](tags.md) are the labels, Rules are the *programmable* ones — each carries presets for render, output, camera and world, ready to apply in one click.
 
+Example: an ad for a bottle has two close shots, and both must render in 4K with more samples. Put the two presets into one rule and give the rule to the group of close shots. Every shot in that group then uses both.
+
 ## :material-shape: Rule Types
 
 | Type | Drives |
 |------|--------|
-| **Output** | The Render, Output, File Output, View Layer and Color Management presets. |
-| **Camera** | Camera preset + Camera object pick. |
+| **Output** | The Render, Format, Output, View Layer and Color presets. |
+| **Camera** | Camera preset, Camera object pick and camera locks. |
 | **World** | World preset. |
 | **Material** | Material preset (used by Variant Switch). |
 | **Prompts** | No presets: the assistant's [prompts](prompts.md). |
@@ -22,29 +24,44 @@ If [Tags](tags.md) are the labels, Rules are the *programmable* ones — each ca
 
 1. Open *Globals > **Rules** mode*.
 2. Pick a category (**Output**, **Camera**, **World**, **Material**).
-3. Click **+** → **Tag** and name the rule, e.g. *FullHD_Cycles*.
-4. Select the new tag — the *Preset Rules for: <name>* panel appears on the right.
+3. Click **+** → **Tag**. The new rule appears, and its *Preset Rules for: <name>* box opens below the list.
+4. Double-click the name to change it, e.g. *Close-Up Quality*.
 5. Fill in any combination of preset slots.
+
+{{ ui_howto('rules-create') }}
 
 ??? info "Which slots each category offers"
     | Slot (Output) | What it drives |
     |---------------|----------------|
-    | **Render** | Engine, samples, resolution. |
-    | **Output** | Container & dimensions. |
-    | **File Output** | Format, color depth, compression, Smart Output paths. |
+    | **Render** | Engine, samples. |
+    | **Format** | Resolution, frame range, frame rate. |
+    | **Output** | File format, color depth, compression, Smart Output paths. |
     | **View Layer** | Active passes, light groups. |
-    | **Color Management** | View transform, look, exposure. |
+    | **Color** | View transform, look, exposure. |
 
     | Slot (Camera) | What it drives |
     |---------------|----------------|
-    | **Camera Preset** | Lens, sensor, DOF. |
-    | **Camera Object** | Which camera in the scene. |
+    | **Preset** | Lens, sensor, DOF. |
+    | **Camera** | Which camera in the file. |
+    | **Locks** | Locks the camera's location, rotation or scale. |
 
     The **World** category has one **World Preset** slot, and **Material** has one **Material Preset** slot.
 
 ## :material-link-variant: Assigning a Rule
 
-In the Context panel every tier shows a **rule icon** (system gear). Click it and pick a rule from the tag library — every preset in that rule is applied to the cascade at that tier. A tier without a rule of its own shows the rule it inherits, greyed inside the field.
+Give the rule to any row of the Takes Tree, here to the View Layer Group *Details*.
+
+1. Click the **three dots** at the end of the row.
+2. Choose **Output Rule**{{ ui_mark(1) }} on the left.
+3. Pick the rule in the field{{ ui_mark(2) }}. Its presets show below.
+
+{{ ui_view('overflow-popover-rule', marks=['Output Rule', 'Close-Up Quality']) }}
+
+A camera or world rule goes under **Camera** or **World** on the left, in the field **Rule**. On a Scene Group, a View Layer Group or a take, a camera rule is only stored for now. It does not change the camera.
+
+If the row shows a **gear** icon, click the gear instead. **Output Rule** is then not under the three dots.
+
+Every preset in the rule now counts for that row and all rows below it. A row without a rule of its own shows the rule it inherits, greyed inside the field.
 
 Resolution follows the standard cascade: the most specific tier with a value wins, the rest fall back to the parent.
 
@@ -59,8 +76,10 @@ A rule's preset follows the same order as a preset you set yourself: a rule on a
 ## :material-pencil: Editing a Rule
 
 1. Open *Globals > Rules*.
-2. Select the rule.
-3. Re-pick presets in the *Preset Rules for: <name>* panel.
+2. Select the rule{{ ui_mark(1) }}.
+3. In the *Preset Rules for: <name>* box, click a preset{{ ui_mark(2) }} and pick another one. The **X**{{ ui_mark(3) }} empties the slot.
+
+{{ ui_view('globals-rules-filled', 460, marks=['Close-Up Quality', 'High Samples', ('tks.unlink_tag_preset', 'Render')]) }}
 
 Your change reaches every tier using that rule on the next sync.
 

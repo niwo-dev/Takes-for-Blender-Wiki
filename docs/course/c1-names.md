@@ -23,7 +23,7 @@ Read more: [Name Your Output Files](../workflows/name_output_files.md)
 ## 3. Version numbers in your file names <span class="tks-min">4 <span class="tks-min__u">min</span></span> { #3-version-numbers-in-your-file-names }
 <div class="tks-video" data-video="C1.3">Render versions, separators and bracket styles</div>
 
-Add a version number like v002, a separator that stays tidy, and the bracket style you like. Change the style later, and one click converts old fields.
+Add a version number like v002, a separator that stays tidy, and the bracket style you like. Change the style later, and one click per field converts it. Or turn on **Fix Brackets on Change** first, under Preferences > Workflow > Render with **Show Advanced** on.
 
 Read more: [Smart Output](../features/smart_output.md#token-syntax)
 
@@ -35,8 +35,8 @@ Takes names the actions, slots and takes it creates from templates. Edit a templ
 Read more: [Syntax Preferences](../preferences/workflow.md#syntax)
 
 ## 5. Your own name pieces, like the lens length <span class="tks-min">5 <span class="tks-min__u">min</span></span> { #5-your-own-name-pieces-like-the-lens-length }
-<div class="tks-video" data-video="C1.5">How to make your own token: the focal length in the filename</div>
+<div class="tks-video" data-video="C1.5">How to make your own token from live scene data</div>
 
-A custom token reads live scene data, like the camera's focal length, and puts it into a file name. You build it in the preferences, with no scripting.
+A built-in token already writes the lens length, as 50mm. Make your own token for other scene data, like the view transform, or for the bare number. You build it in the preferences, with no scripting.
 
 Read more: [Custom Tokens](../features/custom_tokens.md)

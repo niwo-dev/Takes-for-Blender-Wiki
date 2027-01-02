@@ -12,8 +12,6 @@ New to the panel? Skim [The Six Levels](first_steps.md) first.
 
 In Blender, choose **File → New → General**. You get the default cube, camera and light.
 
-![fresh default scene with the cube](../assets/shots/getting-started_first-take_default-scene.png)
-
 ## 2. Open the Takes tab
 
 Press ++n++ in the 3D Viewport and click the **Takes** tab. The sidebar starts on **Inspector**. Open that menu at the top right and pick **Context**.
@@ -43,8 +41,6 @@ Click **+** again, then choose **{{ menu('TKS_MT_AddTakeSubmenu').bl_label }} �
 ## 6. Frame a new angle
 
 Orbit the viewport with the middle mouse button until you see the cube from a different side.
-
-![viewport orbited to a new angle on the cube](../assets/shots/getting-started_first-take_new-angle.png)
 
 ## 7. Create a camera for this angle
 

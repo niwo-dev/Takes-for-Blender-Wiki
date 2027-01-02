@@ -16,12 +16,12 @@ When you want one click to render every View Layer, each with its own camera, wo
 ## :material-folder-cog: Setup Smart Output
 
 ### 1. Define Output Pattern
-The Output panel has a **Folder** field{{ ui_mark(1) }} and a **File Name** field{{ ui_mark(2) }}. Below the field, it previews the real name{{ ui_mark(3) }}. The picture shows a shorter pattern than the one you set here.
+The Output panel has a **Folder** field{{ ui_mark(1) }} and a **File Name** field{{ ui_mark(2) }}. Below the field, it previews the real name{{ ui_mark(3) }}. The picture shows other patterns than the ones you set here.
 
-{{ ui_view('output-lesson', 560, marks=['//renders/', '[scene][sep][view_layer][sep][take][sep]####.[file_format]', 'Scene_ViewLayer_001_Take_001_0001.png']) }}
+{{ ui_view('output-lesson', 560, until='Scene_ViewLayer_001_Take_001_0001.png', marks=['//renders/', '[scene][sep][view_layer][sep][take][sep]####.[file_format]', 'Scene_ViewLayer_001_Take_001_0001.png']) }}
 
 1. Go to **Properties > Output**.
-2. Enable **Smart Output**.
+2. Check that **Smart Output** is on (it is by default).
 3. Set the Folder:
 
     ```
@@ -36,7 +36,7 @@ The Output panel has a **Folder** field{{ ui_mark(1) }} and a **File Name** fiel
 
 ### 2. Assign Render Presets
 1. Configure your render settings — engine, samples, resolution.
-2. Save them as a render preset in the cascade popover.
+2. Click **+** on the preset row at the top of the **Render** tab and choose **New Preset...**.
 3. Assign the preset at **Global** level, or per View Layer Group for different quality tiers.
 
 ## :material-play-circle: Running the Batch
@@ -44,8 +44,9 @@ The Output panel has a **Folder** field{{ ui_mark(1) }} and a **File Name** fiel
 ### :material-play-circle: Render in Blender
 1. Open the Takes Tree sidebar.
 2. Click the render button to open the [render menu](../features/batch_render.md#the-render-menu).
-3. Set **Render Mode** to *In Blender — you wait*.
-4. Pick a scope row, for example *Selected Layers → This Scene*.
+3. Pick a scope row, for example *Selected Layers → This Scene*.
+
+*In Blender — you wait* is the default **Render Mode**.
 
 {{ ui_howto('first-batch-render') }}
 
@@ -61,8 +62,9 @@ Blender works through the queue in tree order and saves each result to its Smart
 
 ### :material-cog-clockwise: Render in the Background
 1. Open the same render menu.
-2. Switch **Render Mode** to *In Background — keep working*.
-3. Pick a scope row.
+2. Switch **Render Mode** to *In Background — keep working*. The menu closes.
+3. Open the menu again.
+4. Pick a scope row.
 
 {{ ui_howto('render-menu-background') }}
 
@@ -111,5 +113,4 @@ With the patterns above, you get one folder per scene and View Layer.
     rendering. It shows that layer's last rendered output without re-rendering.
 
 !!! warning "Save First"
-    Background renders require the `.blend` file to be saved.
-    Foreground renders work from the current memory state.
+    Every batch render, foreground or background, needs the `.blend` file to be saved.

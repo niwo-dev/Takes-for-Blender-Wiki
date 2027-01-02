@@ -11,11 +11,11 @@ Batch rendering for Blender: render every shot and variant in one go. Each view 
 
 Pick **Render Mode** at the bottom of the [render menu](#the-render-menu).
 
-**In Blender — you wait** locks Blender while it renders. **In Background — keep working** renders headlessly. **Active Layer Only** does just the active View Layer.
+**In Blender — you wait** locks Blender while it renders. **In Background — keep working** renders headlessly. Under **Other**, the row **Active Layer Only** renders just the active View Layer.
 
 ??? info "What each mode does"
     **In Blender (Foreground).** You see the render window and live progress, but
-    Blender is locked. Every scope row runs
+    Blender is locked. Every scope row except **Active Layer Only** runs
     **{{ op('tks.batch_render').bl_label }}**. Progress shows per View Layer with
     status indicators. Press ++esc++ to cancel. Diff State switches off while it
     runs, and the states that were on come back afterwards.
@@ -27,18 +27,17 @@ Pick **Render Mode** at the bottom of the [render menu](#the-render-menu).
 
     - The tree updates as each View Layer completes.
     - A sound plays when all tasks finish.
-    - The sidebar button becomes an **X** (**{{ op('tks.batch_render_bg_cancel').bl_label }}**) so you can cancel without leaving the sidebar. ++alt++-click it to force a reset when a run died and left the panel locked.
-    - ++alt++-click force-renders every View Layer, even completed ones.
+    - The sidebar render button greys out and an **X** appears below it (**{{ op('tks.batch_render_bg_cancel').bl_label }}**), so you can cancel without leaving the sidebar. ++alt++-click the **X** to force a reset when a run died and left the panel locked.
 
-    **Active Layer Only.** Good for a quick spot-check. Reached from the render
-    menu under *Other*, or by ++ctrl++-clicking a View Layer's render-toggle icon.
-    The file must be saved first.
+    **Active Layer Only.** A row under *Other*, not a mode. It always renders in
+    Blender, also with **In Background** picked. Good for a quick spot-check. You can also
+    ++ctrl++-click a View Layer's render-toggle icon. The file must be saved first.
 
 ### :material-menu-down: The Render Menu
 
 The queue sidebar carries one render button (:material-export:). It opens a menu of scopes — *what* to render — under **Selected Layers**{{ ui_mark(1) }}, **All Layers**{{ ui_mark(2) }} and **Other**{{ ui_mark(3) }}.
 
-Every scope row runs in the selected mode{{ ui_mark(4) }}. While a render runs, the button becomes its cancel button.
+Every scope row runs in the selected mode{{ ui_mark(4) }}, except two. **Active Layer Only** always renders in Blender. **Calibrate Render Times** always runs in the background. While a render runs, the render button is greyed out. An **X** appears below it to cancel.
 
 {{ ui_view('render-menu-one-take', marks=['SELECTED LAYERS', 'ALL LAYERS', 'OTHER', 'RENDER MODE']) }}
 
@@ -55,7 +54,7 @@ Every scope row runs in the selected mode{{ ui_mark(4) }}. While a render runs, 
     | | **Select Tag** | Force-render every View Layer carrying the chosen tag. |
     | **Other** | **Active Layer Only** | Just the active View Layer. |
     | | **Resume — Skip Done** | Enabled View Layers across all scenes, skipping ones that already finished. |
-    | | **Retry Failed** | Only View Layers whose last attempt failed or was cancelled. |
+    | | **Retry Failed** | Only View Layers whose last attempt failed. |
     | | **{{ op('tks.calibrate_render_times').bl_label }}** | Test-render the queue to get [time estimates](#calibrate-render-times). |
 
     The same dispatcher powers the [F12 Render Pie](pie_menus.md#f12-render-pie),
@@ -67,7 +66,7 @@ The header counts the finished layers and estimates the time{{ ui_mark(1) }}. Th
 
 The queue lists every View Layer with a status{{ ui_mark(4) }}: **Pending**, **Rendering**, **Post**, **Saving**, **Done**, **Failed** or **Cancelled**. Its time estimate{{ ui_mark(5) }} stands beside it.
 
-{{ ui_view('batch-render-queue', 600, marks=['0/4 Layers  |  ETA: — + 4 unknown', '0.00 %', ('4', '|'), ('Pending', 'Scene  /  ViewLayer'), ('—', 'Scene  /  ViewLayer')]) }}
+{{ ui_view('batch-render-batch-queue-default', 600, marks=['0/4 Layers  |  ETA: — + 4 unknown', '0.00 %', ('4', '|'), ('Pending', 'Scene  /  ViewLayer'), ('—', 'Scene  /  ViewLayer')]) }}
 
 Above the list it reports how many view layers it will **skip for a missing camera**. Fix those from the [Camera needed](cascade.md#needed-rows) row first.
 
@@ -250,9 +249,7 @@ Click the render icon next to a View Layer row to toggle it.
 
 ??? tip "Modifier clicks and render order"
     - ++shift++ + click — toggle the View Layers of the same group at once. On a Scene or group icon, only the rows of that level toggle.
-    - ++alt++ + click on a render-menu scope row, or on the sidebar render
-      control — force-render every View Layer, even completed ones. Without it the
-      queue skips finished ones, unless **Skip Completed** is off.
+    - Use the **All Layers** rows of the render menu to render every View Layer. Only **Resume — Skip Done** skips finished ones.
 
     **Render order.** The batch follows the tree order you see, top to bottom —
     not Blender's own scene and View Layer order.
@@ -272,11 +269,11 @@ Output paths come from the [Smart Output](smart_output.md) token system, so ever
 
 A batch will not start while an output field is red. A prompt names each take, field and reason. If several takes would write to the same file, the batch warns you with an example path and still starts.
 
-The **Folder** and **File Name** rows carry the same ▾ dropdown as the Properties Output panel: **Build Syntax**, an **Insert Token** quick-pick, and **{{ op('tks.field_clear').bl_label }}** for the last token or the whole field.
+The **Folder** and **File Name** rows carry the same ▾ dropdown as the Properties Output panel: **Build Syntax**, an **Insert Token** quick-pick, and **Clear Last Token** or **Clear All**.
 
 ### :material-file-refresh: Detect Version From Disk
 
-If your path uses a `{rev}` version token, a **Version** field appears with a refresh button (:material-file-refresh:).
+With **Render Versioning** and **Smart Output** on, a **Version** field shows with a refresh button (:material-file-refresh:). Your path reads it through the `[rev]` token.
 
 Click it to scan the output folder and set **Version** one past the highest found. Your next batch continues the sequence instead of overwriting older renders.
 
@@ -303,9 +300,9 @@ Add a **Note**{{ ui_mark(1) }} to record what changed, browse past ones{{ ui_mar
 
 ??? info "The whole version block"
     - **Version / Sub-version** — compose them freely, for example
-      `v{rev:03d}.{subrev:02d}` resolves to `v002.03`. Whether the counters live
+      `v[rev:03d].[subrev:02d]` resolves to `v002.03`. Whether the counters live
       per scene or per View Layer is a preference.
-    - **Note** — a short line about what changed. Click **Add Version Note** to
+    - **Note** — a short line about what changed. Click **Add Note** to
       start one; it then edits inline beside the Version rows. Notes are saved in
       the .blend.
     - **Version History** (:material-history:) — every noted version, newest
@@ -340,4 +337,4 @@ Every setting this feature adds.
     | Setting | What it does |
     | --- | --- |
     | **Link Outputs** | Keep Standard and Compositor outputs linked (both active together) |
-    | **Stamp Note Tokens** | Resolve Smart Syntax tokens into the render metadata Note at render time, then restore your template afterwards (the source below is never overwritten). Enable Metadata > Note to display it on the render |
+    | **Stamp Note** | Resolve Smart Syntax tokens into the render metadata Note at render time, then restore your template afterwards (the source below is never overwritten). Enable Metadata > Note to display it on the render |

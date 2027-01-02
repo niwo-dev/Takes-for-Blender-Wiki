@@ -16,7 +16,7 @@ Read more: [Rest State](../features/rest_state.md)
 ## 2. Still or Animation: keep a still image still <span class="tks-min">5 <span class="tks-min__u">min</span></span> { #2-still-or-animation-keep-a-still-image-still }
 <div class="tks-video" data-video="A6.2">Still Mode vs Animation Mode - product stills that never scrub</div>
 
-Still Mode pins a shot to frame 0, so a product still never renders from the wrong frame. Set it once for the whole project, then let single shots switch back to Animation.
+Still Mode pins a shot to frame 0, so a product still never renders from the wrong frame. Set Still on the Global row of the tree, then let single shots switch back to Animate. Still Mode in the Modes drop-down locks every shot.
 
 Read more: [Still Mode](../features/still_mode.md)
 
@@ -35,8 +35,8 @@ Colours every object by where its values come from: blue if this take keys it, p
 Read more: [Diff State](../features/diff_state.md)
 
 ## 5. The mode switches, and why some turn others off <span class="tks-min">6 <span class="tks-min__u">min</span></span> { #5-the-mode-switches-and-why-some-turn-others-off }
-<div class="tks-video" data-video="A6.5">The seven mode buttons, and which ones cancel each other</div>
+<div class="tks-video" data-video="A6.5">The eight modes, and which ones cancel each other</div>
 
-Rest, Still, Value Lock, Autokey, Timeline, Variant Live and Diff State. What each one does while it is on, and which ones take turns so they never fight.
+Rest, Still, Cameras, Value Lock, Autokey, Variant Live, Timeline and Diff State. What each one does while it is on, and which ones take turns so they never fight.
 
 Read more: [The Modes](../features/modes.md)

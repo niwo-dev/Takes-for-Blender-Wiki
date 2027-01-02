@@ -96,9 +96,12 @@ For an Action, the **+** first opens a list of names. See [Pick the Action's Nam
     | Button | Creates and assigns to |
     | -------- | ------------------------ |
     | **New Action** | A new Action on the **Global**, **Scene Group**, **View Layer Group**, **Scene**, **View Layer** or **Take** tier. |
+    | **{{ op('tks.global_world_new').bl_label }}** | A new World on the **Global** tier. |
+    | **New World** | A new World on a **Scene Group**, **View Layer Group**, or **Take**. |
     | **New World** | A new World on the **Scene** tier. |
     | **New World** | A new World on the **View Layer** tier. |
     | **{{ op('tks.global_camera_new').bl_label }}** | A new Camera on the **Global** tier. |
+    | **New Camera** | A new Camera on a **Scene Group** or **View Layer Group**. |
     | **New Camera** | A new Camera on the **Scene** tier. |
     | **New Camera** | A new Camera on the **View Layer** tier. |
     | **{{ op('tks.global_compositor_new').bl_label }}** | A new compositor node tree on the **Global** tier. |
@@ -132,7 +135,7 @@ The action is named after the row you clicked, not after the active View Layer.
     | **Edit Name Patterns…** | Opens *Preferences ▸ Workflow ▸ Syntax* with **Action Name Patterns** open. |
 
 ??? info "Greyed lines"
-    A greyed line cannot name this row. The reason stands next to it. Example:
+    A greyed line cannot name this row. Point at it to see why. Example:
     a pattern with `{take}` on a View Layer row.
 
     If your standard cannot name the row, the tier's template moves to the top
@@ -142,7 +145,7 @@ The action is named after the row you clicked, not after the active View Layer.
 
 Assignments are stored by name. Renaming in Blender's own UI would orphan them.
 
-So use the **pencil** button in the popover instead. It renames the datablock *and* fixes every reference to it, everywhere, in one step.
+So rename it with Takes: click the cascade icon on the level that holds it and pick **Rename '&lt;name&gt;'**. It renames the datablock *and* fixes every reference to it, everywhere, in one step. Many popovers also have a pencil button for this.
 
 ### :material-delete-forever: Deleting Assigned Data
 
@@ -165,7 +168,7 @@ Three buttons keep it in sync.
 
 | Button | What it does |
 | -------- | -------------- |
-| **Re-apply Cascade Action** | Puts the resolved action back on every watched object. Use it after hand-editing an object's animation. The Action Mismatches warning has it in its title row, as **Re-apply Cascade**. |
+| **Re-apply Cascade Action** | Puts the resolved action back on every watched object. Use it after hand-editing an object's animation. The **Slot Names** warning has it at the top, as **Re-apply Cascade**. |
 | **Pin Action** | Remembers the object's current action as its own. Takes uses it when the cascade finds nothing to give. It is a fallback, not a block — to keep the cascade off an object for good, pin the object in the [Inspector](../interface/inspector_panel.md). |
 | **Push to Selected** | Copies the value of the tier you press it on to every selected View Layer. Every cascade popover below Global has it, group and Take popovers too. Appears only during a multi-selection. |
 
@@ -184,9 +187,9 @@ Three buttons keep it in sync.
 A take can hold its own action while a tier above it holds another. Parent Borrow lets you reach that one from the row you are standing in.
 
 1. Open the take row's action popover.
-2. Pick a parent in its list and click **{{ op('tks.parent_borrow').bl_label }}**.
+2. Click the chain icon on the parent's row.
 3. Adjust and key it. The parent's action is the live one now.
-4. Click **{{ op('tks.parent_borrow_release').bl_label }}** to let it go.
+4. Click the back-arrow icon on that row to let it go.
 
 Switching view layer ends the borrow, and so does turning on Rest State Mode. A file you open always starts with nothing borrowed.
 
@@ -214,7 +217,7 @@ You will see it in three places: a red camera flag on the tree row, the **Camera
 
     | Button | Where | Scope |
     |--------|-------|-------|
-    | **Link** | A scene row in the Camera Links warning | That one scene. |
+    | The chain icon | A scene row in the Camera Links warning | That one scene. |
     | **Link into all missing scenes** | Footer of a camera's entry | Every scene the tier covers. Scenes that already have it are skipped. |
     | **Link '&lt;camera&gt;' into this scene** | The cascade camera picker | The scene you are in. |
 
@@ -222,7 +225,7 @@ You will see it in three places: a red camera flag on the tree row, the **Camera
 
     **Three camera problems, three warnings.** Camera Links means the camera exists
     but cannot reach some scenes. A [broken assignment](#broken-assignments) means the
-    camera is gone. [Drift](#cascade-preset-drift) means one was picked outside the tree.
+    camera is gone. [Drift](#cascade-preset-drift) means the live one no longer matches the cascade.
 
 ## :material-vector-difference: Take Variants {: #version-variants }
 
@@ -230,7 +233,7 @@ A [take](#override-tiers) can choose which **variant** of a product shows.
 
 This is the top tier of the [Variant Switch](variant_switch.md) cascade, so it beats everything below.
 
-**Set Take Variant** pins a product to a variant. **Clear Take Variant** lets it inherit again. Both apply live if the take is active.
+In the take row's **Variant** popover, click the variant to pin it. A product that no level has set lists all its variants. Click **X** to let the product inherit again. Both apply live if the take is active.
 
 ## :material-link-off: Broken Assignments
 
@@ -254,6 +257,8 @@ This is the other half of a broken assignment: nothing is assigned *anywhere*, a
 
 The Navigation panel says so, in a warning row. Its **▾** menu fixes it on the spot. The camera row also has a **+** button.
 
+The world row is off by default. To see it, switch on **{{ pref('world_needed_warning').label }}** under *Preferences ▸ Workflow ▸ Automations ▸ World*, with [Show Advanced](../preferences/index.md#show-advanced) on.
+
 **Reapply Inherited Camera**{{ ui_mark(1) }} puts back the camera it had. It is greyed when there is none.
 
 **Select Existing Camera…**{{ ui_mark(2) }} opens a search popup, *Assign Camera*. Your pick goes to the adopt tier.
@@ -276,11 +281,18 @@ The world row's menu offers the same three for worlds: **Reapply Inherited World
 
 **Drift** is the opposite problem. The assignment is fine, but the live value no longer matches it.
 
-It happens when you change a world or compositor in Blender's own UI, or edit settings owned by a preset slot.
+By default, a camera, world or compositor you pick in Blender goes into the cascade at once. No drift row shows. Takes writes it on the Scene level, or on a deeper level that already sets one.
+
+A drift row shows when:
+
+- You pick one in Blender and **When Unassigned** is set to **Keep**.
+- You edit settings owned by a preset slot.
+
+It can also show when you remove a camera or world in Blender.
 
 Each mismatch gets a ✓ / ↩ pair. **✓** keeps your change and writes it into the cascade. **↩** throws it away and re-applies the cascade value.
 
-Changed the camera or world in Blender's own UI? The drift row then also offers **{{ op('tks.apply_scene_camera_to_cascade').bl_label }}** and **{{ op('tks.apply_scene_world_to_cascade').bl_label }}**. Each asks which tier should keep the value.
+For a camera or world you picked, **✓** opens a menu. It asks which tier should keep the value.
 
 ??? tip "Which one to click"
     **✓** when the change was deliberate and should stick to this shot.

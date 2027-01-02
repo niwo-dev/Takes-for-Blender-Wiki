@@ -10,9 +10,14 @@ Open it when the viewport stutters, a switch feels slow, or a problem report nee
 
 ## :material-map-marker: Where to Find It
 
-Monitoring is hidden by default. Switch on **{{ pref('show_monitoring').label }}** under **Preferences → Takes for Blender → Interface → Panels**.
+Monitoring is hidden by default, and so is its setting. To show it:
 
-Then open the panel drop-down, point at **Monitoring** and pick a view. Switch the setting off to hide it again.
+1. Open **Preferences → Add-ons → Takes for Blender**.
+2. Open the **≡** menu right of the **Search** field.
+3. Switch on **{{ pref('show_advanced').label }}**.
+4. Switch on **{{ pref('show_monitoring').label }}** under **Interface → Panels**.
+
+Then open the panel drop-down, point at **Monitoring** and pick a view. Switch **{{ pref('show_monitoring').label }}** off to hide it again.
 
 **Settings** in the same drop-down opens the add-on preferences.
 
@@ -37,11 +42,11 @@ Then open the panel drop-down, point at **Monitoring** and pick a view. Switch t
 
 ## :material-file-tree: Process Tree Hierarchy
 
-Processes sit in twelve feature groups. Each group has a master toggle and a chevron to expand it.
+Processes sit in thirteen feature groups. Each group has a master toggle and a chevron to expand it.
 
 The status dot tells you the state: green alive, amber slow, red overheating, grey dead, blue idle. A switched-off process is dimmed.
 
-Click a row to switch that one process off. Disabled rows stop firing until you switch them back on.
+Click the eye icon on a row to switch that one process off. It stops running until you switch it back on.
 
 ??? info "What each group tracks"
     | Group | Tracks |
@@ -55,7 +60,8 @@ Click a row to switch that one process off. Disabled rows stop firing until you 
     | **Variant Switch** | Variant defaults, View Layer switch hook. |
     | **Value Lock** | The Value Lock process. |
     | **Batch Render** | Foreground and background render monitoring. |
-    | **Render Presets** | Nothing yet: no process runs in this group. |
+    | **External Files** | Watching the external files. |
+    | **Render Presets** | Forgetting unsaved preset edits on file load. |
     | **Sequencer** | Sequencer frame follow. |
     | **Parent Borrow** | Forgetting borrowed parent state on file load. |
 
@@ -69,19 +75,18 @@ Use it to silence a whole subsystem without restarting Blender. Switch it back o
 
 Every click flips live state — no restart needed.
 
-Click a single row{{ ui_mark(1) }} for one process, a group's master switch{{ ui_mark(2) }} for the whole bucket, or a chevron{{ ui_mark(3) }} to fold a group.
+Click the eye icon on a row{{ ui_mark(1) }} for one process, a group's master switch{{ ui_mark(2) }} for the whole group, or a chevron{{ ui_mark(3) }} to fold a group.
 
 {{ ui_view('monitoring-process', 600, marks=['Adoption Card Stand-Down', ('tks.pm_toggle_feature', 'Core'), ('tks.pm_toggle_group_expand', 'Core'), 'tks.clear_pycache']) }}
 
 ??? tip "Modifier clicks"
     | Shortcut | Action |
     |----------|--------|
-    | Click a process row | Toggle that one process on or off. |
-    | ++shift++ + click a row | Range-toggle, from the last row you clicked down to this one. |
-    | ++alt++ + click a row | Invert all — every row flips its state. |
+    | Click a process's eye icon | Toggle that one process on or off. |
+    | ++shift++ + click an eye icon | Range-toggle, from the last eye icon you clicked to this one. |
+    | ++alt++ + click an eye icon | Invert all — every listed process flips its state. |
     | Click a group master switch | Flip every process in that group together. |
     | ++shift++ + click a chevron | Expand or collapse **all** groups at once. |
-    | ++ctrl+i++ | Invert the multi-selection (generic list shortcut). |
 
     Full list on [Keyboard Shortcuts](../interface/hotkeys.md).
 
@@ -90,7 +95,7 @@ Click a single row{{ ui_mark(1) }} for one process, a group's master switch{{ ui
 ??? tip "Bisecting viewport lag"
     Switch groups off one at a time, scrub the timeline after each, and watch the
     heartbeat and exec-time columns. When the stutter disappears, the group you just
-    switched off is the culprit. Then click single rows to find the exact process.
+    switched off is the culprit. Then click single eye icons to find the exact process.
 
 ## :material-cog: Process Monitor Settings { #process-monitor-settings }
 
@@ -102,11 +107,15 @@ Select a timer row and the popup adds its name and an **Interval (s)** field. It
 
 ## :material-restart: Restart Processes
 
-If a row that should be ticking shows no heartbeat, click **Restart Processes**.
+The **Auto-Restart Watchdog** is on by default. While it is on, dead processes come back on their own, and a plain click on **Restart Processes** does nothing.
 
-It brings every dead process back in one pass and tells you how many it revived. While some are dead, a red **Restart N Dead** button also appears under the list.
+To restart by hand, when a row that should be ticking shows no heartbeat:
 
-++alt++-click the same button to toggle the **Auto-Restart Watchdog**. While it is on, dead processes come back on their own and a plain click does nothing. Click again for manual restarts.
+1. ++alt++-click **Restart Processes** to turn the watchdog off.
+2. Click **Restart Processes**. It restarts the timers and tells you how many.
+3. ++alt++-click it again to turn the watchdog back on.
+
+While some processes are dead, a red **Restart N Dead** button also appears under the list. It works the same way.
 
 ## :material-restore: Undo Monitor
 

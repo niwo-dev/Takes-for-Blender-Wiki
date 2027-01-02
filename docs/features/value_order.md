@@ -24,21 +24,18 @@ Step 6 is the strongest. Open the fold for one example each.
     1. **Blender's value.** Nothing else is set, so the lamp keeps the power the file holds.
     2. **Default preset.** No level holds a Render preset, so the Default preset from the preferences applies. See [Default Presets](render_presets.md#default-presets).
     3. **Levels.** **Global** says Camera A. Take 7 says Camera B. Take 7 shows Camera B, every other take shows A. The six levels are Global, Scene Group, Scene, View Layer Group, View Layer and Take. See [The Cascade](cascade.md#override-tiers).
-    4. **A hand-set object.** You set a logo's **Mode** to **This Take** or **All Takes**. Takes leaves its action alone when you switch. Under **Rest Mode** or **Parent Borrow** the object shows its own action only, keeps its shape keys, and unkeyed values stay as the mode left them. See [Keep an Object's Own Animation](../workflows/keep_an_objects_own_animation.md).
+    4. **A hand-set object.** You set a logo's **Mode** to **This Take** or **All Takes**. Takes leaves its action alone when you switch. Under **Rest Mode** or **Parent Borrow** the mode's action also rules its transforms. Its shape keys, data and materials stay as they are. See [Keep an Object's Own Animation](../workflows/keep_an_objects_own_animation.md).
     5. **A mode.** While **Rest Mode** is on, every layer shows its neutral baseline, whatever the levels say. While **Still Mode** is locked on, every take uses the kind you chose. While **Multi-Cam** is on, the take's camera field only reads out the camera the cuts put on screen. **Value Lock**, **Variant Live** and **Isolate** (the camera visibility mode) work the same way. See [The Modes](modes.md).
     6. **Animation.** The lens has keys. A preset wants 50 mm. The keys win.
 
 ??? info "Three things that are not steps"
     - **Preset files** only store a value. The four storage places (**Add-on**, **Project**, **Shared**, **Local**) only decide which file of one name is read.
     - **Preferences** decide when and how things apply. Only the Default preset holds a value.
-    - **A pick made in Blender itself** is not a step. It is a way to set a level's value: the drift row offers to write it into the level you choose. See [Cascade & Preset Drift](cascade.md#cascade-preset-drift).
+    - **A pick made in Blender itself** is not a step. It is a way to set a level's value. By default Takes writes it on the Scene level, or on a deeper level that already sets one. With **When Unassigned** set to **Keep**, the drift row offers you the level. See [Cascade & Preset Drift](cascade.md#cascade-preset-drift).
 
 ## :material-layers-triple: On One Level { #on-one-level }
 
 On one level, the level's own value comes first, then its [rule](rules.md). Then the same two on the level above.
-
-!!! note "Planned"
-    Not built yet. Today an output rule's presets apply only when no level holds a preset of that kind.
 
 ## :material-eye: Where a Value Comes From { #where-a-value-comes-from }
 

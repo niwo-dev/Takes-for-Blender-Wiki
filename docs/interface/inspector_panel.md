@@ -25,20 +25,20 @@ The Watchlist stays on top and shows managed objects{{ ui_mark(1) }}. The button
 
     Above all three, the Watchlist lists managed and pinned objects, each with its animated parts as child rows.
 
-The switch time badge on the action row gives the full time of the last view layer switch, with the add-on's share in brackets, such as "365ms (190ms)". It reads the same with the step row open or closed. In a narrow row it shows the full time alone.
+To see how long the last view layer switch took, turn on **{{ pref('show_switch_details_button').label }}** under *Preferences > Interface > [Columns](../preferences/ui.md#columns)*. That page shows with [Show Advanced](../preferences/index.md#show-advanced) on. Then click the hourglass beside the Watchlist.
 
 ## :material-pin: Managed vs. Pinned
 
 A **managed** object takes its action from the cascade of the active View Layer.
 
-A **pinned** object keeps its own action instead. Click the **pin icon** on a row to pin it.
+A **pinned** object keeps its own action instead. To pin one, click the dot at the right end of its row. The dot changes to a **T**. Click the **T** to unpin.
 
 ??? warning "Unpinning replaces the action"
-    Unpinning an object that has an action opens a confirmation dialog, because the
-    cascade assignment then replaces that action.
+    Unpinning gives the object the action of the take at once, with no question.
+    Ctrl+Z takes it back.
 
 ??? tip "Pinning many objects at once"
-    - **Pin Selected** pins every selected object on the **current** View Layer. Pinned
+    - **Pin Selected** (the **+** button beside the Watchlist) pins every selected object on the **current** View Layer. Pinned
       objects are skipped by cascade action and slot assignment and by auto-rename, so
       you manage their actions by hand. Already-pinned objects are left alone.
     - **{{ op('tks.remove_from_watchlist').bl_label }}** does the reverse: it takes the
@@ -72,8 +72,8 @@ The row menu beside the list{{ ui_mark(4) }} is greyed out until you select a ro
 
 ??? tip "Filters"
     Two header buttons narrow the list: **Pinned filter** shows only pinned objects,
-    **Unpinned filter** only managed ones. A filter icon is greyed out when its count
-    is zero.
+    **Unpinned filter** only managed ones. A filter shows only while its count is
+    above zero, or while it is on.
 
     The stats row above the Watchlist, Actions and Slots lists carries a filter button, **{{ op('tks.clear_watchlist_filters').bl_label }}**, that switches every filter of that list off.
 
@@ -85,15 +85,15 @@ A **bright** icon has an action, a **dimmed** one has none. Click an icon to ope
 
 ## :material-play-box-multiple: Actions & Slots
 
-Select an object, then pick **Actions & Slots** under the Watchlist{{ ui_mark(1) }}.
+Pick **Actions & Slots** under the Watchlist{{ ui_mark(1) }}.
 
-The **Actions** list holds every action referencing it{{ ui_mark(2) }}. The **Slots** list holds the slots inside the active action{{ ui_mark(3) }}. Double-click a name to rename it.
+The **Actions** list holds every Action in the file{{ ui_mark(2) }}. The **Slots** list holds the slots inside the active action{{ ui_mark(3) }}. Double-click a name to rename it.
 
 {{ ui_view('inspector-lists', 600, marks=['tks_inspector_content', ('CubeAction', 'Actions'), ('Cube', 'Slots (CubeAction)')]) }}
 
 ### :material-plus-box: Creating & Removing Actions
 
-**New Action** makes an empty action, names it from your [Smart Naming](../features/smart_output.md) template and assigns it.
+**New Action** makes an empty action and names it from your [Smart Naming](../features/smart_output.md) template. Started from an object's popover, it also assigns it.
 
 **{{ op('tks.remove_action').bl_label }}** deletes the Action itself.
 
@@ -166,7 +166,7 @@ The slot controls sit inline on each slot field and in the **Slots** list below.
     | **{{ op('tks.paste_slot_keys').bl_label }}** | In the settings menu. Pastes those keyframes into the selected slot, **replacing** whatever it held. With Copy, this moves animation between slots without touching the Actions. |
 
 ??? info "Assigning a slot by hand"
-    Click the slot field on any row or sub-data popover to run **Select Slot**. It opens
+    Click the **▾** button at the start of a slot row to run **Select Slot**. It opens
     a searchable popup of every slot in the target's current Action, filtered to slots
     that match the datablock's type, and assigns the one you pick. With no Action — or
     no compatible slot — the popup says so and assigns nothing.
@@ -201,7 +201,7 @@ The Swap List swaps single material slots, with no variant setup. It lives in th
 One row is one material slot on one object, and the material to show there instead. Each take keeps its own rows, so every take can wear its own look.
 
 1. Highlight the object's row in the Watchlist.
-2. Open the row menu and pick **{{ op('tks.msw_add_object').bl_label }}**. A **Material Swap** part appears under the object.
+2. Open the row menu and pick **Add Material Swap**. A **Material Swap** part appears under the object.
 3. Select that part. Every material slot of the object shows as a row under the list.
 4. On a row, pick the material to swap to. The left side shows what the slot holds without the swap.
 
@@ -210,13 +210,13 @@ Clear the swap and the slot goes back to the mesh, so a variant owns it again.
 ??? info "The buttons"
     | Button | What it does |
     |---|---|
-    | **{{ op('tks.msw_add_object').bl_label }}** | In the row menu of an object row that has no swap yet: adds the object to the list. |
+    | **Add Material Swap** | In the row menu of an object row that has no swap yet: adds the object to the list. |
     | **{{ op('tks.msw_remove_object').bl_label }}** | In the row menu of the **Material Swap** row: removes the object and all its rows. Every swapped slot goes back to its original material first. |
     | **{{ op('tks.msw_remove_slot').bl_label }}** | Removes the material slot from the object. When more than one take swaps it, they are named first. |
 
 ### :material-help-rhombus: Settle Lost Swap & Settle Lost Slot { #settle-lost-swap }
 
-Both dialogs open when you answer **Move To Slot** on a swap whose material slot was removed. **{{ op('tks.msw_settle_orphan').bl_label }}** moves one Take's swap. **{{ op('tks.msw_settle_slot').bl_label }}** moves the swap for every Take that used the slot.
+A removed material slot leaves its swaps lost. Answer **Move To Slot** (one Take) or **Move All To Slot** (every Take) to open a dialog. **{{ op('tks.msw_settle_orphan').bl_label }}** moves one Take's swap. **{{ op('tks.msw_settle_slot').bl_label }}** moves the swap for every Take that used the slot.
 
 Each dialog shows the material, or the Take count, and one field, **Slot**. Enter the number of the slot that takes the swap. The other two answers, putting the slot back and letting the swap go, need no dialog. See [the fold below](#swap-list-removed-elsewhere).
 
@@ -228,31 +228,38 @@ Each dialog shows the material, or the Take count, and one field, **Slot**. Ente
     slot back, move the swap to another slot, or let it go.
 
     **{{ op('tks.msw_restore_all').bl_label }}** puts every removed slot back, each with its
-    material and its swap. **{{ op('tks.msw_accept_all').bl_label }}** lets every such swap go.
+    material and its swap. **Drop All Swaps** lets every such swap go.
 
 ## :material-call-merge: Reconciling with the Cascade
 
-A managed object whose action differs from the cascade's gets a warning badge on its row.
+A managed object whose action differs from the cascade's is **mismatched**. **Merge All into Cascade** fixes every mismatched object at once:
 
-**Merge All into Cascade**, in the Objects list's settings menu, fixes every flagged object at once.
+1. Select an object row in the Watchlist.
+2. Open the menu beside the Watchlist and pick **Watchlist Settings**.
+3. Click **{{ op('tks.bulk_merge_into_cascade').bl_label }}**.
 
 ??? info "What the merge does"
-    The button appears only when at least one object mismatches.
+    The button is greyed out while no object is mismatched.
 
-    It merges each flagged object's keyframes into the current View Layer's
+    It merges each mismatched object's keyframes into the current View Layer's
     [Cascade Action](../features/cascade.md), writing every object into its matching
     slot. Pinned objects are untouched, and merged objects return to cascade-managed
     state.
 
 ??? note "Unpinning does not merge"
-    Unpinning a mismatched object does **not** carry its keys over — the cascade
-    assignment simply replaces its action. That is what the unpin confirmation warns
-    about, see [Managed vs. Pinned](#managed-vs-pinned). Run **Merge All into Cascade**
-    first if you want to keep those keyframes.
+    Unpinning does **not** carry an object's keys over. The take's action replaces
+    its own, see [Managed vs. Pinned](#managed-vs-pinned).
+
+    **Merge All into Cascade** does not touch pinned objects. To keep a pinned
+    object's keys, merge its old Action into the cascade Action first:
+
+    1. Click the old Action in the **Actions** list.
+    2. Open the row menu and pick **Merge Actions...**.
+    3. Pick **An existing action** and choose the cascade Action.
 
 ## :material-broom: Clean Empty
 
-Sessions leave behind slots and actions that hold no animation. Three buttons prune them.
+Sessions leave behind slots and actions that hold no animation. Three buttons prune them. Find them in the row menus of the Actions and Slots lists.
 
 ??? info "The three cleanup buttons"
     Each shows a preview of what it will remove first, toggleable in
@@ -262,7 +269,7 @@ Sessions leave behind slots and actions that hold no animation. Three buttons pr
     | -------- | ------- |
     | **Clean Empty Slots** | Removes empty, unbound slots in the current filtered view. Slots still assigned to a datablock are kept. |
     | **Clean Empty Actions** | Removes Actions that have no slots left. Fake-user-protected and cascade-bound Actions are skipped. |
-    | **Clean Empty** | The combined sweep: empty slots first, then any Action left with no slots. The one-click tidy-up. |
+    | **Clean Empty Slots + Actions** | The combined sweep: empty slots first, then any Action left with no slots. The one-click tidy-up. |
 
 ??? note "Bound data is always safe"
     No cleanup button touches a slot that is still assigned to a datablock, or an Action
@@ -309,7 +316,7 @@ Each override takes the place of its linked object in your collections, and the 
 
 ??? info "Where else the menu lives"
     - **Watchlist row menu.** The menu beside the watchlist offers **Library Override** for the highlighted row, or the ticked rows in multi-select, and **Library Override All** for every linked object in the watchlist. It shows only while some watched object waits.
-    - **{{ op('tks.show_linked_in_outliner').bl_label }}.** In the same menu, when the active object waits: selects it and shows it in every Outliner.
+    - **{{ op('tks.show_linked_in_outliner').bl_label }}.** In the same menu, when the highlighted object waits: selects it and shows it in every Outliner.
 
 ??? note "Locked overrides still wait"
     Blender refuses to edit a locked override. So an object that is only locked still counts as waiting, until you make it editable with one of the choices above.
@@ -368,12 +375,12 @@ In it you step the frame{{ ui_mark(1) }} and show only keyed channels{{ ui_mark(
 ??? info "The modifier matrix"
     | Click | Scope |
     |-------|-------|
-    | Click | Keys of the **selected target type** at the **current frame**. |
-    | ++alt++ + click | Keys of **all target types** at the current frame. |
-    | ++shift++ + click | Keys of the selected target type across the **whole timeline**. |
-    | ++shift+alt++ + click | **Everything** — all target types, whole timeline. |
+    | Click | Keys of the **selected part** at the **current frame**. On an object row: every part of that object. |
+    | ++alt++ + click | Keys of **every animated object** in the scene, plus Scene and World, at the current frame. |
+    | ++shift++ + click | Keys of the selected part or object across the **whole timeline**. |
+    | ++shift+alt++ + click | **Everything** — the ++alt++ reach, across the whole timeline. |
 
-    A confirmation dialog guards it, toggleable in *Preferences > Interface > Confirmations*.
+    A confirmation dialog guards it. *Preferences > Interface > Confirmations* can switch it off only for one part at the current frame.
 
 ### :material-bookmark-multiple: Bookmarks shelf
 
@@ -383,7 +390,7 @@ Bookmarked target types stay switchable even with no keyframes, so your favourit
 
 ## :material-keyboard: Hotkeys
 
-With the Inspector focused, ++f2++ renames and ++del++ deletes. ++shift++-click **Find Action** to search Scene & World datablocks, and ++alt++-click it to turn **Follow Selection** on or off.
+++del++ deletes in the Actions and Slots lists. Double-click a name to rename it. ++shift++-click **Find Action** to search Scene & World datablocks, and ++alt++-click it to turn **Follow Selection** on or off.
 
 Full list: [Keyboard Shortcuts](hotkeys.md)
 
@@ -392,14 +399,14 @@ Full list: [Keyboard Shortcuts](hotkeys.md)
 Every switch that changes what the Inspector shows.
 
 ??? info "Every Inspector switch"
+    The checkboxes sit under **Show Columns:** in the row menu of each list. For the Watchlist, pick **Watchlist Settings** there first.
+
     | Setting | What it does |
     | --- | --- |
-    | **Show Action Column** | Show the Action column in Objects list |
-    | **Show Action Name** | Show parent action name in Slots list (when standalone) |
-    | **Show Action Name Text** | Show action name text next to the icon (disable for icon-only with tooltip) |
-    | **Show Fake User** | Show fake user status in Watchlist |
-    | **Show Key Count** (Slots list) | Show keyframe count in Slots list |
-    | **Show Key Count** (Watchlist) | Show keyframe count in Watchlist |
-    | **Show Pin Column** | Show the Pin column in Objects list |
-    | **Show Slot Column** | Show the Slot column in Objects list |
-    | **Show Slot Count** | Show slot count in Watchlist |
+    | **Pin** (Watchlist) | Show the dot, **T** or **A** at the right end of each object row |
+    | **Slot Count** (Actions list) | Show how many slots each Action has |
+    | **Key Count** (Actions list) | Show how many keyframes each Action has |
+    | **Fake User** (Actions list) | Show the user count, which you click to set fake user |
+    | **Key Count** (Slots list) | Show how many keyframes each slot has |
+    | **Action** (Slots list) | Show each slot's Action. Offered only while no Actions list is open |
+    | **Action Name** (Slots list) | Show the Action's name beside its icon. Offered only while **Action** is on |

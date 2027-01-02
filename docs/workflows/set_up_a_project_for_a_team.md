@@ -9,15 +9,15 @@ When your settings and presets should travel with the `.blend` instead of living
 
 1. Save your `.blend` where the project lives.
 2. Open *Preferences ▸ Data ▸ Add-on*.
-3. Click **{{ op('tks.init_project_prefs').bl_label }}**.
-4. Carry on working. Your settings now save beside the file.
+3. Set **Save Mode** to *Project*.
+4. Click **Initialize Project Preferences**.
+5. Carry on working. Your settings now save beside the file.
 
 You now have a project anyone can open with the same setup.
 
 ??? info "What that one button did"
     It made a **presets** folder next to your `.blend`, linked it through the
-    scene's World, switched **Save Mode** to *Project*, and wrote your current
-    settings there.
+    scene's World, and wrote your current settings there.
 
     Because the link rides on the World, anyone opening that file loads the
     same settings — as long as their own Save Mode is on *Project*.
@@ -29,11 +29,11 @@ You now have a project anyone can open with the same setup.
 Project presets travel with one file. **Shared** presets are for a studio standard across many files.
 
 1. {{ ui_mark(1) }} Open *Preferences ▸ Data ▸ Storage*.
-2. {{ ui_mark(2) }} Point **Shared Presets Folder** at a folder everyone can reach.
+2. {{ ui_mark(2) }} Point **Shared** (under **Storage Locations**) at a folder everyone can reach.
 3. {{ ui_mark(3) }} Leave **Lock Shared Folder** on.
 4. Set **Master Default** under *Presets* to the tier new presets should go to.
 
-{{ ui_view('prefs-data-storage-neutral', 700, marks=['Storage', 'presets_shared_dir', 'tks.toggle_shared_presets_lock']) }}
+{{ ui_view('prefs-data-storage-neutral', 700, until='presets_local_dir', marks=['Storage', 'presets_shared_dir', 'tks.toggle_shared_presets_lock']) }}
 
 ??? info "The four tiers, and why Shared is locked"
     | Tier | Lives | Use it for |

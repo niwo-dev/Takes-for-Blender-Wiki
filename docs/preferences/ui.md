@@ -15,35 +15,41 @@ The sidebar and each Takes editor always keep their own open tab. A Takes editor
 | Setting | Default | Description |
 |---------|---------|-------------|
 | **Takes Panels** | Both | **Sidebar**, **Own Editor** or **Both**: show the Takes panels in the 3D View sidebar, in an own Takes editor, or in both. |
-| **Sidebar Start Tab** | Inspector | The tab the sidebar opens with (Context, Globals, Inspector or Batch Render), applied when Blender starts and after a file is opened. Greyed while **Takes Panels** is **Own Editor**. |
+| **Sidebar Start Tab** | Inspector | The tab the sidebar opens with (Context, Globals, Inspector, Batch Render or External Files), applied when Blender starts and after a file is opened. Greyed while **Takes Panels** is **Own Editor**. |
 | **Editor Start Tab** | Context | The tab the Takes editor and the Takes window open with. Greyed while **Takes Panels** is **Sidebar**. |
+
+**Sidebar Start Tab** and **Editor Start Tab** show only with [Show Advanced](index.md#show-advanced) on.
 
 ## :material-comment-question: Confirmations
 
-Every confirmation dialog can be switched off here. All default to **on**.
+Most confirmation dialogs have a switch here. All default to **on**. The groups of switches show only with [Show Advanced](index.md#show-advanced) on.
 
-A few dialogs, such as Remove from Watchlist, Add Cut on a taken frame and New Project Preferences, also carry **Don't remind me for this Blender session**. It lasts until you close Blender and is not saved.
+Most dialogs carry **Don't remind me**, for **This session** or **Today**. **This session** lasts until you close Blender.
 
-**{{ op('tks.confirm_dialogs_restore').bl_label }}** turns every confirmation back on and forgets the skips of this session.
+Most dialogs with a switch here also carry **Don't ask again**, which turns that switch off. Some do not, such as **Reset Shortcuts** and **Overwrite Existing Files**.
 
-??? info "Every confirmation, by group"
+**{{ op('tks.confirm_dialogs_restore').bl_label }}** turns every confirmation back on and forgets every skip, the **Today** ones too.
+
+??? info "Every switch, by group"
     | Group | Settings |
     |----------|----------|
-    | Context | Delete Selected Item (Tree), Delete Scene, Delete View Layer, Delete Scene Group, Delete View Layer Group, Delete Take, Marker Moved to a Free Frame. |
-    | Inspector | Remove from Watchlist, Delete Action, Delete Slot, Clean Empty Slots/Actions, Delete Keyframe. |
-    | Globals | Delete Tag, Delete Tag / Variant Group, Delete Variant, Delete Bookmark, Delete Custom Token. |
-    | Batch Render | Start Batch Render, Overwrite Existing Files. |
-    | System | Orphan Cleanup, Override Persistence, Shortcut Override. |
+    | Context | Delete Take, Delete Several Ticked Takes, Delete Scene, Delete View Layer, Delete Selected Item (Tree), Delete Selected Item (Context), Delete Scene Group, Delete View Layer Group, Delete Several Ticked Items, Marker Moved to a Free Frame. |
+    | Inspector | Remove from Watchlist, Delete Action, Delete Slot, Delete Animation Slot, Delete Rest Slot, Delete Rest Slots of Many Objects, Clean Up Empty Slots and Actions, Delete Keys at This Frame, Repair Blocked Shortcuts, Keep My Shortcuts, Clear Orphaned Camera Cuts, Clear Camera Cuts. |
+    | Globals | Delete Tag, Delete Tag / Variant Group, Delete Several Ticked Tag Rows, Delete Variant State, Delete Variant Product, Delete Variant Part, Delete Pool Material, Clear Bookmarks, Remove Custom Token. |
+    | Batch Render | Start Batch Render, Overwrite Existing Files / Overwrite Existing Files (Active View Layer). |
+    | System | Set Up Project Settings, Reset Preferences / Delete Settings File, Reset Shortcuts, Clear All Custom Properties, Clear Selected Property Patterns. |
     | Data Integrity | Rest State Protection. |
 
-    *Context* through *Batch Render* confirm the delete or start they are named
+    *Context* through *Batch Render* confirm the action they are named
     after. The last groups are less obvious:
 
     | Confirmation | What it guards |
     |--------------|----------------|
-    | **Orphan Cleanup** | Cleaning up unused add-on data. |
-    | **Override Persistence** | Property-persistence rules. It also gates deleting a preference config and resetting preferences to defaults. |
-    | **Shortcut Override** | Resetting the add-on's global hotkeys back to their defaults. |
+    | **Set Up Project Settings** | Creating project settings beside your `.blend`. |
+    | **Reset Preferences / Delete Settings File** | Resetting preferences to defaults, and deleting a settings file. |
+    | **Reset Shortcuts** | Resetting the add-on's global hotkeys back to their defaults. |
+    | **Clear All Custom Properties** | Removing every custom property from the file. |
+    | **Clear Selected Property Patterns** | Removing the ticked property patterns from the file. |
     | **Rest State Protection** | Edits to properties guarded by the Rest State (frame 0). |
 
 ### :material-information-outline: Info Boxes
@@ -67,7 +73,7 @@ Every box also carries a **✕** that hides its whole category everywhere at onc
 
 Row heights for the add-on's lists, from 5 to 30 rows.
 
-**Default Rows** is the master{{ ui_mark(1) }}. It applies to every list you have not given its own height. The lists sit in groups below it, such as **Context**{{ ui_mark(2) }} for the takes tree and **System**{{ ui_mark(3) }} for the monitors.
+**Default Rows** is the master{{ ui_mark(1) }}. It applies to every list you have not given its own height. The lists sit in groups below it, such as **Context**{{ ui_mark(2) }} for the takes tree and **System**{{ ui_mark(3) }} for the monitors. The groups with one row per list show only with [Show Advanced](index.md#show-advanced) on.
 
 {{ ui_view('prefs-ui-lists', 700, marks=['10', 'Context', 'System']) }}
 
@@ -75,10 +81,12 @@ Each list can follow the global row height or carry its own: **{{ op('tks.toggle
 
 ??? info "Lists you can override one by one"
     Scenes, View Layers, Takes Tree, Scene Groups, View Layer Groups, Takes,
-    Objects, Actions, Slots, Swap List, Swap Materials, Tags, Variants, Prompts,
-    Batch Queue, Process Monitor, Debug Log, Profiler, Preferences Setup.
+    Objects, Actions, Slots, Swap Materials, Tags, Variants, Prompts,
+    Batch Queue, Files, Used by, Process Monitor, Debug Log, Profiler, Preferences Setup.
 
 ## :material-table-column: Columns
+
+This tab shows only with [Show Advanced](index.md#show-advanced) on.
 
 Extra columns on the Inspector lists, all **on** at first. The expert icons below them are all **off** at first.
 
@@ -160,7 +168,9 @@ A status banner drawn directly in the 3D viewport. One coloured pill per active 
 
 It keeps a mode — or a busy pause — visible even when the Takes panel is closed.
 
-The tab has three topics. **Banner** holds **Placement** and **Content**. **Diff State** holds its own marks and colours, described on the [Diff State](../features/diff_state.md) page. **Mode Row** stands alone at the bottom.
+The tab has three topics. **Banner** holds **Placement** and **Content**. **Diff States** holds its own marks and colours, described on the [Diff State](../features/diff_state.md) page. **Mode Row** stands alone at the bottom.
+
+**Diff States** and **Mode Row** show only with [Show Advanced](index.md#show-advanced) on. Without it, **Banner** shows only **Anchor**, **Scale** and **Show Mode Badges**.
 
 ### :material-map-marker: Placement
 
@@ -199,11 +209,13 @@ A mode toggle only *allows* its pill — the pill shows only while that mode is 
 
 ### :material-gesture-tap-button: Mode Row
 
-The seven mode buttons at the top of the Takes panel: which ones you see, and what a plain click does.
+The mode row at the top of the Takes panel: which of the eight modes are buttons, and what a plain click does.
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| **Icons** | All on | One toggle per button, in the row's order. A hidden button stays in the [Mode Pie](../features/pie_menus.md#mode-pie). |
+| **Pinned** | Rest State, Value Lock, Autokey, Diff State | One toggle per mode. A pinned mode is a button. Pin six at most. An unpinned mode is a line of the **Modes** drop-down. |
+| **Show All Modes** | Off | Every mode is a button. The pins turn grey, but you can still change them. |
+| **Active Modes as Buttons** | On | A mode that is on shows as a button, even when it is not pinned. |
 | **Still Mode** (click) | Last Used | What a plain click switches on: the kind it was in when you switched it off, or always **Still** or **Animation**. |
 | **Timeline** (click) | Last Used | Same for the Timeline: last used, or always **Frame Sync**, **Scene Follow** or **Viewport Preview**. |
 | **Diff State** (click) | Last Used | Same for Diff State: last used, or always **Drift State**, **Take State**, **Parent State**, **Rest State** or **All**. |
@@ -216,13 +228,15 @@ What a tooltip shows when you hover a button.
 
 | Setting | What it does |
 |---|---|
-| **Show Explanation in Tooltips** | Off hides the long text and keeps the one-line purpose |
+| **Show Explanation in Tooltips** | Off drops the sentence that explains the button and keeps what is set. With nothing set, the sentence stays |
 | **Show Shortcuts in Tooltips** | Off hides the key list under the text |
 | **Value Style** | **Value First** puts what is set at the top, purpose underneath; **Plain** keeps the purpose first |
 
 ## :material-translate: Language
 
 Which technical terms stay in English while the rest of the interface is translated. The interface language itself follows Blender's own setting.
+
+The term list and your own terms show only with [Show Advanced](index.md#show-advanced) on.
 
 | Control | What it does |
 |---|---|
@@ -244,13 +258,10 @@ Everything on the Interface tab, in one place.
     | Setting | What it does |
     | --- | --- |
     | **All** | Show every icon of the All list. They fold only in a very narrow panel. Off at first. Found in: Tree |
-    | **Batch Operations** | Confirm before starting a Batch Render. Found in: Batch Render tab |
-    | **Default Folder** | Default folder pattern for Smart Output reset button |
-    | **Delete Group** | Confirm before deleting a Group from the Split View lists. Found in: Context tab (Tree) |
+    | **Delete Tag / Variant Group** | Confirm before deleting a tag or variant group. Found in: Globals |
     | **Diff State Click** | Which kind a plain click on the Diff State button switches on |
     | **Divider** | Draw a thin line between the names and the icons of every row. On at first |
     | **Editor Start Tab** | The tab the Takes editor and the Takes window open with |
-    | **F12 / Ctrl+F12 (Native)** | Play sound after Blender's built-in F12 / Ctrl+F12 render finishes (any render not started by the Takes add-on) |
     | **Frame Budget** | How much time Auto may spend rebuilding outlines in a single frame. One frame at 60 frames per second is about 17 milliseconds, so half of that leaves the other half for Blender's own drawing |
     | **{{ pref('default_tree_line_strength').label }}** | How strong the plain tree lines and the divider read, in percent. 100 % at first |
     | **{{ pref('default_twin_mark').label }}** | Mark the View Layers that share the active View Layer's action |
@@ -260,13 +271,13 @@ Everything on the Interface tab, in one place.
     | **{{ pref('show_preset_info_icon').label }}** | Show an info icon on a preset row whose values are also animated. Off at first. Found in: Columns |
     | **Shape Refresh** | How eagerly a marked outline follows a shape that is being deformed, by a shape key or anything else. Auto measures what each object costs and lets the cheap ones keep up while the heavy ones wait for playback to stop |
     | **Shared Action Color** | Color of the bar marking View Layers that share the active action |
-    | **Show In Mode Row** | Show the Diff State switch in the Takes mode row |
     | **Show In Overlays Menu** | Show the Diff State switch in Blender's own Overlays menu |
     | **{{ pref('tree_icon_sets_as').label }}** | Drop-down or buttons for the icon sets in the tree title. Found in: Tree |
     | **Sidebar Start Tab** | The tab the 3D View sidebar opens with |
     | **Source Button** | Show the info button at the end of each Inspector Channels row. Off at first. Found in: Columns |
     | **{{ pref('default_tree_line_width').label }}** | Thin, Medium or Wide for the tag line and the shared-action mark |
     | **Spacing** | Tight, Normal or Wide space between the icons. Tight at first |
+    | **Start Batch Render** | Confirm before starting a Batch Render. Found in: Batch Render |
     | **Still Mode Click** | Which kind a plain click on the Still Mode button switches on |
     | **Swap Materials List** | How many rows the Swap List shows for materials |
     | **{{ pref('show_switch_details_button').label }}** | Show the button for the last take switch's steps beside the Watchlist. Off at first. Found in: Columns |

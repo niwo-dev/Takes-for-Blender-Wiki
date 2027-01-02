@@ -25,13 +25,14 @@ The menu button at the right of the top row lists the modes under **Globals**. E
 | {{ ui_mark(5) }} **Prompts** | text | The assistant's saved [prompts](prompts.md). |
 
 ??? question "Looking for the Rest Action?"
-    It is not in this panel. The **Rest Action** picker sits in the header of the
-    Takes tree, and **Auto-Mirror Keyframes** lives in
-    *Preferences > Workflow*. Full detail on [Rest State](rest_state.md).
+    It is not in this panel. ++shift++ + click the **Rest State** button (ghost
+    icon) in the top row to open the **Rest Action** picker.
+    **Auto-Mirror Keyframes** lives in *Preferences > Workflow*. Full detail on
+    [Rest State](rest_state.md).
 
 ## :material-palette-swatch: Presets Mode
 
-Eight preset rows, each with its current assignment{{ ui_mark(1) }}, dirty indicator{{ ui_mark(2) }} and revert button{{ ui_mark(3) }}:
+Eight preset rows, each showing its preset{{ ui_mark(1) }}. When settings differ from it, a red save button{{ ui_mark(2) }} opens a menu to save the changes. The revert button{{ ui_mark(3) }} undoes them.
 
 Render • Output • File Output • View Layer • Color Management • Camera • World • Material
 
@@ -42,11 +43,11 @@ Click any preset to open its picker. Click the **X**{{ ui_mark(4) }} at the end 
 ??? note "Where's Bookmark?"
     The ninth preset category, **Bookmark**, is deliberately not part of this
     grid — it is a render-config overview, while bookmark save / revert lives
-    in the Inspector's Watchlist.
+    in the Inspector's **Channels** view.
 
 ## :material-swap-horizontal: Variants Mode
 
-Shows the [Variant Switch](variant_switch.md) tree: Products → States → Parts → Material Pools.
+Shows the [Variant Switch](variant_switch.md) tree. Each Product holds **States**, **Parts** and **Materials**. Each Materials row has its own pool.
 
 ## :material-tag-multiple: Rules & Tags
 

@@ -14,7 +14,7 @@ Keys shared by several lists are focus-aware: only the active list reacts.
 
 | Shortcut | Action |
 |----------|--------|
-| {{ keys('wm.call_menu_pie') }} | **Navigation Pie Menu** — eight slots, all reassignable. |
+| ++ctrl+shift+c++ | **Navigation Pie Menu** — eight slots, all reassignable. |
 | ++f12++ | **F12 Render Pie** — pick a render scope before rendering. Off by default. |
 | ++i++ | **Keyframe Pie** — replaces Blender's native insert menu. Off by default. |
 | ++alt+i++ | **Clear Pie** — a pie of keyframe-clearing actions. Off by default. |
@@ -49,13 +49,13 @@ Keys shared by several lists are focus-aware: only the active list reacts.
 | {{ keys('tks.global_new') }} | **New (smart)** | Adds what fits the selected row. On a View Layer: a Take. |
 | {{ keys('tks.global_new_menu') }} | **New (menu)** | Always opens the add menu instead. Takes Tree only. |
 | {{ keys('tks.global_add_menu') }} | **Add Menu** | Opens the full add menu. |
-| {{ keys('tks.global_group') }} | **Group** | Wraps the selection in a group. |
-| {{ keys('tks.global_ungroup') }} | **Ungroup** | Takes the selection out of its group. |
-| {{ keys('tks.global_retarget') }} | **Retarget** | Moves the selected item to another parent. |
+| {{ keys('tks.global_group') }} | **Group** | Wraps the selection in a group. Takes Tree and Tag Library only. |
+| {{ keys('tks.global_ungroup') }} | **Ungroup** | Takes the selection out of its group. Takes Tree and Tag Library only. |
+| {{ keys('tks.global_retarget') }} | **Retarget** | Moves the selected item to another parent. Takes Tree, Tag Library and Inspector slots. |
 | {{ keys('tks.global_duplicate') }} | **Duplicate** | Two bindings: full copy and linked copy. |
 | ++shift++ + right-click | **Row menu** | Opens the right-click menu of the highlighted Takes row. Not on empty tree space. |
 
-*The expand chevron on Scene, Group and View Layer rows answers to modifiers. Take rows are the end of a branch, so they carry no chevron. A double-click on a row's icon folds or unfolds that row in every list with sub-items, except the variant list. A double-click on the name still renames.*
+*The expand chevron on Scene, Group and View Layer rows answers to modifiers. Take rows are the end of a branch, so they carry no chevron. A double-click on a row's icon folds or unfolds that row in every list with sub-items. A double-click on the name still renames.*
 
 | Shortcut | Reach |
 |----------|-------|
@@ -106,7 +106,7 @@ only while both **Show Assigned Camera** and **Hide Other Cameras** are off. See
 
 | Shortcut | Action |
 |----------|--------|
-| ++f2++ | **Rename** the selected action or slot. |
+| Double-click the name | **Rename** the action or slot. |
 | ++del++ / ++x++ | **Delete** an action, slot or watchlist entry. Asks first. |
 | ++ctrl+i++ | **Invert** the multi-selection. |
 | ++shift+d++ | **Duplicate** the selected action. Always a full copy. |
@@ -125,7 +125,7 @@ only while both **Show Assigned Camera** and **Hide Other Cameras** are off. See
 
 ## :material-swap-horizontal: Variant Tree
 
-The Variant Tree takes the same [Tree Edits](#tree-edits) keys. **Delete** always keeps one State and one Part per Product.
+The Variant Tree takes the [Tree Edits](#tree-edits) keys, except **Group**, **Ungroup**, **Retarget** and **New (menu)**. **Delete** always keeps one State and one Part per Product.
 
 *On the variant cascade icons in the **Takes tree**:*
 
@@ -168,8 +168,7 @@ The Variant Tree takes the same [Tree Edits](#tree-edits) keys. **Delete** alway
 | ++alt++ + click | **{{ op('tks.show_rendered_image').bl_label }}** — open the image already rendered and saved for this View Layer, in the Render Result. Needs a finished render. |
 | ++ctrl++ + click | **Render & save** it through the queue. |
 | ++shift++ + click | Toggle the View Layers of its own group, or the scene's ungrouped View Layers when it has none. On a Scene or group icon it reaches only the rows of that level: the Scenes of its Scene Group, or the sibling groups. |
-| Click **Render All Previews** | Preview the selected View Layers. |
-| ++alt++ + click **Render All Previews** | Preview every View Layer in every scene. |
+| Click **Viewport** or **Render** in the **Previews** popover | Preview the View Layers that are on. The popover is in the tree's row menu. |
 
 ---
 
@@ -179,8 +178,8 @@ The Variant Tree takes the same [Tree Edits](#tree-edits) keys. **Delete** alway
 |----------|--------|
 | {{ keys('tks.render_jobs_popover') }} | **Render Jobs** — the overview of every job the batch would render. |
 | ++esc++ | Cancel the running batch render. |
-| ++alt++ + click a render scope row | Force-render every View Layer, even completed ones. |
-| ++alt++ + click the **Render** button | Force-reset a stuck render. |
+| Pick a row under **All Layers** in the render menu | Render every View Layer of that scene, or of all scenes, also those that are off. |
+| ++alt++ + click the **X** button under the **Render** button | Force-reset a stuck background render. |
 
 ---
 

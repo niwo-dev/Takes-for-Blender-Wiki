@@ -9,7 +9,7 @@ When a scene holds several cameras and you only want to see the one this take us
 1. Open the **Takes** tab in the 3D viewport sidebar (++n++).
 2. Hold ++shift++ and right-click any row in the Takes Tree.
 3. In the camera block of the menu, open the **Isolate** row and pick a mode.
-4. Switch takes.
+4. In *Preferences > Workflow > Automations > Cameras*, switch on **Hide Other Cameras** (off by default). It shows with [Show Advanced](../preferences/index.md#show-advanced) on.
 
 {{ ui_howto('isolate-single-camera') }}
 
@@ -24,6 +24,8 @@ The row shows the mode in force, so you can read it without opening the menu.
 | **Off** | Nothing changes on its own. **Isolate Active Camera** still works. |
 | **Single Camera** | Only the camera in use. On a [Multi-Cam](../features/multi_cam.md) take that is the camera under the playhead, and it follows as you scrub or play. |
 | **Multi Camera** | Every camera the take uses. On a Multi-Cam take, all of its marker cameras. |
+
+Other cameras are hidden only when **Hide Other Cameras** is on.
 
 **Off** is the default. The mode means the same thing on every take: whether a
 take is in [Still Mode](../features/still_mode.md) or not makes no difference.

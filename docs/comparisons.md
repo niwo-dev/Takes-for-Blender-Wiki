@@ -64,9 +64,10 @@ Polyviews is the lighter, faster route to a set of camera angles.
     visibility. It is direct, easy to pick up, and popular in ArchViz.
 
     Takes targets studio product work. It adds multi-material variants,
-    [per-tier overrides](features/cascade.md#override-tiers), and the
-    [Watchlist](interface/inspector_panel.md#watchlist-vs-channels), which warns you
-    before animation data goes missing during a View Layer switch.
+    [per-tier overrides](features/cascade.md#override-tiers), and
+    [Value Lock's Soft mode](features/value_lock.md#soft-mode). There, a
+    **Temporary Changes** warning tells you about changes you did not key,
+    before you switch.
 
 ---
 
@@ -124,5 +125,5 @@ Choose Takes when you want:
 
 - **Non-destructive overrides** — swap a material or an action without duplicating geometry.
 - **The cascade** — high-level settings flow down to every variation automatically.
-- **Data safety** — a warning before animation data is lost in a transition.
+- **A safety net** — in Value Lock's Soft mode, a warning lists changes you did not key.
 - **One panel** — shot manager, scene organizer, variant switcher and batch renderer in a single place.

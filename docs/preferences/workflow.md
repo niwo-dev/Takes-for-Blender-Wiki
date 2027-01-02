@@ -16,10 +16,12 @@ Seven sub-tabs: **Render**, **Automations**, **Syntax**, **Token**, **Hotkeys**,
 
 How renders name their files, and what you hear when they finish.
 
+Several of these settings show only with [Show Advanced](index.md#show-advanced) on. So do the **Render Jobs Popover** and **Play Sound For** sections.
+
 | Setting | Default | What it does |
 |---------|---------|--------------|
 | **{{ pref('smart_output_apply_to_f12').label }}** | Off | Let ++f12++ resolve Smart Output tokens. |
-| **Enable Render Sounds** | On | Play a sound when a render finishes. |
+| **Enable Render Completion Sounds** | On | Play a sound when a render finishes. |
 
 ??? info "Every Render setting"
     Four collapsible sections hold them: **Render Output**, **Render Jobs
@@ -34,14 +36,14 @@ How renders name their files, and what you hear when they finish.
     | **{{ pref('smart_output_render_version_scope').label }}** | enum | Per Scene | Where the `{rev}` render-version counter is stored: one shared by the whole scene, or one per view layer. |
     | **{{ pref('smart_output_render_version_padding').label }}** | int | 3 | How many digits a bare version gets — `v001`, `v01` or `v1`. |
     | **{{ pref('batch_job_log').label }}** | enum | Failed Jobs | Which batch render jobs write a log file beside their output: **Off**, **Failed Jobs** or **All Jobs**. The log names the settings the job rendered with, how it ended and, for a failure, the reason. A crashed job also keeps the last engine lines and Blender's crash report. **Open Log** in the [Render Jobs](../features/batch_render.md#render-jobs) popover opens it. |
-| **{{ pref('render_jobs_popup_position').label }}** | enum | At Cursor | Where the Render Jobs popover opens: at your mouse, top middle, or centre. |
-    | **{{ pref('render_jobs_popup_width').label }}** | int | — | How wide that popover opens. You can also drag its corner grip. |
-    | **Enable Render Sounds** | bool | On | Plays a notification sound when a render completes. |
+    | **Open Position** | enum | At Cursor | Where the Render Jobs popover opens: at your mouse, top middle, or centre. |
+    | **Width** | int | — | How wide that popover opens. You can also drag its corner grip. |
+    | **Enable Render Completion Sounds** | bool | On | Plays a notification sound when a render completes. |
     | **Sound Folder** | path | *(empty)* | Your own folder of sound files. Empty falls back to the bundled ones. |
     | **Success Sound** | enum | *(scanned)* | File played on a successful render. |
     | **Failed Sound** | enum | *(scanned)* | File played on a failed or cancelled render. |
 
-    The **play** button beside **Success Sound** and **Failed Sound** runs **{{ op('tks.preview_render_sound').bl_label }}**. It plays that sound, so you can hear it without rendering. It respects the **Enable Render Sounds** switch.
+    The **play** button beside **Success Sound** and **Failed Sound** runs **{{ op('tks.preview_render_sound').bl_label }}**. It plays that sound, so you can hear it without rendering. It respects the **Enable Render Completion Sounds** switch.
 
     **Play Sound For** picks which render flows ring. The master switch gates them
     all. Single-image renders (Ctrl+click, active View Layer, native F12) and batch
@@ -50,6 +52,8 @@ How renders name their files, and what you hear when they finish.
 ## :material-auto-fix: Automations
 
 The chores Takes does for you. Turn off anything you would rather do by hand.
+
+Many of these settings show only with [Show Advanced](index.md#show-advanced) on.
 
 ??? info "Autokey, Rest State and Actions"
     | Setting | Type | Default | Description |
@@ -66,13 +70,13 @@ The chores Takes does for you. Turn off anything you would rather do by hand.
 ??? info "Cameras, World, Previews and Presets"
     | Setting | Type | Default | Description |
     |---------|------|---------|-------------|
-    | **{{ pref('camera_unassigned_mode').label }}** (Cameras) | enum | Adopt into Scene (Native) | What happens when you pick a camera in the Properties editor or the viewport instead of through the cascade. Adopt it onto your adopt tier, preserve it untracked, or let the addon own the slot outright. |
+    | **{{ pref('camera_unassigned_mode').label }}** (Cameras) | enum | Adopt into Scene (Native) | What happens when you pick a camera in the Properties editor or the viewport instead of through the cascade. Adopt it onto your adopt tier, keep it without recording it, or let the addon own the slot outright. |
     | **{{ pref('camera_adopt_tier').label }}** (Cameras) | enum | Scene | Which tier an adopted camera lands on. Also the tier the [Camera needed](../features/cascade.md#needed-rows) chips write to. |
     | **Isolate** (Cameras) | enum | Off | Which cameras stay visible when you switch takes. **Off** changes nothing on its own, **Single Camera** shows only the camera in use and follows the playhead on a Multi-Cam take, **Multi Camera** shows every camera the take uses. Mirrored at the foot of the Takes Tree row menu. See [Show One Camera at a Time](../workflows/show_one_camera.md). |
     | **Show Assigned Camera** (Cameras) | bool | On | Reveals the camera this take uses. |
     | **Affect Containing Collection** (Cameras) | bool | On | Also reveals the collection that camera sits in, so a hidden collection cannot keep it off screen. |
-    | **Hide Other Cameras** (Cameras) | bool | On | Puts every other camera in the scene away. Hidden cameras stay hidden until you say otherwise. |
-    | **{{ pref('world_unassigned_mode').label }}** (World) | enum | Adopt into Scene (Native) | What happens when you assign a World in Blender's own Properties editor. **Adopt into Scene (Native)** records it on your adopt tier, so the tree knows about it and take switches keep it — Blender behaves like Blender. **Preserve** leaves it alone without recording it, and the [drift reminder](../features/cascade.md#cascade-preset-drift) stays visible. **Auto-clear (Strict)** gives the addon full ownership: with no World assigned anywhere in the tree, the scene's World is cleared. |
+    | **Hide Other Cameras** (Cameras) | bool | Off | Puts every other camera in the scene away. Hidden cameras stay hidden until you say otherwise. |
+    | **{{ pref('world_unassigned_mode').label }}** (World) | enum | Adopt into Scene (Native) | What happens when you assign a World in Blender's own Properties editor. **Adopt into Scene (Native)** records it on your adopt tier, so the tree knows about it and take switches keep it — Blender behaves like Blender. **Keep** leaves it alone without recording it, and the [drift reminder](../features/cascade.md#cascade-preset-drift) stays visible. **Auto-clear (Strict)** gives the addon full ownership: with no World assigned anywhere in the tree, the scene's World is cleared. |
     | **{{ pref('world_adopt_tier').label }}** (World) | enum | Scene | Which tier an adopted World lands on — Global, Scene Group, Scene, View Layer Group, View Layer or Take. Scene matches native Blender. Also the tier the [World needed](../features/cascade.md#needed-rows) resolve chips write to. |
     | **{{ pref('preload_viewlayers_mode').label }}** | enum | Off | Pre-builds view-layer dependency graphs quietly in the background, so your first switch to each take is instant. **Off**, **Automatic** (starts shortly after a file opens), or **Manual (button)** (adds a *Preload View Layers* button to the Takes tree sidebar). |
     | **{{ pref('rewarm_viewlayers').label }}** | bool | On | After a switch, re-builds the other Still-mode view layers in the background. See [Re-warm after a switch](../interface/context_properties.md#view-layer-preload). |
@@ -80,13 +84,19 @@ The chores Takes does for you. Turn off anything you would rather do by hand.
     | **{{ pref('rewarm_show_progress').label }}** | bool | Off | Draws a thin progress bar in the Navigation panel while layers re-warm. |
     | **{{ pref('preload_auto_open_panel').label }}** | bool | Off | With Automatic preload, opens the View-Layer Preload panel so you can watch progress. It closes itself when every layer is done. |
     | **Auto-rename Thumbnails on Name Change** | bool | On | Renames preview images alongside their source. |
-    | **Preset Changes** | enum | MANUAL | What happens when render, output or camera presets are edited live: **MANUAL** (warn), **DROP_REAPPLY** (discard), **ALWAYS_SYNC** (write back to the preset). |
+    | **Preset Changes** | enum | Manual | What happens when render, output or camera presets are edited live: **Manual** (warn), **Revert & Re-apply** (discard), **Always Sync** (write back to the preset). |
+
+    With **Isolate** on **Off**, the default, **Show Assigned Camera**,
+    **Affect Containing Collection** and **Hide Other Cameras** are greyed out.
+    A take switch then leaves camera visibility alone.
 
 ## :material-form-textbox: Syntax
 
+The **Syntax** sub-tab shows only with [Show Advanced](index.md#show-advanced) on.
+
 Name templates for everything the addon creates — actions, slots, takes, variants, presets.
 
-They use [Smart Output tokens](../features/smart_output.md). Every field has a **Build Syntax** button that opens the token builder.
+They use [Smart Output tokens](../features/smart_output.md). The arrow menu beside every field holds **Build Syntax**, which opens the token builder.
 
 The page groups the templates: **Actions**{{ ui_mark(1) }}, slots{{ ui_mark(2) }}, **Takes**{{ ui_mark(3) }}, **Variants**{{ ui_mark(4) }} and **Presets**{{ ui_mark(5) }}.
 
@@ -192,6 +202,8 @@ Names for takes, variants and saved presets.
 
 The token registry. Your [Custom Tokens](../features/custom_tokens.md) live here.
 
+The preset row and **Custom Tokens** show only with [Show Advanced](index.md#show-advanced) on.
+
 {{ ui_view('prefs-workflow-token', 700, marks=['Select', 'Custom Tokens', 'Built-in Tokens (reference)']) }}
 
 | Area | Holds |
@@ -204,7 +216,8 @@ The token registry. Your [Custom Tokens](../features/custom_tokens.md) live here
     Presets store your custom tokens across the Project, Local, Shared and Add-on
     storage tiers.
 
-    In **Custom Tokens** you add via **Add › Category / Token**, edit with the
+    First select or create a preset in the preset row. Then, in **Custom
+    Tokens**, add via **Add › Category**, then **Add › Token**. Edit with the
     pencil, rename a whole category by clicking its title, star ★ favourites,
     hide 👁 tokens from the grids, and delete with a confirmation. Each row shows
     what the token resolves to right now.
@@ -216,17 +229,21 @@ The token registry. Your [Custom Tokens](../features/custom_tokens.md) live here
     Sources, path rules, format specs, a tutorial and a 50-token example library
     are all on the [Custom Tokens](../features/custom_tokens.md) page.
 
+    To pick the token preset for files that have not picked one, open
+    [*Data > Presets*](data.md#default-presets). Use the **Tokens** row under
+    **Default Presets**.
+
 ## :material-keyboard: Hotkeys
 
-A read-only summary of the addon's keymaps. The full list is on [Keyboard Shortcuts](../interface/hotkeys.md).
+The add-on's shortcuts, grouped. Click a key field here to change it. The full list is on [Keyboard Shortcuts](../interface/hotkeys.md).
 
-**{{ op('tks.reset_hotkeys').bl_label }}** puts the add-on's global shortcuts back to their defaults.
-
-To change a binding, open *Edit > Preferences > Keymap* and search for the operator id (`tks.global_*` or `wm.call_menu_pie`).
+**Restore Default Shortcuts** puts the add-on's global shortcuts back to their defaults.
 
 ## :material-dots-circle: Pie & Misc
 
 Six pie menus, plus the Editor Scope, Add Context and Tokens settings.
+
+Most of this page, including all pie slot drop-downs, shows only with [Show Advanced](index.md#show-advanced) on.
 
 ??? info "How every pie works"
     Each pie uses a compass grid (NW / N / NE / W / E / SW / S / SE) and has its
@@ -281,11 +298,15 @@ Replaces Blender's native ++i++ menu with a pie of keyframing actions. Eight slo
 
 Master toggle **Enable Keyframe Pie**, off by default.
 
+To change its key, turn the pie on. Then open **Pie Shortcuts** on the [Hotkeys](#hotkeys) sub-tab. With Show Advanced on, the field in the middle of the pie grid works too.
+
 ### :material-key-minus: Clear Pie
 
 Puts a pie of keyframe-clearing actions on ++alt+i++. Eight slots.
 
 Master toggle **Enable Clear Pie**, off by default.
+
+Change its key the same way as for the [Keyframe Pie](#keyframe-pie).
 
 ??? info "Still and Anim sub-pies"
     The Clear Pie can also show opt-in *Still* and *Anim* mode sub-pies. Each one
@@ -308,10 +329,9 @@ Turn an editor off to leave its own shortcuts alone. This section only shows whi
 
 What ++ctrl+n++ creates in the Takes tree.
 
-??? info "The two choices"
-    **Add View Layer** and **Add Scene** each pick a default: create a new one,
-    copy settings, or blank. Or leave them on *Ask (show menu)* to choose every
-    time. Both default to *Ask*.
+??? info "The three choices"
+    **Add ViewLayer**, **Add Scene** and **Add Take** each pick what ++ctrl+n++
+    makes, or *Ask (show menu)* to choose every time. All three start at *Ask*.
 
 ### :material-code-braces: Tokens
 
@@ -328,12 +348,13 @@ What ++ctrl+n++ creates in the Takes tree.
 
 **Viewport Sync** mirrors viewport tool settings across scenes, so switching takes doesn't change your tool setup.
 
-Master toggle **{{ pref('viewport_sync_enabled').label }}**, off by default.
+Master toggle **{{ pref('viewport_sync_enabled').label }}**, on by default.
 
 ??? info "What can be synced"
     The master toggle gates individual sub-toggles: *Transform Orientation +
     Pivot*, *Snap Settings*, *Proportional Edit*, *Mirror Axes*, *Auto-Merge*,
-    *Lock Object Mode*, and *UV Options*.
+    *Lock Object Mode*, and *UV Settings*. The sub-toggles show only with
+    [Show Advanced](index.md#show-advanced) on.
 
     The full feature is on the [Viewport Sync](../features/viewport_sync.md) page.
 
@@ -344,11 +365,6 @@ Everything on the Workflow tab that is not covered above.
 ??? info "Every workflow setting"
     | Setting | What it does |
     | --- | --- |
-    | **Keyframe Pie Alt** | Hold Alt as part of the keyframe pie shortcut. Off by default |
-    | **Clear Pie Alt** | Hold Alt as part of the second keyframe pie shortcut. On by default |
-    | **Alt+I-Pie Hotkey Key** | Key type for the Clear Pie binding |
-    | **Default Token Preset** | The token preset a new session starts with. Empty means it starts with none |
     | **Font/Text** | Template for Text data slot names. Tokens: {object}, {sep} |
-    | **I-Pie Hotkey Key** | Key type for the Keyframe Pie binding (e.g. 'I', 'F12') |
     | **Rebuild Cache on Open** | Rebuild the add-on's cache automatically when you open a file an older version saved. When disabled, you get a warning instead and the panels stay shut until you rebuild |
     | **UV Settings** | Mirror UV-related edit settings across all scenes (Live Unwrap, UV Sync Selection) |

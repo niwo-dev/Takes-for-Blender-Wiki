@@ -30,7 +30,7 @@ Variants, presets and worlds all ride the [cascade](cascade.md), so any tier can
 
 **Draft and final quality.** A **Preset**, set on a View Layer Group so every shot in it inherits.
 
-**The client asked for warmer light.** A **Take**. Write the note, click **New Take from Here**, work it in. The old round stays clickable.
+**The client asked for warmer light.** A **Take**. Write the note, add a copy with **New Take from Here** (Split View, beside the Takes list), work it in. The old round stays clickable.
 
 ??? info "Still not sure? Two questions"
     **Does anything appear or disappear?** Then it is a View Layer.

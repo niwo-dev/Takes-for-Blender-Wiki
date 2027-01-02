@@ -8,14 +8,14 @@ icon: material/text-box-edit-outline
 
 ## :material-lightbulb-outline: What a prompt is
 
-A prompt is a short text file, saved like a preset, in one of three kinds. **General** applies to all work, **Camera** when the assistant touches a camera, **World** when it touches a world. Example: *Cameras: always 85 mm, f/2.8.* The first line is the prompt's title in lists and tooltips.
+A prompt is a short text file, saved like a preset, in one of three kinds. **General** applies to all work, **Camera** when the assistant touches a camera, **World** when it touches a world. Example: *Cameras: always 85 mm, f/2.8.* Lists show the prompt's name. In the menus where you pick a prompt, hover text shows its first line.
 
 ## :material-text-box-edit-outline: Write and edit prompts
 
 Open *Globals > **Prompts** mode*. The list groups your prompts by kind, with a count per kind in the row above it.
 
 1. Click **+** to add a prompt.
-2. Select it. A box under the list shows its row and the first three lines of its **Text**.
+2. The new prompt is selected. A box under the list shows its row and the first three lines of its **Text**.
 3. Click the Text Editor button in the row. The prompt opens in a small Text Editor window, cursor at the end.
 4. Change the text. Click the red check ({{ op('tks.prompt_apply_text').bl_label }}) to save and close the window, or the arrow ({{ op('tks.prompt_discard_text').bl_label }}) to drop the edit and close it.
 

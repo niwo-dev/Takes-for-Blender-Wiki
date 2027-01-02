@@ -17,22 +17,22 @@ At a glance you see what each View Layer will produce, without switching to it.
 
 ## :material-map-marker: Where to Find It
 
-Open the **Context** panel. Click the **down-arrow (⌄)** in the side column, next to the up and down move buttons.
+Open the **Context** panel. Click the **down-arrow (⌄)** in the side column and pick **Previews**.
 
-The popover has a **Previews** section holding the toggle, the size, the background colour and the render buttons.
+A popup opens with the toggle, the size, the background colour and the render buttons.
 
 ## :material-tune: Settings
 
 | Setting | What it does |
 |---------|--------------|
-| **Show Preview** | Turns the inline thumbnails on or off. |
+| **Previews** | Turns the inline thumbnails on or off. |
 | **Size** | Small (24 px), Medium (32 px) or Large (40 px). |
-| **Preview Background** | The colour behind the thumbnail. Baked into the image. |
-| **Transparent Background** | Renders the thumbnail with alpha instead of a solid colour. |
+| **Background** | The colour behind the thumbnail. Baked into the image. |
+| **Transparent** | Renders the thumbnail with alpha instead of a solid colour. |
 
 ## :material-image-sync: Rendering Previews
 
-Three buttons sit in the **Previews** row.
+Three buttons sit in the **Previews** popup.
 
 | Button | What it does |
 |--------|--------------|

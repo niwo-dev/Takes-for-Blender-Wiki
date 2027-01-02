@@ -16,14 +16,14 @@ You now have a colour-coded label that both narrows the tree and drives a render
 
 ??? info "Details and edge cases"
     - The filter popover lists only tags that are actually assigned somewhere.
-      **-- Show All --** clears it. The funnel stays lit while a filter is on.
+      **-- Show All --** clears it.
     - In the tree, a Scene stays visible when one of its View Layers matches.
     - **Select Tag** in the render menu matches a View Layer's **own** tag only. A tag
       sitting on the Scene above it does not pull that layer in. Each menu entry
       shows how many layers it would render.
-    - To tag many rows at once, turn on **Multiselect** (☐), select them, then use
-      **{{ op('tks.batch_set_tag').bl_label }}**. Pushing an empty tag clears them.
-    - Tags in the four automation categories also apply whole preset sets through
-      the cascade — see [Rules](../features/rules.md).
+    - To tag many rows at once, turn on **Multiselect** (☐). Tick Scenes or
+      View Layers, one kind at a time. Click the tag icon on one of them. Then under **Batch Apply** click **-> All Selected:** and your tag.
+    - To apply preset sets through the cascade, use [Rules](../features/rules.md)
+      (**Globals → Rules**), not tags.
 
 Full reference: [Tag Library](../features/tags.md)

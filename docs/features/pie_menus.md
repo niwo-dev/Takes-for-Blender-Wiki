@@ -97,8 +97,10 @@ Ten actions, grouped in the dropdowns as **Selected Layers**, **All Layers** and
     | **Render Jobs** | Open the Render Jobs overview popover. |
     | **None** | Empty slot. |
 
-    In Background mode both the pie and the render menu dispatch through
-    **Background Batch Render**, the fast background renderer.
+    The render menu follows its **Render Mode** choice. With **In Background —
+    keep working**, it renders through **Background Batch Render**, the fast
+    background renderer. **Active Layer Only** always renders inside Blender.
+    The F12 pie always renders in the foreground.
     The menu's *Other* category also offers
     **Calibrate Render Times** to seed the queue's time estimates.
 
@@ -117,7 +119,7 @@ Ten actions, grouped in the dropdowns as **Selected Layers**, **All Layers** and
 
 ## :material-toggle-switch: Mode Pie {: #mode-pie }
 
-++shift+alt+q++ brings the Navigation Panel's mode toggles to your cursor. They are Rest State, Still Mode{{ ui_mark(1) }}, Value Lock{{ ui_mark(2) }}, Autokey{{ ui_mark(3) }}, Timeline, Variant Live and Diff State{{ ui_mark(4) }}.
+++shift+alt+q++ brings the Navigation Panel's mode toggles to your cursor. They are Rest State, Still Mode{{ ui_mark(1) }}, Value Lock{{ ui_mark(2) }}, Autokey{{ ui_mark(3) }}, Timeline, Variant Live, Diff State{{ ui_mark(4) }} and the Cameras lock.
 
 The pie shows the Timeline slot as **Frame Sync**{{ ui_mark(5) }}. It offers **Animation**{{ ui_mark(6) }} beside Still Mode. A mode you cannot switch right now leaves its slot empty.
 
@@ -136,13 +138,16 @@ It ships off. Switch on **Enable Mode Pie** in *Workflow > Pie & Misc* to reveal
     | **Autokey** | Automatic keyframe insertion across all scenes. |
     | **Frame Sync** | Keep every take on the same frame. |
     | **Scene Follow** | Let the window follow you between a sequencer and a viewport. |
+    | **Viewport Preview** | Play the shot under the playhead in a 3D viewport. |
+    | **Lock Cameras** | Lock every camera padlock, over every level. |
+    | **Unlock Cameras** | Unlock every camera padlock, over every level. |
     | **Variant Live** | [Live apply](variant_switch.md) for the edited variant state. |
     | **Diff State** | Turn the [Diff State](diff_state.md) overlay on or off. |
     | **Drift State** | Show only the Drift State mark. |
     | **Take State** | Show only the Take State mark. |
     | **Diff State: All** | Show both Diff State marks. |
 
-    Still's two kinds, the Timeline's two modes and Diff State's three
+    Still's two kinds, the Timeline's three modes and Diff State's three
     choices each get their own slice instead of one cycling button. In a pie
     every destination should be a direction, not a number of presses. There
     is no Off slice: click the slice of the kind that is on, and it goes off.
@@ -274,15 +279,15 @@ Pick a new action for any direction. **Reset to default** at the foot of each gr
 
 Click the chord in the centre of a pie's grid, then press the combination you want. The reset arrow beside it restores the built-in default.
 
-**Workflow > Hotkeys > Pie Shortcuts** lists every enabled pie's binding in one place, where you can also disable it.
+**Workflow > Hotkeys > Pie Shortcuts** lists the keys of the Navigation, F12, Keyframe and Clear pies. You can also disable them there. Change the Mode Pie and Tree Icon Pie keys in their grid under **Pie & Misc**, with [Show Advanced](../preferences/index.md#show-advanced) on.
 
 ??? warning "What survives an addon update"
     Keyframe and Clear pie rebinds are stored in the addon preferences and survive
     restarts and updates. Navigation and F12 rebinds currently live only in the
     keymap, so an addon reload or update can reset them.
 
-    Disabling the F12 pie's master toggle unregisters its keymap entry completely,
-    so native F12 takes over again.
+    Switching the F12 pie off deactivates its key, so native F12 takes over again.
+    A key you changed is kept.
 
 ??? info "Advanced: Blender's own keymap editor"
     The pies are also normal entries in Blender's keymap editor

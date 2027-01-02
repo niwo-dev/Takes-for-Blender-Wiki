@@ -61,7 +61,7 @@ You can also give it standing instructions. See [Prompts](prompts.md).
     | `api.restore_icon_sets(confirm=True)` | Put the ready-made sets back. Your own sets stay. Refuses without the confirmation. |
     | `api.takes_editor_areas()` / `api.open_takes_editor()` / `api.set_takes_placement(...)` | List the Takes editors, open one in a new window (like Window > New Takes Window), and choose where Takes shows: sidebar, own editor or both, with the start tab of each place. |
     | `api.set_editor_tab(...)` | Open a tab in one Takes editor. With several editors open, name the one you mean. |
-    | `api.get_prompt(...)` / `api.set_prompt(...)` / `api.prompts_in_force(...)` | Ask which saved prompt is in force for a take, and assign one to any level of the tree. |
+    | `api.get_prompt(...)` / `api.set_prompt(...)` | Ask which saved prompt is in force for a take, and assign one to any level of the tree. `api.status()` also names the prompts in force. |
     | `api.set_output(...)` / `api.resolve_path(...)` | Set a scene's render output folder and file name, and check what a path turns into, including every token that will not be filled in. |
     | `api.render_view_layer(..., confirm=True)` / `api.render_status()` / `api.cancel_render()` | Render one take, follow the job, and stop a background render. Status also says how the last job ended. |
     | `api.get_bracket_style()` / `api.set_bracket_style(...)` / `api.fix_brackets(...)` | Read or set Syntax Brackets, with a count of the output fields still in the old brackets, and convert one scene's output fields. `set_bracket_style` can convert every scene at once. |
@@ -98,11 +98,11 @@ Bad values, risky deletions and a busy engine are refused with an explanation, n
 
 ## :material-backup-restore: When take data is missing
 
-If the World carrying your take organisation is deleted, **every verb refuses** with `NEEDS_RESTORE`.
+If the World carrying your take organisation is deleted, **most verbs refuse** with `NEEDS_RESTORE`. `status`, `describe`, `help`, `guide`, `undo`, `redo` and `open_file` still work.
 
 The assistant is expected to ask you, then call `api.restore_takes()` or `api.keep_current_takes()`.
 
-??? info "Why it blocks everything until you answer"
+??? info "Why it blocks almost everything until you answer"
     The tree on screen is a flat rebuild. Reorganising it now would be thrown away by
     the restore. See [Snapshots & Recovery](../preferences/data.md#snapshots).
 
@@ -110,7 +110,7 @@ The assistant is expected to ask you, then call `api.restore_takes()` or `api.ke
 
 Popovers, dialogs and pie menus are human affordances. An assistant cannot use them, and is told so honestly rather than handed a verb that opens a window nobody is looking at.
 
-??? info "Two gaps, recorded rather than papered over"
+??? info "One gap, recorded rather than papered over"
     **Starting a whole batch** has no verb: a long job wants start / status / cancel
     rather than one blocking call. An assistant can render one take and follow it
     with `api.render_status()`, but the batch itself stays a click.

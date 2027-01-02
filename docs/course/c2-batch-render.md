@@ -23,7 +23,7 @@ Read more: [Batch Render Your Takes](../workflows/batch_rendering.md)
 ## 3. Render only some shots, or only the failed ones <span class="tks-min">4 <span class="tks-min__u">min</span></span> { #3-render-only-some-shots-or-only-the-failed-ones }
 <div class="tks-video" data-video="C2.3">Render this scene, all scenes, by tag, resume, or retry failed</div>
 
-The render menu offers this scene, all scenes, one chosen scene, or one tag. Finished shots are skipped, so a stopped run picks up where it left off.
+The render menu offers this scene, all scenes, one chosen scene, or one tag. These render finished shots again. To continue a stopped run, choose **Resume — Skip Done** under **Other**.
 
 Read more: [The Render Menu](../features/batch_render.md#the-render-menu)
 
@@ -37,6 +37,6 @@ Read more: [Render Queue](../features/batch_render.md#render-queue)
 ## 5. Stop new renders overwriting old ones <span class="tks-min">6 <span class="tks-min__u">min</span></span> { #5-stop-new-renders-overwriting-old-ones }
 <div class="tks-video" data-video="C2.5">Render versioning: v001, sub-versions, lock as final, archive old renders</div>
 
-A version and sub-version number go into every file name. Add a note about what changed, and lock a version as final so it is never overwritten.
+Put the version and sub-version tokens in your file name, and the numbers go into it. Add a note about what changed. Lock a version as final, so Takes never picks that number by itself. A render set to that number still overwrites it.
 
 Read more: [Versions](../features/batch_render.md#versions-sub-versions-notes)

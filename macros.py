@@ -39,7 +39,7 @@ FENCE = re.compile(r"\s*(`{3,}|~{3,})")
 HEADING = re.compile(r"\s*#{1,6}\s+(.*?)\s*(?:\{[^}]*\})?\s*$")
 
 
-def ui_view_file(name, width=None, opened=None, *, marks=None):
+def ui_view_file(name, width=None, opened=None, *, marks=None, until=None):
     """The file of a UI copy. The export that writes the copies calls this too,
     so the naming rule stands here only."""
     parts = [name]
@@ -47,6 +47,8 @@ def ui_view_file(name, width=None, opened=None, *, marks=None):
         parts.append(f"w{width}")
     if opened:
         parts.append(f"open-{opened}")
+    if until is not None:
+        parts.append("until-" + _short_hash(json.dumps(until)))
     if marks is not None:
         parts.append("marks-" + _short_hash(json.dumps(marks)))
     return UI_DIR / (".".join(parts) + ".html")
@@ -116,6 +118,11 @@ def _copy(env, path, moves):
     return out
 
 
+# the list a tour takes its tooltips from: an entry for each number
+NOTES = re.compile(r"^\?\?\?\+? +ui-notes\b.*\n((?:(?: {4}.*)?\n)*(?: {4}.*)?)", re.M)
+NOTE = re.compile(r"^ {4}\d+\. ", re.M)
+
+
 def _headings(markdown):
     """``(start, title)`` of every section of a page; the first is the text
     before the first heading."""
@@ -133,17 +140,24 @@ def _headings(markdown):
     return out
 
 
-def _wrong(numbers, copies):
+def _wrong(numbers, copies, notes=None):
     """What is wrong with a section of these numbers in the text and these
-    marked copies, each given by its count of parts; None when they match."""
+    marked copies, each given by its count of parts, and the count of entries in
+    its list of notes, which says what the numbers mean in place of the text;
+    None when they match."""
     if len(copies) > 1:
         return "only one marked copy to a section"
+    if not copies and notes is not None:
+        return "notes but no marked copy (ui_view with marks)"
     if not copies:
         return "ui_mark but no marked copy (ui_view with marks)"
     parts = set(range(1, copies[0] + 1))
     if numbers - parts:
         return (f"ui_mark({min(numbers - parts)}), but the marked copy has "
                 f"{copies[0]} parts")
+    if notes is not None:
+        return None if notes == copies[0] else (
+            f"{notes} notes, but the marked copy has {copies[0]} parts")
     if parts - numbers:
         return f"no ui_mark for part {min(parts - numbers)} of the copy"
     return None
@@ -167,8 +181,10 @@ def on_post_page_macros(env):
         at += len(out)
     for found in re.finditer(re.escape(TEXT_MARK) + r"(\d+)", markdown):
         numbers.setdefault(section(found.start()), set()).add(int(found[1]))
-    for k in sorted(numbers.keys() | copies.keys()):
-        wrong = _wrong(numbers.get(k, set()), copies.get(k, []))
+    notes = {section(found.start()): len(NOTE.findall(found[1]))
+             for found in NOTES.finditer(markdown)}
+    for k in sorted(numbers.keys() | copies.keys() | notes.keys()):
+        wrong = _wrong(numbers.get(k, set()), copies.get(k, []), notes.get(k))
         if wrong:
             raise ValueError(
                 f"{env.page.url}, section '{headings[k][1]}': {wrong}")
@@ -278,11 +294,11 @@ def define_env(env):
         return separator.join(parts)
 
     @env.macro
-    def ui_view(name, width=None, opened=None, *, marks=None):
+    def ui_view(name, width=None, opened=None, *, marks=None, until=None):
         """A copy of the UI: the data set or area `name`, its panel `width`
         pixels wide, with the menu of the data set `opened` open; `marks`
-        names the parts of a tour. On one line, so Markdown leaves it whole."""
-        path = ui_view_file(name, width, opened, marks=marks)
+        names the parts of a tour, `until` the last row shown. On one line, so Markdown leaves it whole."""
+        path = ui_view_file(name, width, opened, marks=marks, until=until)
         out = _copy(env, path, marks is not None)
         if marks is not None:
             _ui_page(env)["marked"].append((out, len(marks)))

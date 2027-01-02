@@ -8,6 +8,8 @@ icon: material/bug
 
 ## :material-lifebuoy: Support { #support }
 
+Open the **≡** menu right of the **Search** field and choose **Developer**.
+
 The **Support** sub-tab opens first. Press **Report a Problem…** {{ ui_mark(1) }} to send us what happened, step by step. **Help** → **Report a Problem…** in Blender's top bar does the same.
 
 A box above the button lists the steps of the report{{ ui_mark(2) }}. While a report is open, a box under the button says where it opened.
@@ -27,6 +29,8 @@ The problem notice in the System warnings has a shorter way: **Send…**. It ope
 |---------|--------------|
 | **Report a Problem…** | Opens the problem report: three questions, the topic, a recording of the problem, a look for crash logs, the files, then the email. |
 | {{ ui_mark(3) }} **{{ pref('ask_report_on_trouble').label }}** | Shows a problem notice in the System warnings when Takes noticed a crash, a Blender that did not close normally, or errors of its own. It asks once. The notice never opens a report by itself. |
+| **{{ pref('trouble_pause_days_short').label }}** | How many days the shorter **Don't Ask** pause lasts, in the notice's arrow menu. The default is 3. |
+| **{{ pref('trouble_pause_days_long').label }}** | How many days the longer **Don't Ask** pause lasts, in the same menu. The default is 7. |
 | {{ ui_mark(4) }} **{{ pref('sent_reports_keep_days').label }}** | How many days a copy of a sent report stays in **Sent Reports**. The default is 30, from 1 to 365. At most 20 reports are kept. |
 
 While you check the files, each one has a tick box beside its name. Untick a file to leave it out of the report. When the problem notice asks you once, **Turn On** shows it from then on and **No Thanks** leaves it off. **{{ pref('ask_report_on_trouble').label }}** changes that later.
@@ -73,6 +77,8 @@ A switch only shows or hides the feature. It never changes your saved data or yo
 
 ## :material-tune: Logging
 
+**Logging**, **Topics**, **Undo-Redo** and **Utilities** are hidden at first. To see them, switch on [Show Advanced](index.md#show-advanced) in the **≡** menu.
+
 Everything here starts off. Turn on **Enable Debug Logging** first — the groups below appear only then.
 
 Errors are the exception: they are always written to the log, even with logging off. Under **Enable Debug Logging** a red line counts them ("3 errors since start"). It stays hidden at zero. An error that repeats from the same place is written once every 2 seconds.
@@ -93,7 +99,7 @@ Turn on only the topics you are chasing. Logging everything buries the lines tha
 
 Expand a topic's chevron to reach its subtopics. **All Topics** and **All Subtopics** at the top flip the whole list at once.
 
-??? info "All twelve topics, and the modifier clicks"
+??? info "All thirteen topics, and the modifier clicks"
     | Topic | Subtopics |
     |-------|-----------|
     | **SWITCH** (Take & Cascade) | Take Switch, Cascade Overrides, Group Processing, List Sync, Preload |
@@ -107,6 +113,7 @@ Expand a topic's chevron to reach its subtopics. **All Topics** and **All Subtop
     | **STORE** (Take Data & Snapshots) | Snapshot, Pointer Healing, Bookmarks |
     | **UI** (Interface) | Tree Drawing, Tree Syncing, Panel Drawing, Popovers Logic, Inspector, Hotkeys / Keymaps, Watchlist |
     | **OPS** (Operator Trace) | Operator Runs, Groups |
+    | **CAMERA** (Cameras) | Camera Locks |
     | **SYSTEM** (Lifecycle & Background) | Init / Reloads, Add-on Preferences, Undo Handlers, Process Monitor, AI Facade, Event Bus, Providers, Cache Registry, Viewport Sync |
 
     | Shortcut | Action |
@@ -118,6 +125,8 @@ Expand a topic's chevron to reach its subtopics. **All Topics** and **All Subtop
 ## :material-text-box-search: Debug-Log Monitor
 
 **Debug Console**, under **Monitoring** in the panel drop-down ([Process Monitor](../features/process_monitor.md)), shows a live monitor. It reads the log into a scrollable list, so you can watch events without leaving Blender.
+
+**Monitoring** is hidden at first. Switch on [Show Advanced](index.md#show-advanced), then **{{ pref('show_monitoring').label }}** under *Preferences > Interface > Panels*.
 
 | Button | What it does |
 | -------- | -------------- |
@@ -135,8 +144,8 @@ Each has its own toggle. Leave them on unless you are debugging the recovery sys
     One example: they suppress phantom *Takes Auto-Merge* steps, so one gesture
     costs one undo.
 
-    The seven **Required** core strategies sit behind an unlock toggle, the same
-    pattern as *Workflow → Naming → Templates*. Switching them off causes known
+    The seven **Required** core strategies sit behind an unlock toggle.
+    Switching them off causes known
     bugs: phantom auto-merge steps on every undo, the cascade clearing actions
     mid-undo, or rest-state snaps overwriting the transforms Blender just restored.
 
@@ -152,6 +161,11 @@ Each strategy row carries an **[i]** icon. Hover it and the tooltip, **{{ op('tk
     The Undo Monitor lists one undo press as a tape of steps, so a press can
     be read instead of guessed at. Pick it under **Monitoring** in the panel
     drop-down ([Process Monitor](../features/process_monitor.md)).
+
+    **Monitoring** is hidden at first. Switch on
+    [Show Advanced](index.md#show-advanced), then
+    **{{ pref('show_monitoring').label }}** under
+    *Preferences > Interface > Panels*.
 
     | Button | What it does |
     |---|---|
@@ -185,6 +199,7 @@ Everything on the Developer tab, in one place. These are diagnostic switches: le
     | **ANIM (Actions & Slots)** | Actions and slots: what gets assigned, and to whom |
     | **{{ pref('ask_report_on_trouble').label }}** | Show the problem notice in the System warnings when Takes noticed a problem. Takes only looks on this computer; nothing is sent by itself |
     | **{{ pref('experimental_camera_rule').label }}** | Show the Rule field for cameras on takes and groups. The rule is only saved there; it does not change the camera or its preset yet |
+    | **CAMERA (Cameras)** | Camera locks |
     | **Cascade-Token Boundary Refire** | Re-fire the unified View Layer switch snap path when undo/redo crosses a forward cascade boundary (tracked via `scene[{scenegroup}]`). Disabling this leaves the state after an undo that crosses view layers at stale rest-cache values |
     | **Data-block Renames** | Only the renames: which data-block was renamed, and to what |
     | **{{ pref('sent_reports_keep_days').label }}** | How many days a copy of a sent report stays in Sent Reports |

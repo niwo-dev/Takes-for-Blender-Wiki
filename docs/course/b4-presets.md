@@ -7,9 +7,9 @@ icon: material/school
 3 lessons · 14 min · **Save render settings once, use them everywhere**.
 
 ## 1. Save render settings once, reuse them anywhere <span class="tks-min">5 <span class="tks-min__u">min</span></span> { #1-save-render-settings-once-reuse-them-anywhere }
-<div class="tks-video" data-video="B4.1">Render Presets explained: nine kinds, set once per tier</div>
+<div class="tks-video" data-video="B4.1">Render Presets explained: nine kinds, and which ones you set per tier</div>
 
-Nine kinds of presets, from render quality to camera lens to world. Save one, attach it to any level of the tree, and every shot below it uses it.
+Nine kinds of presets, from render quality to camera lens to world. Seven of them attach to any level of the tree, and every shot below uses them. Material and Bookmark presets do not.
 
 Read more: [Render Presets](../features/render_presets.md) · [Use Render Presets](../workflows/use_render_presets.md)
 

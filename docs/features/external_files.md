@@ -51,9 +51,9 @@ The **Used by** box shows who uses the files you pick: materials with the object
 
 ## :material-magnify: Search and Fix { #search-and-fix }
 
-**{{ op('tks.missing_files_fix').bl_label }}** (the magnifier beside the list{{ ui_mark(1) }}) looks for the missing files and points them at what it finds. It acts on the ticked missing files{{ ui_mark(2) }}, else on all shown missing files{{ ui_mark(3) }}. Ctrl+Z takes the new paths back.
+**{{ op('tks.missing_files_fix').bl_label }}** (the magnifier beside the list{{ ui_mark(1) }}) looks for the missing files and points them at what it finds. It acts on the ticked missing files{{ ui_mark(2) }}, else on all shown missing files. Ctrl+Z takes the new paths back.
 
-{{ ui_view('external-files-ticked', 560, marks=['VIEWZOOM', ('tks_selected', 'oak_albedo.png'), '3/4']) }}
+{{ ui_view('external-files-ticked', 560, marks=['VIEWZOOM', ('tks_selected', 'oak_albedo.png')]) }}
 
 ??? info "Where it looks, and what it leaves alone"
     1. The folder you picked for this search, with the folder button.

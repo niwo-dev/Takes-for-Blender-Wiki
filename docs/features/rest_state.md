@@ -13,7 +13,7 @@ Those baseline values live at frame 0. Takes keeps them safe while you animate e
 
 Key a property, and its old unkeyed value is copied into the Rest Action first.
 
-Switch View Layers, and anything with no animation there snaps back to that baseline. While Rest Mode is on, a hand-set object (**This Take**, **All Takes** or pinned) shows its own action only. It keeps its shape keys, and unkeyed values stay as the mode left them. An object the take does not key first follows the parent layers that key it; only values no layer keys snap to the baseline.
+Switch View Layers, and anything with no animation there snaps back to that baseline. While Rest State Mode is on, a hand-set object (**This Take**, **All Takes** or pinned) also shows the baseline on its transforms. Its shape keys, data and materials stay as they are. An object the take does not key first follows the parent layers that key it; only values no layer keys snap to the baseline.
 
 ```mermaid
 graph LR
@@ -47,7 +47,7 @@ graph LR
 
 ## :material-tune: Controls
 
-The Rest State block sits in *Globals ▸ Settings*.
+The Rest State settings open with ++shift++ + click on the **Rest State** button in the mode row.
 
 | Control | What it does |
 |---|---|
@@ -67,30 +67,34 @@ The Rest State block sits in *Globals ▸ Settings*.
     Protection**, under *Preferences ▸ Interface ▸ Confirmations ▸ Data Integrity*). A dropdown
     value cannot be recorded, and Takes warns you instead.
 
-    **{{ op('tks.rest_mode_toggle').bl_label }}** is the leftmost of the three mode
-    toggles in the Navigation header, before **Still Mode** and
-    [Value Lock](value_lock.md). Use it to compare your work against the baseline,
+    **{{ op('tks.rest_mode_toggle').bl_label }}** is the first button in the mode
+    row. Use it to compare your work against the baseline,
     or to adjust the baseline in place. Tree assignments and renders always use the
     real actions, and autokey pauses while the mode is on. Turning it on releases an
     active Value Lock, and the other way round.
 
-    While the mode is on, every tree row shows a **Rest Mode chip** in place of its
-    action picker. Clicking the chip only reminds you that the mode is on: exit it
-    to change action assignments.
+    While the mode is on, the active View Layer's row shows a **Rest Mode chip** in
+    place of its action picker. The other rows' action icons are dimmed. Clicking
+    the chip only reminds you that the mode is on: exit it to change action
+    assignments.
 
-    The same button is the quickest way to the picker: ++shift++ + click opens the
-    Rest Action, **+** and **Auto-mirror keyframes** in a small popup. With no Rest
-    Action the button is dimmed and a plain click only tells you to pick one.
+    ++shift++ + click on the same button opens the Rest Action, **+** and
+    **Auto-mirror keyframes** in a small popup. With no Rest Action the button is
+    dimmed and a plain click only tells you to pick one.
 
 ## :material-dock-window: The Rest State Panel
 
-The Rest Action picker, its tip, the **+** button and the **Auto-mirror keyframes** toggle all sit in the Settings block of the Globals tab. The separate Rest State panel is gone.
+++shift++ + click on the **Rest State** button opens the Rest Action picker, its tip, the **+** button and the **Auto-mirror keyframes** toggle. The separate Rest State panel is gone.
 
 ## :material-magnet: Manual Rest Tools
 
 Auto-mirroring keeps the baseline current. These tools push values back to it, or hand a property back to you.
 
-They all live in the **keyframe pie menu** — see [Pie Menus](pie_menus.md).
+The snap and remove tools are in the keyframe pies — see [Pie Menus](pie_menus.md). The Unsaved Moves buttons are in the warning instead.
+
+Both keyframe pies are off by default. In *Preferences ▸ Workflow ▸ Pie & Misc*, switch on [Show Advanced](../preferences/index.md#show-advanced) first. Then switch on **Enable Keyframe Pie** and **Enable Clear Pie**.
+
+**{{ op('tks.snap_selected_to_rest').bl_label }}** and **{{ op('tks.delete_rest_slot').bl_label }}** are only in the optional **Still** sub-pies. Tick **Still** in the pie's section, then put **Open Still** on a slot of the main pie.
 
 ### Snapping back to Rest
 
@@ -119,7 +123,7 @@ Reach for these when the drift warning lists **Unsaved Moves** - values you chan
 
 | Tool | What it does |
 |---|---|
-| **Keep** (row button) | Keys that one value on the object's own action |
+| Keyframe icon on the row (**Keep**) | Keys that one value on the object's own action |
 | **Keep All** | Keys every listed value at once |
 | **Let All Go** | Snaps every listed value back to its keyed value |
 
@@ -149,5 +153,5 @@ Reach for these when Rest State should stop looking after a property or an objec
     [cascade](cascade.md) — handy when you now drive its neutral pose there instead.
 
     **{{ op('tks.delete_rest_slot').bl_label }}** offers *Active*, *· Sel* and *· All*
-    in the pie. It is destructive, so it asks you to confirm first. You can
+    in the **Still** sub-pie. It is destructive, so it asks you to confirm first. You can
     auto-accept that in Preferences.

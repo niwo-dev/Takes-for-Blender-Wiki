@@ -27,19 +27,19 @@ Each object is one of two things.
 
 Managed is the default and suits almost everything. Pin the exception — a logo that spins the same way in every shot, say.
 
-Pin with the **Pin** button on the object's row in the [Inspector](../interface/inspector_panel.md). Steps: [Keep an Object's Own Animation](../workflows/keep_an_objects_own_animation.md).
+Pin with the **Pin** button on the object's row in the [Inspector](../interface/inspector_panel.md). It pins the object only on the View Layer you are on. For every shot, ++shift++ + right-click the object's row and pick **All Takes**. This can empty the object's action, so assign the action after this step. Steps: [Keep an Object's Own Animation](../workflows/keep_an_objects_own_animation.md).
 
 ??? warning "Unpinning replaces the action"
     Hand a pinned object back and the cascade's action takes the place of its
-    own. The keyframes are not merged in. **Merge All into Cascade** does that
-    first, if you want to keep them.
+    own. The keyframes are not merged in. The object's own action is not lost.
+    Pin the object again the same way, and it comes back.
 
 ## :material-shape: One action, many slots
 
 An action holds a **slot** per animated thing. That is how one action carries a whole shot.
 
 ??? info "What gets a slot, and how it is named"
-    The object itself, and each material, node tree and shape key on it.
+    The object itself, its data (camera, light, mesh), and each material, node tree and shape key on it.
 
     Each slot is named from your [naming template](../preferences/workflow.md#syntax).
     A slot whose name drifts out of sync raises a warning you can fix in a click.

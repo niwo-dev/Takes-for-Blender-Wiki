@@ -76,17 +76,14 @@ Each state (Take, Parent, Rest, Drift) also has two settings beside its marks:
 
 Every object kind can follow the state's master marks or carry its own.
 
+Each button is an icon at the end of the kind's row.
+
 | Button | What it does |
 |---|---|
-| **Use Own Marks** | Gives this kind its own marks, starting from the master default |
-| **Follow Master Default** | Drops the kind's own marks and follows the master again |
+| Chain icon (**Use Own Marks**) | Gives this kind its own marks, starting from the master default |
+| Back-arrow icon (**Follow Master Default**) | Drops the kind's own marks and follows the master again |
 
 A kind with its own marks also has its own **Empty Size**, per state.
-
-??? info "When drift cannot be read"
-    A keyed channel's drift is only compared at frame 0, or while **Rest State
-    Mode** is on. Off that frame the mode says so in the Overlays section instead
-    of painting a wrong colour.
 
 ??? info "Both states on one object"
     Drift always wins where both want the same mark. **When Both Apply** decides

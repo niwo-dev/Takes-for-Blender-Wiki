@@ -26,7 +26,7 @@ Each group has its own toggle, so you mirror exactly the settings you care about
 | **Mirror Axes** | Object-mode mirror X / Y / Z, plus topology mirror where available. |
 | **Auto-Merge** | Auto-merge, *Split Edges & Faces* and the threshold distance. |
 | **Lock Object Mode** | The lock-object-mode toggle. |
-| **UV Options** | Live Unwrap and the UV editor's *Sync Selection*. |
+| **UV Settings** | Live Unwrap and the UV editor's *Sync Selection*. |
 
 ## :material-arrow-decision: How It Propagates
 

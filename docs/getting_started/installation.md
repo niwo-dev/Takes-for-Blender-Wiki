@@ -28,10 +28,7 @@ Download the latest release ZIP from the [GitHub Releases](https://github.com/ni
 
 After activation, a new **Takes** tab appears in the **3D Viewport sidebar** — press ++n++ in the 3D Viewport to toggle the sidebar if hidden, then click the **Takes** tab.
 
-You should see:
-
-- The **Navigation Panel** with Take/View Layer selectors
-- The **Takes Tree** showing your current scenes and view layers
+You see the Takes panel with its mode buttons at the top. Pick **Context** in the panel menu at the top right to see the **Takes Tree**. It shows your scenes and View Layers.
 
 !!! tip "First Launch"
     On first launch with default settings, the addon automatically enables

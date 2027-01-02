@@ -10,7 +10,7 @@ This panel shows every cascade override for the active View Layer.
 
 ## :material-arrow-decision: Cascade Popovers
 
-Click a cascade icon on a tree row to set or clear that override.
+Click a cascade icon on a tree row for a quick list, to set or clear that override. ++shift++ + click it for the full popover, with presets and rules.
 
 ### :material-camera: Camera Popover
 
@@ -44,13 +44,13 @@ You can also apply a **World preset**, or let a **World rule** choose the world 
 
 ### :material-play-box-multiple: Action Popover
 
-Shows the action the cascade resolved. **Re-apply Cascade Action** restores it after a manual clear.
+Shows the action the cascade resolved. If an object wears a different action, **Re-apply Cascade** in the Navigation panel's warnings puts the right one back.
 
 On the tiers where it applies, the action's row also carries two small icon buttons: **Inherit Parent Keys** and **Pass Down to Children**. See [Parent Keys](#parent-keys).
 
 The **+** opens a list of names for a new action. See [Pick the Action's Name](../features/cascade.md#pick-the-actions-name).
 
-While Rest Mode is on, the button becomes a bright **Rest Mode chip** instead. It is a status light, not a button: clicking it does nothing on purpose, because the mode owns the action until you switch it off.
+While Rest Mode is on, the action icon on the active View Layer row becomes a bright **Rest Mode chip**. The action icons do not open, because the mode owns the action until you switch it off. Clicking the chip does nothing on purpose.
 
 ### :material-key: Parent Keys { #parent-keys }
 
@@ -220,7 +220,7 @@ Group Scenes and View Layers under a name. Each group is its own [tier](#overrid
 Select two or more rows of one type, then use **Group Selected Scenes** or **Group Selected View Layers**.
 
 ??? info "Rules for new groups"
-    - A small dialog asks you to name the group.
+    - The group is named **New Group**. Rename it afterwards.
     - Grouped scenes leave whatever group they were in. The new group is inserted
       right after the first selected scene's old group.
     - All selected View Layers must belong to the **same scene**. Cross-scene
@@ -288,21 +288,27 @@ Click one to activate it, click again to switch it off.
 
 ### :material-layers-plus: Creating, Duplicating & Deleting Takes {: #creating-duplicating-deleting-versions }
 
-The **+** adds a blank take. **{{ op('tks.new_take_from_here').bl_label }}** starts the next review round.
+The **+** asks how the take starts: **Empty Take**, **Keep the Original** or **On Top of the Parent**. **{{ op('tks.new_take_from_here').bl_label }}** starts the next review round.
+
+To always start one way, set **Add Take** under *Preferences > Workflow > Pie & Misc > Add Context*. That section needs [Show Advanced](../preferences/index.md#show-advanced).
 
 ??? info "All four take buttons"
     | Action | What it does |
     | -------- | -------------- |
-    | **{{ op('tks.create_take').bl_label }}** | Adds a blank Take, named by the take naming template. If the layer has no take list yet, one is created on the spot. Reachable from the split view's **+**, the add menu's **Take** entry, and the smart-add shortcut on a View Layer row. |
+    | **{{ op('tks.create_take').bl_label }}** | Asks how the Take starts, then adds it, named by the take naming template. If the layer has no take list yet, one is created on the spot. Reachable from the split view's **+**, the add menu's **Take** entry, and the smart-add shortcut on a View Layer row. |
     | **{{ op('tks.duplicate_take').bl_label }}** | Copies a Take with **all** its fields — overrides, rules, variant, presets and note. The copy is appended at the end with a `.001` suffix. The tree's Duplicate shortcut routes here on a Take row. |
     | **{{ op('tks.new_take_from_here').bl_label }}** | Copies the take completely, names the copy by the take naming template, makes it active, and starts with a fresh empty feedback note. |
-    | **{{ op('tks.delete_take').bl_label }}** | Removes a Take. If it was active, the previous take takes over. Deleting the **last** Take clears the take list too, so the View Layer goes back to its own settings. |
+    | **{{ op('tks.delete_take').bl_label }}** | Removes a Take. If it was active, the previous take takes over. It keeps a View Layer's **last** Take. Delete that one with the tree's minus button: the View Layer then goes back to its own settings. |
 
 ## :material-database-clock: View Layer Preload
 
-The first switch to a View Layer can be slow. **Preload View Layers** builds them in the background.
+The first switch to a View Layer can be slow. Preloading builds View Layers in the background. It is off at the start.
 
-It only runs when you enable preloading in the preferences. While a preload runs, every mode button in the Navigation panel is greyed, so nothing clashes with it.
+1. Open *Preferences > Workflow > Automations > Preload*.
+2. Set **View-Layer Preload** to **Automatic** or **Manual (button)**.
+3. Click **Preload All Layers** in the Navigation panel's preload warning.
+
+The warning shows while some layers are not ready. The round arrow on one of its sections preloads only that part. While a preload runs, every mode button in the Navigation panel is greyed, so nothing clashes with it.
 
 ??? info "Re-warm after a switch"
     After you switch view layer, Takes also re-builds the other layers in the background, so the next switch stays quick. It only warms layers in Still Mode. The layers you visited last go first, then the nearest in the tree. It is on by default.
@@ -312,13 +318,14 @@ It only runs when you enable preloading in the preferences. While a preload runs
     - **{{ pref('rewarm_show_progress').label }}** (off by default) draws a thin progress bar in the Navigation panel.
 
 ??? info "Preload controls"
-    Preloading never changes the layer you are currently on. While it is disabled
-    in the preferences, the **Preload View Layers** button stays unavailable.
+    Preloading never changes the layer you are currently on. While it is **Off**,
+    the preload warning does not appear.
 
     | Action | What it does |
     | -------- | -------------- |
-    | **Preload View Layers** | Starts pre-building. With no section chosen it preloads **every** layer; given a section it preloads just that scene, Scene Group, or View Layer Group. It reports how many layers are queued. |
-    | **Cancel Preload** | Stops a run in progress. Layers already prepared **stay prepared**. |
+    | **Preload All Layers** | Starts pre-building **every** layer. It reports how many layers are queued. |
+    | Round arrow on a section | Preloads just that scene, Scene Group or View Layer Group. |
+    | **Cancel** | Stops a run in progress. Layers already prepared **stay prepared**. |
     | **Toggle Preload Section** | Collapses or expands one section of the preload panel. ++shift++ + click affects **all** sections. |
 
 ## :material-rename-box: Preview Thumbnail Renames
@@ -343,7 +350,7 @@ A warning panel lists each pending rename. **Rename All Previews** fixes them.
 
 ## :material-alert-decagram: Naming Template Warnings
 
-A broken [naming template](../features/smart_output.md) raises the **"Naming Templates Need Fixing"** warning.
+A broken [naming template](../features/smart_output.md) raises the **"Bad Naming Token"** warning.
 
 Fix it right there, or click **Fix Formats** or **Strip Invalid**.
 

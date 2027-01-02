@@ -16,7 +16,7 @@ Read more: [Context Properties](../interface/context_properties.md) · [The Casc
 ## 2. Hide the cameras you are not using <span class="tks-min">4 <span class="tks-min__u">min</span></span> { #2-hide-the-cameras-you-are-not-using }
 <div class="tks-video" data-video="B1.2">Too many cameras in the viewport? Isolate: Single or Multi Camera</div>
 
-Isolate shows only the camera in use (Single Camera), or every camera a take uses (Multi Camera). Find it with Shift and right-click on any tree row.
+Isolate keeps on screen the camera in use (Single Camera), or every camera a take uses (Multi Camera). Find it with Shift and right-click on any tree row. The other cameras hide only with **Hide Other Cameras** on. Find it in the preferences under Workflow > Automations > Cameras, with **Show Advanced** on. It is gray until Isolate is on.
 
 Read more: [Show One Camera at a Time](../workflows/show_one_camera.md)
 

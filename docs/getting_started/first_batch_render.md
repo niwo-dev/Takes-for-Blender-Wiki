@@ -12,11 +12,9 @@ It builds on [Your First Take](first_take.md) — do that lesson first.
 
 Save the file anywhere you like (**File > Save**). Your renders will land in a folder next to it.
 
-![bottom of Blender's Save window: the file name and the Save As button](../assets/shots/getting-started_first-batch-render_save-dialog.png)
-
 ## 2. Add a second View Layer
 
-Click the **Scene** row in the tree, then **+**. Choose **View Layer → New**. The new layer **ViewLayer_001** appears and becomes active.
+Click **+** beside the tree and choose **View Layer → New**. The new layer **ViewLayer_001** appears and becomes active.
 
 {{ ui_howto('first-batch-layer') }}
 
@@ -29,8 +27,6 @@ Click **+** again, then choose **{{ menu('TKS_MT_AddTakeSubmenu').bl_label }} �
 ## 4. Frame a new angle
 
 Orbit the viewport with the middle mouse button to a view you like.
-
-![viewport orbited to a third angle on the cube](../assets/shots/getting-started_first-batch-render_third-angle.png)
 
 ## 5. Create the layer's camera
 
@@ -46,9 +42,11 @@ Open the **Output** panel in Blender's Properties editor. **Smart Output** is al
 
 Set **Folder**{{ ui_mark(1) }} to `//renders/`. Set **File Name**{{ ui_mark(2) }} to `[scene][sep][view_layer][sep][take][sep]####.[file_format]`. Below the field, the panel previews the real name{{ ui_mark(3) }}.
 
-{{ ui_view('output-lesson', 560, marks=['//renders/', '[scene][sep][view_layer][sep][take][sep]####.[file_format]', 'Scene_ViewLayer_001_Take_001_0001.png']) }}
+{{ ui_view('output-lesson', 560, until='Scene_ViewLayer_001_Take_001_0001.png', marks=['//renders/', '[scene][sep][view_layer][sep][take][sep]####.[file_format]', 'Scene_ViewLayer_001_Take_001_0001.png']) }}
 
 ## 8. Render the batch
+
+First, turn on **Still Mode** in the mode menu at the top of the Takes panel. Each layer then renders one image.
 
 Click the render button beside the tree. The mode is already **In Blender — you wait**. Click **This Scene** under **Selected Layers**.
 
@@ -58,4 +56,4 @@ Both layers render because their render toggles — the photo camera icon just l
 
 ## Done
 
-Open the `renders` folder next to your saved file. Two images sit there, each named after its scene, layer and take. Next: [Batch Rendering](../workflows/batch_rendering.md) shows background mode, so you keep working while renders run.
+Open the `renders` folder next to your saved file. Two images sit there, each named after its scene, layer and take. Each name has `0000`, the still frame, where the frame number goes. Next: [Batch Rendering](../workflows/batch_rendering.md) shows background mode, so you keep working while renders run.

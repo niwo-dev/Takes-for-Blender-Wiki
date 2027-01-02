@@ -7,7 +7,9 @@
    player, so a page can follow the story.
 
    A tour (a timeline with points) has one picture: the pointer goes from part
-   to part and leaves a numbered mark on each. A number in the page's text
+   to part and leaves a numbered mark on each. Where the page holds a list
+   .ui-notes with it, a tooltip above each number shows the list's entry. It comes
+   back under the mouse, and a click keeps it until the next click. A number in the page's text
    frames its part.
 
    A player in a page of text (a tour, or a how-to marked is-page) plays when
@@ -26,6 +28,7 @@
     var ptr = view.querySelector('.pointer');
     var ring = view.querySelector('.ring');
     var keys = view.querySelector('.keys');
+    var cover = view.querySelector('.veil'), again = view.querySelector('.again');
     var unit = parseFloat(getComputedStyle(root).getPropertyValue('--unit'));
     var nodes = {};
     frames.concat(menus).forEach(function (layer) {
@@ -49,6 +52,9 @@
     // the number the reader points at, what was last brought into sight and
     // the moment last drawn (it comes into sight as the pointer sets off)
     var pointed = 0, revealed = -1, last = 0, watch = null, touched = false;
+    // what the page's list says of each number, the tooltip that shows it, the
+    // number the reader clicked and whether the one pointed at is in the picture
+    var notes = [], tip = null, opened = -1, onPicture = false;
     var calm = !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function target(i) {
@@ -59,6 +65,16 @@
     function centre(i) {
       var b = target(i).getBoundingClientRect(), v = origin();
       return [b.left - v.left + Math.min(b.width / 2, 6 * unit), b.top - v.top + b.height / 2];
+    }
+    // what reaches past the right or the lower edge gives the box of the picture
+    // a scroll bar, so the pointer, the ring and the keys stay inside it
+    function edge() { return [view.offsetWidth, Math.max(view.offsetHeight, view.parentNode.clientHeight)]; }
+    // the middle of a part, or as near to it as the whole pointer has room
+    // for, and never off the part
+    function aim(i) {
+      var c = centre(i), b = target(i).getBoundingClientRect(), v = origin(), e = edge();
+      return [Math.max(b.left - v.left, Math.min(c[0], e[0] - ptr.offsetWidth)),
+              Math.max(b.top - v.top, Math.min(c[1], e[1] - ptr.offsetHeight))];
     }
     // a menu opens under the button that opens it, at the pointer when the
     // click was a right click, and beside the row of a menu that opens it,
@@ -79,14 +95,23 @@
         m.style.top = y + 'px';
       });
     }
+    // the view keeps the size of its first picture, and a later one can be
+    // taller or shorter: the veil and its button go by the picture shown
+    function fitCover(picture) {
+      var w = picture.offsetWidth, h = picture.offsetHeight;
+      cover.style.width = w + 'px';
+      cover.style.height = h + 'px';
+      again.style.left = w / 2 + 'px';
+      again.style.top = h / 2 + 'px';
+    }
     function inside(t, a, b) { return t >= a && t < b; }
     function light(el, name) { el.classList.add(name); lit.push([el, name]); }
     function movePointer(t) {
       var x = view.offsetWidth - 6 * unit, y = view.offsetHeight - 4 * unit;
       tl.moves.forEach(function (mv, k) {
         if (t < mv[0]) return;
-        var a = k === 0 ? [view.offsetWidth - 6 * unit, view.offsetHeight - 4 * unit] : centre(k - 1);
-        var b = centre(k);
+        var a = k === 0 ? [view.offsetWidth - 6 * unit, view.offsetHeight - 4 * unit] : aim(k - 1);
+        var b = aim(k);
         var p = t >= mv[1] ? 1 : ease((t - mv[0]) / (mv[1] - mv[0]));
         x = a[0] + (b[0] - a[0]) * p;
         y = a[1] + (b[1] - a[1]) * p;
@@ -136,6 +161,55 @@
       if (r.x - room < to) to = r.x - room;
       if (to !== box.scrollLeft) box.scrollTo({ left: to, behavior: calm ? 'auto' : 'smooth' });
     }
+    function findNotes() {
+      var at = heading(root);
+      var list = [].filter.call(document.querySelectorAll('.ui-notes'), function (l) { return heading(l) === at; })[0];
+      if (!list || tip) return;
+      notes = [].map.call(list.querySelectorAll('ol > li'), function (li) { return li.innerHTML; }).slice(0, marks.length);
+      tip = document.createElement('span');
+      tip.className = 'tour-tip';
+      root.insertBefore(tip, view.parentNode.nextSibling);
+      var hint = document.createElement('span');
+      hint.className = 'tour-hint';
+      hint.textContent = 'Click a number to read it again.';
+      root.querySelector('.hbar').appendChild(hint);
+      root.classList.add('has-notes');
+      // each part stays until its words are read
+      var late = 0;
+      tl.points.forEach(function (point, i) {
+        write(i);
+        var need = tl.read[0] + tl.read[1] * tip.textContent.trim().split(/\s+/).length;
+        var more = notes[i] ? Math.max(0, need - (point[2] - point[1])) : 0;
+        tl.moves[i][0] += late;
+        tl.moves[i][1] += late;
+        point[0] += late;
+        point[1] += late;
+        late += more;
+        point[2] += late;
+        tl.ends[i] += late;
+      });
+      tl.dur += late;
+      root.tksHowto.dur = tl.dur;
+      root.setAttribute('data-tl', JSON.stringify(tl));
+    }
+    function write(k) { tip.innerHTML = '<span class="ui-mark">' + (k + 1) + '</span>' + (notes[k] || ''); }
+    // above its number and its part, under them where the window has no room
+    // above; at the number alone where the part is so high that its edge is
+    // far from it
+    function showTip(k) {
+      if (!tip) return;
+      tip.classList.toggle('on', !!notes[k]);
+      if (!notes[k]) return;
+      write(k);
+      tip.style.left = '0';
+      var home = root.getBoundingClientRect(), mark = marks[k].getBoundingClientRect(), part = target(k).getBoundingClientRect();
+      var tall = part.height > 3 * unit, gap = 0.3 * unit, bar = document.querySelector('header');
+      var top = tall ? mark.top : Math.min(part.top, mark.top), low = tall ? mark.bottom : Math.max(part.bottom, mark.bottom);
+      var y = top - gap - tip.offsetHeight, lowest = low + gap + tip.offsetHeight;
+      if (y < (bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0) && lowest < window.innerHeight) y = low + gap;
+      tip.style.left = Math.max(0, Math.min(mark.left - home.left, root.parentNode.clientWidth - tip.offsetWidth)) + 'px';
+      tip.style.top = (y - home.top) + 'px';
+    }
     function tourSeek(t) {
       var at = -1, going = -1, k, sight;
       placeMarks();
@@ -144,7 +218,8 @@
         marks[i].classList.toggle('on', t >= point[1]);
         if (inside(t, point[0], point[2])) at = i;
       });
-      k = pointed ? pointed - 1 : at;
+      k = opened >= 0 ? opened : pointed ? pointed - 1 : at;
+      showTip(opened >= 0 ? opened : pointed ? (onPicture ? pointed - 1 : -1) : at >= 0 && t >= tl.points[at][1] ? at : -1);
       frame.classList.toggle('on', k >= 0);
       if (k >= 0) {
         var r = within(target(k));
@@ -204,6 +279,7 @@
       if (inPage) reserve();
       for (i = 0; i < tl.frames.length; i++) if (tl.frames[i][0] <= t) f = tl.frames[i][1];
       frames.forEach(function (fr, k) { fr.classList.toggle('on', k === tl.pic[f]); });
+      fitCover(frames[tl.pic[f]]);
       if (tl.pic[f] !== announced) {
         announced = tl.pic[f];
         root.dispatchEvent(new CustomEvent('howto-picture', { detail: announced }));
@@ -234,8 +310,8 @@
       tl.rings.forEach(function (r, k) {
         p = (t - r[0]) / tl.ring;
         if (p < 0 || p > 1) return;
-        var c = centre(k);
-        ring.style.transform = 'translate(' + (c[0] - unit) + 'px,' + (c[1] - unit) + 'px) scale(' + (0.15 + 0.85 * out(p)) + ')';
+        var c = aim(k), e = edge(), most = Math.min(e[0] - c[0], e[1] - c[1]) / unit;
+        ring.style.transform = 'translate(' + (c[0] - unit) + 'px,' + (c[1] - unit) + 'px) scale(' + Math.min(most, 0.15 + 0.85 * out(p)) + ')';
         ring.style.opacity = String(0.6 * (1 - p));
         ring.classList.toggle('right', tl.right[k] === 1);
       });
@@ -244,9 +320,10 @@
       keys.style.opacity = '0';
       tl.chords.forEach(function (ch) {
         if (t < ch[0] || t >= ch[1]) return;
-        var c = centre(ch[2]);
+        var c = aim(ch[2]), e = edge(), y = c[1] + 0.9 * unit;
         keys.innerHTML = tl.chips[ch[2]];
-        keys.style.transform = 'translate(' + (c[0] + 0.5 * unit) + 'px,' + (c[1] + 0.9 * unit) + 'px)';
+        if (y + keys.offsetHeight > e[1]) y = Math.max(0, c[1] - 1.2 * unit);
+        keys.style.transform = 'translate(' + Math.max(0, Math.min(c[0] + 0.5 * unit, e[0] - keys.offsetWidth)) + 'px,' + y + 'px)';
         keys.style.opacity = '1';
       });
       count(t);
@@ -261,6 +338,7 @@
     function play(from) {
       stop();
       veil(false);
+      opened = -1;
       var t0 = performance.now() - (from || 0);
       resume = null;
       function tick(now) {
@@ -274,6 +352,7 @@
     function go(k) {
       stop();
       veil(false);
+      opened = -1;
       k = Math.max(0, Math.min(tl.ends.length, k));
       resume = k === 0 ? 0 : tl.ends[k - 1];
       seek(resume);
@@ -295,13 +374,31 @@
         else play(resume);
       });
     });
-    var again = root.querySelector('.again');
     if (again) again.addEventListener('click', function () { play(); });
-    function point(n) {
+    // a click on a number: every number is there, and this one says its words
+    function open(k) {
+      if (k === opened) return;
+      touched = true;
+      if (watch) watch.disconnect();
+      stop();
+      opened = k;
+      seek(k < 0 ? last : tl.dur);
+    }
+    function point(n, picture) {
       pointed = n > marks.length ? 0 : n;
+      onPicture = !!picture;
       if (!raf) seek(last);
     }
     root.tksHowto = { seek: seek, play: play, go: go, show: show, halt: stop, point: point, dur: tl.dur };
+    marks.forEach(function (mark, k) {
+      mark.addEventListener('click', function () { if (notes[k]) open(k === opened ? -1 : k); });
+    });
+    if (tour) {
+      document.addEventListener('click', function (e) {
+        if (opened >= 0 && !(e.target.closest && e.target.closest('.tour-mark,.tour-tip'))) open(-1);
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && opened >= 0) open(-1); });
+    }
     if (inPage) root.classList.add('is-live');
     // ?t=<ms> shows one moment and does not play, for a still of the page
     var still = /[?&]t=(\d+)/.exec(location.search);
@@ -324,7 +421,11 @@
         resized.observe(view);
         resized.observe(view.parentNode);
       }
-      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
+      // the list of a tour stands after it, where the page may not have been
+      // read yet
+      var read = document.readyState !== 'loading' ? Promise.resolve() : new Promise(function (done) { document.addEventListener('DOMContentLoaded', done); });
+      Promise.all([document.fonts && document.fonts.ready, read]).then(function () {
+        if (tour) { findNotes(); if (!raf) seek(last); }
         if (touched) return;
         if (calm || !window.IntersectionObserver) { seek(tl.dur); veil(true); return; }
         seek(0);
@@ -354,7 +455,7 @@
     if (!mark) return;
     var at = heading(mark);
     var tour = [].filter.call(document.querySelectorAll('.howto.is-tour'), function (t) { return heading(t) === at; })[0];
-    if (tour && tour.tksHowto) tour.tksHowto.point(on ? Number(mark.getAttribute('data-ui-mark')) : 0);
+    if (tour && tour.tksHowto) tour.tksHowto.point(on ? Number(mark.getAttribute('data-ui-mark')) : 0, mark.classList.contains('tour-mark'));
   }
   if (!window.tksHowto) {
     [['mouseover', true], ['mouseout', false], ['focusin', true], ['focusout', false]].forEach(function (pair) {

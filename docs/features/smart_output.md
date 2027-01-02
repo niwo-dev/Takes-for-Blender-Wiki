@@ -21,19 +21,22 @@ Smart Output replaces the standard output path in that panel.
 
 ## :material-tune: Output Panel Controls
 
-The **Standard**{{ ui_mark(1) }} and **Compositor**{{ ui_mark(2) }} buttons choose where renders go. Turn on the link icon{{ ui_mark(3) }} to use both.
+The buttons beside the **Smart Output** toggle choose where renders go. They are gray while Smart Output is off. Each pattern field below has its own buttons.
 
-Each pattern field carries a ▾ dropdown{{ ui_mark(4) }} with its actions. The folder field also has a folder button{{ ui_mark(5) }} for browsing.
+{{ ui_view('output-lesson', 560, until='Sub-version', marks=['Standard', 'Compositor', 'tks_output_linked', 'TKS_PT_dir_pattern_actions', 'tks.browse_directory']) }}
 
-{{ ui_view('output-lesson', 560, marks=['Standard', 'Compositor', 'tks_output_linked', 'TKS_PT_dir_pattern_actions', 'tks.browse_directory']) }}
+??? ui-notes "What the numbers mean"
+    1. **Standard** saves to the folder and file name below.
+    2. **Compositor** saves through the File Output nodes of the compositor.
+    3. **The link icon** turns on both at once.
+    4. **The arrow** opens the actions of this field: build the pattern, insert a token, reset or clear it.
+    5. **The folder button** picks the output folder. Hold ++shift++ and click to open it in your file explorer.
 
-??? info "Every control in the row"
+??? info "More controls in these rows"
     | Control | What it does |
     |---------|--------------|
-    | **Standard / Compositor** buttons + link toggle | Choose where renders go — the standard output path, the compositor's File Output nodes, or (with the link icon on) both together. The buttons sit beside the Smart Output toggle and gray out while Smart Output is off, rather than disappearing. |
-    | **Browse folder** (folder icon) | **{{ op('tks.browse_directory').bl_label }}** opens a file browser to pick the output directory; ++shift++-click opens the configured folder in your OS file explorer instead. |
     | **▾ per-field dropdown** | Each pattern field's actions in one place: **Build Syntax**, **Make Absolute** / **Make Relative** (directory fields only), an **Insert Token** quick-pick of the field's most-used tokens, **{{ op('tks.reset_directory').bl_label }}**, **Clear Last Token**, and **Clear All**. |
-    | **{{ op('tks.sync_brackets').bl_label }}** (red refresh icon) | Appears beside a field only when its tokens use a bracket style other than the current preference; click to convert them. |
+    | **{{ op('tks.sync_brackets').bl_label }}** (red refresh icon) | Appears beside a field only when its tokens use a bracket style other than the current preference; click to convert them. Curly `{...}` tokens do not count. |
     | **Version** counter | The value the `{rev}` token resolves to, kept per scene or per view layer (**{{ pref('smart_output_render_version_scope').label }}** in Preferences). Its refresh button scans the output folder and continues from the highest version found on disk. |
 
 ## :material-code-tags: Token Syntax
@@ -48,15 +51,15 @@ That resolves to something like `Front_3-4_CamHero_0001.png`.
 
 Blender's own `####` frame padding keeps working. The preview shows the real frame number.
 
-The pencil button beside a pattern opens the **{{ op('tks.syntax_cheat_sheet_popover').bl_label }}**, a quick reference for the token syntax.
+To pick tokens from a list, open [Build Syntax](#build-syntax-token-builder) from the ▾ dropdown beside a pattern field.
 
 !!! note "Why this wiki writes `{take}` and your fields show `[take]`"
 
     The rest of the wiki writes tokens with curly braces, because that is what the
-    naming templates use and it reads cleanly next to Blender's `####`. Your output
-    fields use whichever style you picked below — square by default. Same token
-    either way, and **{{ op('tks.sync_brackets').bl_label }}** converts a field that
-    is in the wrong style.
+    naming templates use and it reads cleanly next to Blender's `####`. In your
+    output fields, type the style you picked below — square by default. Blender
+    reads curly braces there as its own path templates.
+    So **{{ op('tks.sync_brackets').bl_label }}** does not convert `{curly}` tokens.
 
 ### :material-code-brackets: Bracket Styles
 
@@ -125,7 +128,7 @@ These few cover most jobs:
 
     | Token | Resolves To |
     |-------|-------------|
-    | `{engine}` | Render engine (`CYCLES`, `EEVEE` …) |
+    | `{engine}` | Render engine (`CYCLES`, `BLENDER_EEVEE` …) |
     | `{preset}` | Active render preset name |
     | `{samples}` | Render samples count |
     | `{render_type}` | `still` or `animation`, from the take's Still & Animation Mode |
@@ -207,6 +210,8 @@ These few cover most jobs:
 
     **Index**
 
+    Only for names, such as take, variant, action and marker names. Not for render paths.
+
     | Token | Resolves To |
     |-------|-------------|
     | `{index}` | Auto-incrementing number |
@@ -226,18 +231,18 @@ These few cover most jobs:
 
 ## :material-gesture-tap-button: Build Syntax (Token Builder)
 
-**Build Syntax** assembles a pattern by clicking instead of typing. Open it from the ▾ dropdown beside any token field.
+**Build Syntax** assembles a pattern by clicking instead of typing. Open it from the ▾ dropdown beside a pattern field. File Output slots and **Stamp Note** have a pencil button instead.
 
 The pattern appears twice: as an editable field on top{{ ui_mark(1) }}, and as movable chips below{{ ui_mark(2) }}. A searchable token table fills the rest: token groups on the left{{ ui_mark(3) }}, and each token with its result and description{{ ui_mark(4) }}.
 
 {{ ui_view('token-builder', marks=['//renders/[scene]', '[scene]', 'Object', '[world]']) }}
 
-Your edits stay in a draft. Nothing reaches the real field until you click the red **Apply** flag.
+Your edits stay in a draft. Nothing reaches the real field until you click the red **Apply** checkmark.
 
 ??? info "Working in the popover"
     Every token-capable field carries it — the Smart Output **Folder** / **File Name** rows, the naming-template fields in Preferences, and File Output node fields (a File Output node's per-slot rows use an inline pencil ✏️ launcher instead).
 
-    **The editable field on top.** Type into it directly. The red **Apply** flag appears beside the pattern field as soon as the draft differs from the field's live value; only clicking that flag writes the pattern back. For a directory pattern the field carries the same absolute/relative badge and browse-folder button as the Output panel row. Beside it, a ▾ dropdown holds **Copy**, **Make Absolute** / **Make Relative** (directory patterns only), **Reset to Default**, **Clear Last Token** and **Clear All**. Below the field, the resolved result is previewed live — or a red *Invalid Syntax* message with the reason (see [Path Validation](#path-validation)).
+    **The editable field on top.** Type into it directly. The red **Apply** checkmark appears beside the pattern field as soon as the draft differs from the field's live value; only clicking that checkmark writes the pattern back. For a directory pattern the field carries the same absolute/relative badge and browse-folder button as the Output panel row. Beside it, a ▾ dropdown holds **Copy**, **Make Absolute** / **Make Relative** (directory patterns only), **Reset to Default**, **Clear Last Token** and **Clear All**. Below the field, the resolved result is previewed live — or a red *Invalid Syntax* message with the reason (see [Path Validation](#path-validation)).
 
     **The movable chips below.** One chip per token or literal, each showing its current resolved value underneath. Click a chip to select it (click again to deselect), then step it left or right with ◀ / ▶, send it to the start or end with the far arrows, or delete it with ✕. A leading `//` root is pinned to the far left — it can't be moved, and no chip can slide in front of it.
 
@@ -258,18 +263,6 @@ Your edits stay in a draft. Nothing reaches the real field until you click the r
 ??? note "Move and Remove need a selection"
     The move arrows and ✕ stay greyed out until a chip is selected — they only
     ever act on the currently selected chip, never the whole pattern.
-
-??? info "Popover actions you can bind to a hotkey"
-    Every button in the popover is also reachable from Blender's operator search:
-
-    - Click a grid token to append it to the pattern
-    - Select or deselect a chip
-    - Step a chip ◀ / ▶ or send it to an edge
-    - Delete the selected chip (✕)
-    - Clear Last Token / Clear All
-    - Reset the pattern to its default
-    - Copy the assembled pattern
-    - Write the draft back to the field (the red **Apply** flag)
 
 ??? info "Blender's own filepath tokens"
     On render-path fields — the Output panel rows and File Output node fields, not naming templates — the grid also offers Blender's native filepath tokens alongside the addon's. `####` (frame number, one `#` per digit), `//` (blend-relative root) and `../` (up one folder) appear as their own cells and are inserted verbatim, never rewritten to your bracket style.

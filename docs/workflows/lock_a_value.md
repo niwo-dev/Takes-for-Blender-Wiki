@@ -14,7 +14,7 @@ When you keep knocking a light's power or a material's roughness out of place.
 You now have a scene whose static values cannot drift while you work.
 
 ??? info "Details and edge cases"
-    The button sits between **Still Mode** and **Autokey** in the Navigation header.
+    The button sits between **Rest State** and **Autokey** in the Navigation header.
 
     The lock captures the unkeyed values of **every object in the scene** at the
     moment you switch it on. You do not need to select anything. That baseline

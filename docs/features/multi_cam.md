@@ -15,7 +15,7 @@ A cut is a timeline marker with a camera on it. The list and the timeline are th
 
 ## :material-map-marker: Turn It On
 
-1. Open a take's camera popover from its tree row.
+1. ++shift++ + click the camera icon on the View Layer row. It edits the active take.
 2. Click the camera-switch button beside the camera field.
 
 The cut list appears, opened with the camera you were already looking at.
@@ -59,11 +59,11 @@ Each cut runs until the next one starts.
 
     | Button | What it does |
     |---|---|
-    | **{{ op('tks.multicam_cut_add').bl_label }}** | The **Add** button: cuts to the scene's camera from the frame in the **Marker** row. |
+    | **{{ op('tks.multicam_cut_add').bl_label }}** | The **Add** button: puts a marker at the frame in the **Marker** row. Only a take's first cut gets the scene's camera. |
     | **{{ op('tks.multicam_orphan_add').bl_label }}** | On a row of the **Select** list: takes that marker into the cut list. It arrives without a camera. |
     | **{{ op('tks.multicam_orphan_remove').bl_label }}** | On a row of the **Select** list: deletes a marker that holds no camera. A marker with a camera is a cut, and its own row removes it. |
     | **{{ op('tks.multicam_clear_orphans').bl_label }}** | Deletes every marker that holds no camera. Cuts are untouched, and the count is shown first. |
-    | **{{ op('tks.multicam_unstack_marker').bl_label }}** | The **Separate** button: moves a marker that shares a frame to the next free frame. |
+    | **{{ op('tks.multicam_unstack_marker').bl_label }}** | The icon button on a row of the **Select** list: moves a marker that shares a frame to the next free frame. |
     | **{{ op('tks.multicam_clear_scene_cuts').bl_label }}** | The **Clear Cuts** button: removes this timeline's camera cuts, so the take keeps its own camera. Your notes stay. |
     | **{{ op('tks.multicam_clear_cuts').bl_label }}** | Throws a parked cut list away. The cameras themselves are untouched. |
     | **{{ op('tks.multicam_enable_anim').bl_label }}** | The **Switch to Animate** button on a Still take (**Turn Global Still Off** when Still is global): sets the take to animate and turns Multi-Cam on. |
@@ -74,7 +74,7 @@ The active take's cuts go onto the timeline. Leave, and they come back off.
 
 Move a marker by hand while the take is active and the change is kept — the timeline is the editor. Open the popover again and the list already agrees with it.
 
-A take left holding fewer than two cuts is not cutting, so Multi-Cam switches itself off when you leave it.
+A take left holding fewer than two cuts is not cutting. Multi-Cam switches itself off when you close the camera popover or leave the take.
 
 ## :material-pause: Turning It Off
 
@@ -96,14 +96,15 @@ Press Multi-Cam there and it switches the take to Animation for you. Setting a t
 
 ## :material-alert: Cuts With a Problem
 
-The row badge and the popover turn red when a cut cannot work. The warnings panel lists every one.
+The row badge and the popover turn red when a cut cannot work. A missing or hidden cut camera shows in the camera popover. The warnings panel lists shared frames.
 
 ??? info "The four cases"
     - **Two cameras share a frame.** Blender picks one and the list keeps the
-      other, so nobody can say which renders. **Separate** moves one aside.
+      other, so nobody can say which renders. The icon button on a row of the
+      **Select** list moves one aside.
     - **A marker of yours shares a frame with a cut.** Harmless for the render
       — only camera markers decide the camera — but only the top one shows in
-      the timeline. **Separate** moves yours.
+      the timeline. The icon button on a row of the **Select** list moves yours.
     - **A cut points at a camera that is not here.** Renamed, deleted, or not
       in this scene. Fix the camera on the row.
     - **A cut camera is hidden from the render.** Blender skips it without a
@@ -120,20 +121,21 @@ Isolate starts **Off**, and **Hide Other Cameras** starts off too, so cameras yo
 
 ## :material-lock: Camera Locks { #camera-locks }
 
-Each take decides what happens to its camera's padlocks when you switch to it. Open the take's row menu and pick **Camera Locks**.
+Each take decides what happens to its camera's padlocks when you switch to it. ++shift++ + click the camera icon on the take's row and use the **Locks** row.
 
-- **Leave** touches nothing. This is the default.
-- **Lock** locks the camera's transform.
-- **Unlock** frees it.
+- **Lock all** locks every padlock.
+- **Unlock all** frees them.
+- **Per axis ...** sets single padlocks.
+- **From above** takes the setting of the level above. This is the default. With nothing set anywhere, no padlock changes.
 
 By default only Still takes act on the choice. Under **Preferences ▸ Workflow ▸ Automations ▸ Cameras**, set **{{ pref('auto_camera_lock_acts_on').label }}** to **All Takes** to include Animation and Multi-Cam takes. A Multi-Cam take then acts on every camera it cuts to.
 
-The same section picks which padlocks it sets: **{{ pref('auto_camera_lock_location').label }}**, **{{ pref('auto_camera_lock_rotation').label }}** and **{{ pref('auto_camera_lock_scale').label }}**. A take that the setting skips shows "Still takes only" on its row menu entry.
+If the setting skips a take that has a lock choice, its camera popover says *"Not applied: this take is Animate"*.
 
 ## :material-movie-open: Rendering
 
 Renders honour the cuts. [Batch Render](batch_render.md) sets each job's cuts up before it starts and puts the timeline back afterwards.
 
-A take with any of the four problems above is skipped, and the queue says so before you press Render. A render that only looks finished is worse than one that did not run.
+A take with two cameras on one frame, a missing cut camera or a hidden cut camera is skipped. So is a Still take with Multi-Cam cuts. The queue says so before you press Render. A render that only looks finished is worse than one that did not run.
 
 Full reference: [Navigation Panel](../interface/navigation_panel.md)

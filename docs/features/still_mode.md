@@ -10,8 +10,8 @@ It is a cascade state like any other override: set it once at the top, then let 
 
 ## :material-map-marker: Where to Find It
 
-- **Navigation header** — the **{{ op('tks.still_global_toggle').bl_label }}** button (still-camera icon). Click it to lock the whole project to one kind. While the lock is on, every tree row shows as locked, Global included. ++shift++ + click picks **Still** or **Animation**. Off means each take decides for itself, and the tree's **Global row** is only the default the tiers below inherit. Switched back on, it comes back in the kind you last used, unless you fixed one in the **Still Mode Click** preference.
-- **Tree rows** — every cascade level carries a Still popover: pick **Still** or **Animate**, or **(Clear)** to fall back to the parent tier. Each choice runs **{{ op('tks.still_set').bl_label }}** on that tier. The timeline icon sits right after the tag column.
+- **Navigation header** — open the **Modes** drop-down and click **Still Mode**. It locks the whole project to one kind. To keep it as a button, turn on [Show Advanced](../preferences/index.md#show-advanced) and pin it under *Preferences ▸ Interface ▸ Overlay ▸ Mode Row*. ++shift++ + click picks **Still** or **Animation**. While the lock is on, you cannot change the Still setting of any tree row. Only the active View Layer row shows the Still icon, pressed in. Off means each take decides for itself, and the tree's **Global row** is only the default the tiers below inherit. Switched back on, it comes back in the kind you last used, unless you fixed one with **Still Mode** under **Click Turns On**.
+- **Tree rows** — at first, click the three dots at the end of a row and pick **Still**. Once a row has its own setting, its Still icon shows left of the row's other icons. Every cascade level offers **Still**, **Animate**, or **(Clear)** to fall back to the parent tier. Each choice runs **{{ op('tks.still_set').bl_label }}** on that tier.
 
 ??? info "Setting it per tier"
     Every level takes a value: Global, Scene Group, Scene, View Layer Group,
@@ -32,7 +32,9 @@ A typical setup: Global on Still for a product-shot project, with one "turntable
     Every new file now starts with Global on Still, its timeline pinned to frame 0.
     Files you saved before keep their own setting.
 
-While a scene resolves to Still, its frame range is clamped to the still frame — start, end and playhead all pinned to frame 0. Switching back to Animate restores the range and playhead it had before.
+While a scene resolves to Still, its frame range is clamped to the still frame — start, end and playhead all pinned to frame 0.
+
+A take or View Layer set to **Animate** uses its own **Range**, 1 to 250 at first. ++shift++ + click its Still icon to change it. The scene's old range and playhead come back when **(Clear)** leaves nothing set. They also come back when **Animate** comes from a higher level or the header lock.
 
 ## :material-key-chain-variant: Scattered Keys { #scattered-keys }
 
@@ -40,7 +42,7 @@ A Still take only shows frame 0, so keys on other frames no longer count and can
 
 - **{{ op('tks.still_gather_all').bl_label }}** — asks first, then moves every scattered key of this take onto frame 0. The latest key of each property stays; the other keys are removed.
 - **Gather** (the icon at the right of a row) — does the same for that one object or property, with no question.
-- **{{ op('tks.still_scatter_pick').bl_label }}** — click the frame count of a property row to open a menu of its keyed frames; the one you pick is the value the gather keeps, instead of the latest.
+- **{{ op('tks.still_scatter_pick').bl_label }}** — click the frame on a property row to open a menu of its keyed frames; the one you pick is the value the gather keeps, instead of the latest.
 
 Each gather is one undo step, and redo works too.
 
@@ -73,7 +75,7 @@ Each gather is one undo step, and redo works too.
 ## :material-swap-horizontal: Interactions
 
 - **Frame Sync** stands down while a take resolves Still, because syncing the playhead across scenes would fight the frame pin. Only that one mode is held off. The [Timeline](../interface/navigation_panel.md) button greys out on a Still take, but stays clickable while **Scene Follow** or **Viewport Preview** is on, so you can switch them off.
-- The viewport mode pills show an active Still Mode alongside Autokey, Value Lock and Rest Mode, so you always see why the timeline will not move.
+- The viewport mode pills show **Still Mode**, beside Autokey, Value Lock and Rest State, only while the header lock is on **Still**. For a single take, look at its Still icon in the tree.
 
 ??? tip "Why frame 0?"
     Keyed *rest* values and still-product states live at frame 0 by convention in

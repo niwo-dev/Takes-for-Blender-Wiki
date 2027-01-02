@@ -55,23 +55,30 @@ Each Materials row owns one pool of materials and one target collection. The swa
 
 ## :material-eye: Previewing
 
-Switch on **Variant Live** in the Navigation panel header. Then click the box icon at the start of any State to see that variant in the viewport.
+Open the **Modes** drop-down in the Navigation header and switch on **Variant Live**. Then click the box icon at the start of any State to see that variant in the viewport.
 
 ## :material-image-multiple: Rendering All Variants
 
+A render uses the State assigned to the View Layer or take. A live preview is switched off when a render starts.
+
 ### :material-alpha-a-circle: Option A: Manual
-1. Activate each State.
-2. Render with ++f12++.
+1. Click the three dots at the end of your View Layer row.
+2. Click **Variant**.
+3. Click **Add Product** and pick the Product.
+4. Click the State name in the new row and pick a State.
+5. Render with ++f12++.
+6. Repeat for the next State. The row now shows a variant icon you can click instead of the dots.
 
 ### :material-alpha-b-circle: Option B: Cascade Integration
 1. Create a View Layer per variant.
-2. Click the variant cascade icon on the tree row to open its popover.
-3. Pick the matching state.
+2. Click the three dots at the end of its row.
+3. Click **Variant**, then **Add Product**, and pick the Product. Click the State name in the new row and pick the matching State.
 4. Batch Render all View Layers in one go.
 
 ??? info "Finding the variant cascade icon"
     It is the same UV-sync icon as in the **Variants** header of the Globals
-    panel. It sits with the other cascade icons on the tree row.
+    panel. A row shows it once that row has a State. Until then, use the three
+    dots.
     ++alt++-click it to clear that tier's variant. ++shift+alt++ also clears
     every tier below.
 
